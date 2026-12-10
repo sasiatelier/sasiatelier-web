@@ -1,10 +1,22 @@
 /* Ceník: lístek služeb, který se rozbaluje po kliknutí */
+/* Když se nad kliknutou položkou zavře jiná, stránka by poskočila a položka ujela pod prstem
+   (Safari na iPhonu neumí scroll anchoring). Po dobu animace ji proto držíme na stejném místě. */
+function drzMisto(el) {
+  const start = el.getBoundingClientRect().top, konec = performance.now() + 700;
+  (function krok() {
+    const posun = el.getBoundingClientRect().top - start;
+    if (Math.abs(posun) > .5) window.scrollBy({ top: posun, behavior: 'instant' });
+    if (performance.now() < konec) requestAnimationFrame(krok);
+  })();
+}
+
 /* Lístek služeb: klik otevře delší popis a cenu, otevřená je vždy jen jedna */
 (function () {
   const polozky = document.querySelectorAll('.listek-polozka');
   polozky.forEach(p => {
     const h = p.querySelector('.listek-hlava');
     h.addEventListener('click', () => {
+      drzMisto(h);
       const otevrit = !p.classList.contains('otevrena');
       p.parentElement.querySelectorAll('.listek-polozka').forEach(q => { q.classList.remove('otevrena'); q.querySelector('.listek-hlava').setAttribute('aria-expanded', 'false'); });
       if (otevrit) { p.classList.add('otevrena'); h.setAttribute('aria-expanded', 'true'); }

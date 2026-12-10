@@ -42,21 +42,32 @@ p { max-width: var(--measure); text-wrap: pretty; }
 .hero { position: relative; }
 /* úvodní plocha přes celou obrazovku: rumělka, sasi atelier v prostoru, přes ni sklo, které samo sjede */
 .plocha {
-  position: relative; min-height: 100svh; background: var(--rumelka);
+  position: relative; min-height: var(--okno, 100svh); background: var(--rumelka);
   display: flex; flex-direction: column; overflow: hidden;
 }
 .plocha .sklo-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
 .plocha-logo { flex: 1 1 auto; display: grid; place-items: center; padding: var(--s-5) var(--gutter); }
 .plocha-logo img { width: min(78vw, 58rem); height: auto; }
 .plocha-dolu {
-  position: absolute; left: 50%; bottom: clamp(1rem, 4svh, 2.5rem); z-index: 3;
+  position: absolute; left: 50%; bottom: clamp(1rem, calc(var(--okno, 100svh) * .04), 2.5rem); z-index: 3;
   width: 2.75rem; margin-left: -1.375rem; padding: .25rem 0; display: grid; place-items: center;
   transition: transform .3s var(--sklo-krivka);
 }
 .plocha-dolu img { width: 1.4rem; height: auto; }
+/* výčet služeb dole na rumělce, aby bylo hned jasné, o co jde */
+.plocha-tagy {
+  position: absolute; left: var(--gutter); right: var(--gutter);
+  bottom: calc(clamp(1rem, calc(var(--okno, 100svh) * .04), 2.5rem) + 4.25rem);
+  margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem clamp(1.25rem, .8rem + 1.6vw, 2.5rem); z-index: 1;
+}
+.plocha-tagy li {
+  white-space: nowrap;
+  font-size: clamp(1rem, .85rem + .6vw, 1.375rem); font-weight: var(--w-strong); letter-spacing: .02em; line-height: 1.2;
+  color: var(--kremova);
+}
 .plocha-dolu:hover { transform: translateY(4px); }
 .plocha-dolu:focus-visible { outline: 2px solid var(--cerna); outline-offset: 4px; border-radius: 8px; }
-.uvod-sklo { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+.uvod-sklo { position: relative; min-height: var(--okno, 100svh); display: flex; flex-direction: column; justify-content: center; }
 .menu { position: relative; z-index: 2; }
 .menu .wrap { display: flex; justify-content: flex-end; padding-block: var(--s-3); }
 .menu .wrap { gap: var(--s-2); }
@@ -155,23 +166,44 @@ p { max-width: var(--measure); text-wrap: pretty; }
 /* ---------- 4. Jak spolu budeme pracovat ---------- */
 .spoluprace { padding-block: var(--section); background: var(--plocha); }
 .spoluprace h2 { font-size: var(--fs-h2); color: var(--rumelka); max-width: 16ch; }
-.kroky { list-style: none; padding: 0; margin: var(--s-6) 0 0; display: grid; gap: var(--s-5); position: relative; }
-.krok { position: relative; padding-left: 4.5rem; }
-/* čísla nakreslená štětcem, v rumělce */
-.krok-cislo { position: absolute; left: 0; top: 0; height: 3.25rem; width: auto; }
-/* čáry mezi čísly: vedou od jednoho čísla k dalšímu, přes čísla nejdou */
-.krok:not(:last-child)::after {
-  content: ""; position: absolute; left: 1.1rem; top: 4rem; bottom: calc(var(--s-5) * -1 + .75rem); width: 1.5px;
-  background: var(--piskova); opacity: .6;
-}
-.krok h3 { font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem); line-height: 1; color: var(--rumelka); letter-spacing: -.02em; }
+.kroky { list-style: none; padding: 0; margin: var(--s-6) 0 0; display: grid; gap: var(--s-6); position: relative; z-index: 2; }
+/* na telefonu: kresba nahoře, pod ní číslo s čarou vlevo a text vpravo */
+.krok { position: relative; display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: 1.25rem; align-content: start; }
+.krok-scena { grid-column: 1 / -1; width: min(78vw, 19rem); aspect-ratio: 1; margin: 0 auto var(--s-4); }
+.krok-znak { grid-column: 1; grid-row: 2 / span 2; display: flex; flex-direction: column; align-items: center; }
+/* čísla nakreslená štětcem, v rumělce; pod nimi šedý stín, ze kterého se číslo vybarví */
+.krok-cislo-obal { position: relative; display: block; height: 3.25rem; }
+.krok-cislo-obal img { display: block; height: 100%; width: auto; }
+.krok-cislo-stin { opacity: 0; filter: grayscale(1); }
+.kroky-zive .krok-cislo-stin { opacity: .16; }
+.krok-cislo { position: absolute; left: 0; top: 0; }
+.krok-cara { flex: 1; width: 1.5px; margin-top: .75rem; background: var(--piskova); opacity: .6; transform-origin: top; }
+.krok:last-child .krok-cara { display: none; }
+/* zvednutý poklop přečnívá nad kresbu: na telefonu mu nad třetím krokem necháme místo, ať nezakryje text */
+.krok:last-child .krok-scena { margin-top: calc(min(78vw, 19rem) * .42); }
+.krok h3 { grid-column: 2; justify-self: start; font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem); line-height: 1; color: var(--rumelka); letter-spacing: -.02em; }
+.krok-text { grid-column: 2; }
 .krok p { margin-top: var(--s-2); max-width: 34ch; }
 @media (min-width: 56rem) {
-  .kroky { grid-template-columns: repeat(3, 1fr); gap: var(--s-5); }
-  .krok { padding-left: 0; padding-top: 6rem; }
-  .krok-cislo { height: 4.5rem; }
-  .krok:not(:last-child)::after { left: 5rem; right: calc(var(--s-5) * -1 + 1rem); top: 2.4rem; bottom: auto; width: auto; height: 1.5px; }
+  .kroky { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+  .krok { display: block; }
+  .krok-scena { width: min(100%, 18rem); margin: 0 0 var(--s-4); }
+  .krok:last-child .krok-scena { margin-top: 0; }
+  .krok-znak { flex-direction: row; margin-bottom: var(--s-3); }
+  .krok-cislo-obal { height: 4.5rem; }
+  .krok-cara { flex: 1; width: auto; height: 1.5px; margin: 0 0 0 1.5rem; transform-origin: left; }
+  .krok:last-child .krok-cara { display: block; visibility: hidden; }
+  .krok h3 { margin-bottom: var(--s-2); }
 }
+/* bez skriptu kresby nejsou, zůstane jen text */
+.spoluprace:not(.kroky-zive) .krok-scena,
+.spoluprace:not(.kroky-zive) .kroky-kresby { display: none; }
+/* vrstva s kresbami leží přes celou sekci, nad sklem, a nikde nepřekáží klepnutí */
+.kroky-kresby { position: absolute; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+.kroky-kresby .kresba { position: absolute; left: 0; top: 0; opacity: 0; visibility: hidden; will-change: transform; }
+.kroky-kresby img { display: block; width: 100%; height: auto; }
+.kroky-znovu { display: flex; margin: var(--s-6) auto 0; position: relative; z-index: 6; }
+.kroky-znovu[hidden] { display: none; }
 
 .kroky-napoveda { margin-top: var(--s-2); font-size: var(--fs-small); font-weight: var(--w-strong); opacity: .7; }
 .jen-dotyk { display: none; }
@@ -226,7 +258,7 @@ p { max-width: var(--measure); text-wrap: pretty; }
 .listek-nazev .stitek { display: inline-block; vertical-align: .2em; margin-left: .45em; font-size: .8125rem; line-height: 1; white-space: nowrap; color: var(--rumelka-tlacitko); border-color: var(--rumelka-tlacitko); }
 /* štítek drží na řádku s posledním slovem názvu, i na úzkém telefonu */
 .spolu { white-space: nowrap; }
-.sluzby-seznam li:last-child h3 { display: block; text-wrap: wrap; }
+.sluzby-seznam li.s-extra h3 { display: block; text-wrap: wrap; }
 .sluzby-seznam h3 .stitek { display: inline-block; vertical-align: .3em; margin-left: .35em; }
 .listek h3, .listek-nazev { text-wrap: wrap; }
 .listek-nazev .stitek-plny { background: var(--rumelka-tlacitko); color: var(--kremova); }
@@ -260,15 +292,16 @@ p { max-width: var(--measure); text-wrap: pretty; }
 .listek-body li { position: relative; padding-left: 1.4em; }
 .listek-body li + li { margin-top: .45em; }
 .listek-body li { padding-left: 1.75em; }
-.listek-body li::before { content: ""; position: absolute; left: 0; top: .2em; width: 1.05em; height: 1.05em; background: currentColor;
-  -webkit-mask: url(../img/hvezdicka-1.png) center / contain no-repeat; mask: url(../img/hvezdicka-1.png) center / contain no-repeat; }
-.listek-body li:nth-child(4n+2)::before { -webkit-mask-image: url(../img/hvezdicka-2.png); mask-image: url(../img/hvezdicka-2.png); }
-.listek-body li:nth-child(4n+3)::before { -webkit-mask-image: url(../img/hvezdicka-3.png); mask-image: url(../img/hvezdicka-3.png); }
-.listek-body li:nth-child(4n)::before { -webkit-mask-image: url(../img/hvezdicka-4.png); mask-image: url(../img/hvezdicka-4.png); }
+.listek-body li::before { content: ""; position: absolute; left: 0; top: .2em; width: 1.05em; height: 1.05em;
+  background: url(../img/hvezdicka-1.png) center / contain no-repeat; }
+.listek-body li:nth-child(4n+2)::before { background-image: url(../img/hvezdicka-2.png); }
+.listek-body li:nth-child(4n+3)::before { background-image: url(../img/hvezdicka-3.png); }
+.listek-body li:nth-child(4n)::before { background-image: url(../img/hvezdicka-4.png); }
 .listek-obsah strong { font-weight: var(--w-strong); }
 .listek-pata { margin-top: var(--s-3); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); }
 .listek-cena { white-space: nowrap; font-size: var(--fs-h3); font-weight: var(--w-strong); color: var(--rumelka-tlacitko); }
 .listek-cena .od { font-size: .65em; font-weight: var(--w-text); color: var(--cerna); }
+.listek-cena-dalsi { margin-top: .2rem !important; font-size: var(--fs-small); line-height: 1.4; }
 /* hlavní služba: stejný řádek, jen plný a větší */
 /* hlavní služba: stejný řádek jako ostatní, jen na rumělkovém pruhu přes celou šířku lístku */
 .listek-hlavni { background: var(--rumelka-tlacitko); color: var(--kremova); border-bottom: 0; margin-inline: calc(-1 * var(--listek-pad)); padding-inline: var(--listek-pad); }
@@ -423,7 +456,7 @@ main > section { overflow-x: clip; }
 
 /* ---------- 3. Co už vzniklo: projekty na kruhu, zastavený projekt přebarví celou sekci ---------- */
 .svet {
-  min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-start; padding-top: var(--s-6);
+  min-height: var(--okno, 100svh); display: flex; flex-direction: column; justify-content: flex-start; padding-top: var(--s-6);
   background: var(--p-bg, var(--kremova)); color: var(--p-text, var(--cerna));
   transition: background-color .8s var(--sklo-krivka), color .8s var(--sklo-krivka);
 }
@@ -435,7 +468,7 @@ main > section { overflow-x: clip; }
 }
 .svet-napoveda { font-size: var(--fs-small); font-weight: var(--w-strong); opacity: .7; }
 .kruh {
-  --karta: min(clamp(15rem, 66vw, 27rem), 37svh);
+  --karta: min(clamp(15rem, 66vw, 27rem), calc(var(--okno, 100svh) * .37));
   position: relative; margin-top: calc(var(--s-4) + var(--karta) * .14);
   height: calc(var(--karta) * 1.25 * 1.3 + 4rem);
   cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y;

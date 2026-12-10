@@ -99,6 +99,16 @@
 <link rel="preload" href="fonts/RethinkSans-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/site.css">
+<script>
+/* Výška okna jednou při načtení. Prohlížeče na telefonu mění výšku okna, když schovají lištu,
+   a s ní by se měnily sekce nahoře a stránka by pod prstem poskakovala. Přepočítá se jen při otočení telefonu. */
+(function () {
+  var d = document.documentElement, w = innerWidth;
+  function nastav() { d.style.setProperty('--okno', innerHeight + 'px'); }
+  nastav();
+  addEventListener('resize', function () { if (innerWidth !== w) { w = innerWidth; nastav(); } });
+})();
+</script>
 </head>
 <body>
 
@@ -113,6 +123,7 @@
     </div>
   </nav>
   <div class="plocha-logo"><img src="img/logo-sasi-atelier-kremove.svg" alt="sasi atelier" id="logo"></div>
+  <ul class="plocha-tagy" role="list" aria-label="Co dělám"><li>Logo a&nbsp;identita</li><li>Web</li><li>Texty</li><li>Foto</li></ul>
   <a class="plocha-dolu" href="#uvod" data-bez-skla aria-label="Pokračovat na úvod"><img src="img/sipka-dolu-kremova.png" alt="" width="60" height="140"></a>
 </header>
     <div class="uvod-sklo" id="uvod">
@@ -156,10 +167,15 @@
           <h3>Web</h3>
           <p>Jedna stránka, která za vás mluví, i když máte zavřeno.</p>
         </li>
-        <li>
+        <li class="s-extra">
+          <img class="ikona" src="img/ikona-foceni.png" alt="" aria-hidden="true" width="256" height="256">
+          <h3>Focení <span class="stitek">extra</span></h3>
+          <p>Fotky vašich výrobků nebo vás při práci a krátká videa na sítě, rovnou k nové značce nebo webu.</p>
+        </li>
+        <li class="s-extra">
           <img class="ikona" src="img/ikona-rukopis.png" alt="" aria-hidden="true" width="256" height="256">
           <h3>Rukopis <span class="spolu">značky&nbsp;<span class="stitek">extra</span></span></h3>
-          <p>Manuál hlasu a vzhledu vaší značky. Běžný příspěvek si podle něj uděláte sami za pár minut.</p>
+          <p>Systém na obsah pro sociální sítě, postavený na hlasu a vzhledu vaší značky. Příspěvky připravíte rychle a vždycky bude poznat, že jsou vaše.</p>
         </li>
       </ul>
       <a class="btn co-delam-btn-mobil" href="#kontakt">Domluvit schůzku</a>
@@ -169,7 +185,7 @@
   <section class="ukazky svet" id="ukazky" aria-labelledby="ukazky-nadpis">
     <div class="wrap ukazky-hlava">
       <h2 id="ukazky-nadpis">Ukázky projektů</h2>
-      <p class="svet-napoveda" aria-hidden="true"><span class="jen-mys">Najeďte na kruh, nebo klepněte na projekt</span><span class="jen-dotyk">Táhněte do stran, nebo klepněte na projekt</span></p>
+      <p class="svet-napoveda" aria-hidden="true"><span class="jen-mys">Najeďte na kruh, nebo klepněte na projekt</span> <span class="jen-dotyk">Táhněte do stran, nebo klepněte na projekt</span></p>
     </div>
     <div class="kruh" tabindex="0" aria-roledescription="kolotoč" aria-label="Projekty. Šipkami doleva a doprava přepínáte.">
       <ul class="kruh-rada" role="list">
@@ -247,7 +263,8 @@
       <h2 id="spoluprace-nadpis">Jak spolu budeme pracovat</h2>
       <ol class="kroky" role="list">
         <li class="krok">
-          <img class="krok-cislo" src="img/cislo-1.png" alt="1." width="171" height="300">
+          <div class="krok-scena" aria-hidden="true"></div>
+          <div class="krok-znak"><span class="krok-cislo-obal"><img class="krok-cislo-stin" src="img/cislo-1.png" alt="" width="171" height="300"><img class="krok-cislo" src="img/cislo-1.png" alt="1." width="171" height="300"></span><span class="krok-cara"></span></div>
           <h3>flow</h3>
           <div class="krok-text">
             <p>Nejdřív se naladíme na stejnou vlnu. Sejdeme se v Děčíně nad kávou, a když jste dál, tak přes videohovor. Vaši práci rozeberu na atomy a budu hledat, co spolu souvisí.</p>
@@ -255,7 +272,8 @@
           </div>
         </li>
         <li class="krok">
-          <img class="krok-cislo" src="img/cislo-2.png" alt="2." width="259" height="300">
+          <div class="krok-scena" aria-hidden="true"></div>
+          <div class="krok-znak"><span class="krok-cislo-obal"><img class="krok-cislo-stin" src="img/cislo-2.png" alt="" width="259" height="300"><img class="krok-cislo" src="img/cislo-2.png" alt="2." width="259" height="300"></span><span class="krok-cara"></span></div>
           <h3>zhmotnění</h3>
           <div class="krok-text">
             <p>Všechno, co spolu vytáhneme na povrch, si odnesu a začnu skládat. Z vůní a slov se stávají barvy a písmo, něco zahodím, něco přetvořím, dokud to do sebe nezapadne.</p>
@@ -263,7 +281,8 @@
           </div>
         </li>
         <li class="krok">
-          <img class="krok-cislo" src="img/cislo-3.png" alt="3." width="204" height="300">
+          <div class="krok-scena" aria-hidden="true"></div>
+          <div class="krok-znak"><span class="krok-cislo-obal"><img class="krok-cislo-stin" src="img/cislo-3.png" alt="" width="204" height="300"><img class="krok-cislo" src="img/cislo-3.png" alt="3." width="204" height="300"></span><span class="krok-cara"></span></div>
           <h3><span class="wow-slovo">wow<img class="wow-kruh" data-jen-otevreny src="img/menu-elipsa.png" alt=""><img class="wow-sipka" data-jen-otevreny src="img/wow-sipka.png" alt=""></span></h3>
           <div class="krok-text">
             <p>Přijde chvíle, kdy se na svou značku podíváte a poznáte se v ní.</p>
@@ -271,6 +290,24 @@
           </div>
         </li>
       </ol>
+      <button class="btn btn-obrys kroky-znovu" type="button" hidden>Přehrát znovu</button>
+    </div>
+    <div class="kroky-kresby" aria-hidden="true" data-bez-skla>
+      <img data-k="wave_big" src="img/jak/wave_big.webp" alt="">
+      <img data-k="wave_small" src="img/jak/wave_small.webp" alt="">
+      <img data-k="phone" src="img/jak/phone.webp" alt="">
+      <img data-k="cup" src="img/jak/cup.webp" alt="">
+      <img data-k="pencil" src="img/jak/pencil.webp" alt="">
+      <img data-k="eye" src="img/jak/eye.webp" alt="">
+      <img data-k="house" src="img/jak/house.webp" alt="">
+      <img data-k="steam" src="img/jak/steam.webp" alt="">
+      <img data-k="heart" src="img/jak/heart.webp" alt="">
+      <img data-k="paper" src="img/jak/paper.webp" alt="">
+      <img data-k="scribble" src="img/jak/scribble.webp" alt="">
+      <img data-k="cloche_plate" src="img/jak/cloche_plate.webp" alt="">
+      <img data-k="wow" src="img/jak/wow.webp" alt="">
+      <img data-k="dome" src="img/jak/dome.webp" alt="">
+      <img data-k="rays" src="img/jak/rays.webp" alt="">
     </div>
   </section>
 
@@ -280,7 +317,7 @@
       <ul class="listek" role="list">
         <li class="listek-polozka listek-hlavni">
           <h3><button class="listek-hlava" type="button" aria-expanded="false" aria-controls="sluzba-1"><span class="listek-nazev">Nová značka</span><span class="listek-kratce">Od toho, co a komu chcete říct, až po logo a manuál.</span><span class="listek-plus" aria-hidden="true"></span></button></h3>
-          <div class="listek-telo" id="sluzba-1"><div><div class="listek-obsah"><p>Pro podnik, který teprve začíná, nebo pro značku, která od základu nesedí a refresh by ji jen přelakoval.</p><p>Značku stavím jako dům, nejdřív základy a až potom fasádu. Na první schůzce se ptám, komu přesně prodáváte a čím se lišíte od podniku o ulici vedle. Z toho vznikne jasné sdělení a na něm teprve stojí všechno, co pak uvidíte.</p><p>Za každým rozhodnutím je důvod, který vám umím vysvětlit. Třeba proč zrovna tahle zelená, nebo proč logo musí fungovat i jako malé razítko na papírovém sáčku. Barvy čtu od roku 2017, dřív na lidech a teď na značkách. Až se budete dívat na hotovou značku, budete vědět, co která její část dělá.</p><button class="listek-rozbal" type="button" aria-expanded="false" aria-controls="nz-dostanete">Co dostanete<span class="listek-rozbal-plus" aria-hidden="true"></span></button><div class="listek-rozbal-telo" id="nz-dostanete"><div><ul class="listek-body"><li>jasno v tom, co a komu říkáte, a když je potřeba, i nový název</li><li>logo ve všech verzích, které budete potřebovat, od velké cedule po malou ikonku na Instagramu</li><li>barevnou paletu s jasnými rolemi, abyste věděli, která barva nese značku a které ji jen doplňují</li><li>písmo a pravidla, jak s ním zacházet v nadpisech i v drobném textu</li><li>ukázky na vašich skutečných věcech, třeba na vizitce, cedulce, obalu nebo příspěvku</li><li>manuál, kde je všechno pohromadě a podle kterého s vaší značkou může pracovat kdokoliv</li><li>soubory pro tisk i pro sítě, pojmenované tak, abyste se v nich vyznali i za rok</li></ul></div></div><p><strong>Jak dlouho to trvá:</strong> obvykle 4&nbsp;až&nbsp;6&nbsp;týdnů. Ukážu vám dva směry a máte dvě kola úprav.</p><p>Jestli vám stačí refresh, nebo je potřeba začít znovu, poznáme spolu hned na první schůzce. Ta je zdarma a potkáme se na ní osobně.</p><p><strong>Chcete k tomu rovnou web?</strong> S jednostránkovým webem je to dohromady o 2&nbsp;000&nbsp;Kč levnější, tedy od&nbsp;28&nbsp;000&nbsp;Kč.</p><div class="listek-pata"><p class="listek-cena"><span class="od">od</span>&nbsp;22&nbsp;000&nbsp;Kč</p><a class="btn listek-poptat" href="#kontakt" data-sluzba="Nová značka">Poptat</a></div></div></div></div>
+          <div class="listek-telo" id="sluzba-1"><div><div class="listek-obsah"><p>Pro podnik, který teprve začíná, nebo pro značku, která od základu nesedí a refresh by ji jen přelakoval.</p><p>Značku stavím jako dům, nejdřív základy a až potom fasádu. Na první schůzce se ptám, komu přesně prodáváte a čím se lišíte od podniku o ulici vedle. Z toho vznikne jasné sdělení a na něm teprve stojí všechno, co pak uvidíte.</p><p>Za každým rozhodnutím je důvod, který vám umím vysvětlit. Třeba proč zrovna tahle zelená, nebo proč logo musí fungovat i jako malé razítko na papírovém sáčku. Barvy čtu od roku 2017, dřív na lidech a teď na značkách. Až se budete dívat na hotovou značku, budete vědět, co která její část dělá.</p><button class="listek-rozbal" type="button" aria-expanded="false" aria-controls="nz-dostanete">Co dostanete<span class="listek-rozbal-plus" aria-hidden="true"></span></button><div class="listek-rozbal-telo" id="nz-dostanete"><div><ul class="listek-body"><li>jasno v tom, co a komu říkáte, a když je potřeba, i nový název</li><li>logo ve všech verzích, které budete potřebovat, od velké cedule po malou ikonku na Instagramu</li><li>barevnou paletu s jasnými rolemi, abyste věděli, která barva nese značku a které ji jen doplňují</li><li>písmo a pravidla, jak s ním zacházet v nadpisech i v drobném textu</li><li>ukázky na vašich skutečných věcech, třeba na vizitce, cedulce, obalu nebo příspěvku</li><li>manuál, kde je všechno pohromadě a podle kterého s vaší značkou může pracovat kdokoliv</li><li>soubory pro tisk i pro sítě, pojmenované tak, abyste se v nich vyznali i za rok</li></ul></div></div><p><strong>Jak dlouho to trvá:</strong> obvykle 4&nbsp;až&nbsp;6&nbsp;týdnů. Ukážu vám dva směry a máte dvě kola úprav.</p><p>Jestli vám stačí refresh, nebo je potřeba začít znovu, poznáme spolu hned na první schůzce. Ta je zdarma a potkáme se na ní osobně.</p><div class="listek-pata"><div class="listek-ceny"><p class="listek-cena"><span class="od">od</span>&nbsp;22&nbsp;000&nbsp;Kč</p><p class="listek-cena-dalsi">s jednostránkovým webem od&nbsp;28&nbsp;000&nbsp;Kč, o&nbsp;2&nbsp;000&nbsp;Kč levněji</p></div><a class="btn listek-poptat" href="#kontakt" data-sluzba="Nová značka">Poptat</a></div></div></div></div>
         </li>
         <li class="listek-polozka">
           <h3><button class="listek-hlava" type="button" aria-expanded="false" aria-controls="sluzba-7"><span class="listek-nazev">Audit <span class="spolu">vizuálu&nbsp;<span class="stitek stitek-plny">začněte tady</span></span></span><span class="listek-kratce">Nejjednodušší cesta, jak se mnou začít. Zjistíte, co na vaší značce funguje a co opravit jako první.</span><span class="listek-plus" aria-hidden="true"></span></button></h3>
@@ -288,15 +325,15 @@
         </li>
         <li class="listek-polozka">
           <h3><button class="listek-hlava" type="button" aria-expanded="false" aria-controls="sluzba-2"><span class="listek-nazev">Brand refresh</span><span class="listek-kratce">Pro značku, která ze svého vizuálu vyrostla a míří dál.</span><span class="listek-plus" aria-hidden="true"></span></button></h3>
-          <div class="listek-telo" id="sluzba-2"><div><div class="listek-obsah"><p>Co na vaší značce funguje, to necháme. Logo nezahazujeme, upravím ho tak, aby sedělo na podnik, jakým jste dnes. K tomu dostanete paletu a písmo s pravidly, která vám zatím chyběla, a ukázky na vašich věcech.</p><p><strong>Jak dlouho to trvá:</strong> obvykle 2&nbsp;až&nbsp;3&nbsp;týdny. Dvě kola úprav a první schůzka osobně a zdarma.</p><p><strong>Chcete k tomu rovnou web?</strong> S jednostránkovým webem je to dohromady o 2&nbsp;000&nbsp;Kč levnější, tedy od&nbsp;18&nbsp;000&nbsp;Kč.</p><div class="listek-pata"><p class="listek-cena"><span class="od">od</span>&nbsp;12&nbsp;000&nbsp;Kč</p><a class="btn listek-poptat" href="#kontakt" data-sluzba="Brand refresh">Poptat</a></div></div></div></div>
+          <div class="listek-telo" id="sluzba-2"><div><div class="listek-obsah"><p>Co na vaší značce funguje, to necháme. Logo nezahazujeme, upravím ho tak, aby sedělo na podnik, jakým jste dnes. K tomu dostanete paletu a písmo s pravidly, která vám zatím chyběla, a ukázky na vašich věcech.</p><p><strong>Jak dlouho to trvá:</strong> obvykle 2&nbsp;až&nbsp;3&nbsp;týdny. Dvě kola úprav a první schůzka osobně a zdarma.</p><div class="listek-pata"><div class="listek-ceny"><p class="listek-cena"><span class="od">od</span>&nbsp;12&nbsp;000&nbsp;Kč</p><p class="listek-cena-dalsi">s jednostránkovým webem od&nbsp;18&nbsp;000&nbsp;Kč, o&nbsp;2&nbsp;000&nbsp;Kč levněji</p></div><a class="btn listek-poptat" href="#kontakt" data-sluzba="Brand refresh">Poptat</a></div></div></div></div>
         </li>
         <li class="listek-polozka">
           <h3><button class="listek-hlava" type="button" aria-expanded="false" aria-controls="sluzba-3"><span class="listek-nazev">Jednostránkový web</span><span class="listek-kratce">Pro podnik, který už značku má a potřebuje místo, kam poslat zákazníky.</span><span class="listek-plus" aria-hidden="true"></span></button></h3>
-          <div class="listek-telo" id="sluzba-3"><div><div class="listek-obsah"><p>Stránku navrhnu i napíšu, s formulářem pro poptávky, a postarám se, aby se dobře četla v telefonu. Když ještě nemáte značku, začneme radši u ní, web pak stojí na pevném základu.</p><div class="listek-pata"><p class="listek-cena"><span class="od">od</span>&nbsp;8&nbsp;000&nbsp;Kč</p><a class="btn listek-poptat" href="#kontakt" data-sluzba="Jednostránkový web">Poptat</a></div></div></div></div>
+          <div class="listek-telo" id="sluzba-3"><div><div class="listek-obsah"><p>Stránku navrhnu i napíšu, s formulářem pro poptávky, a postarám se, aby se dobře četla v telefonu. Když ještě nemáte značku, začneme radši u ní, web pak stojí na pevném základu. Fotky na web vám můžu i nafotit.</p><div class="listek-pata"><p class="listek-cena"><span class="od">od</span>&nbsp;8&nbsp;000&nbsp;Kč</p><a class="btn listek-poptat" href="#kontakt" data-sluzba="Jednostránkový web">Poptat</a></div></div></div></div>
         </li>
         <li class="listek-polozka">
-          <h3><button class="listek-hlava" type="button" aria-expanded="false" aria-controls="sluzba-5"><span class="listek-nazev">Rukopis <span class="spolu">značky&nbsp;<span class="stitek">extra</span></span></span><span class="listek-kratce">Aby vaše příspěvky zněly pořád jako vy.</span><span class="listek-plus" aria-hidden="true"></span></button></h3>
-          <div class="listek-telo" id="sluzba-5"><div><div class="listek-obsah"><p>Manuál hlasu značky se šablonami a zaučením. Běžný příspěvek máte hotový za pár minut a pořád zní jako vy. K mé identitě nebo refreshi od&nbsp;5&nbsp;000&nbsp;Kč.</p><div class="listek-pata"><p class="listek-cena"><span class="od">od</span>&nbsp;8&nbsp;000&nbsp;Kč</p><a class="btn listek-poptat" href="#kontakt" data-sluzba="Rukopis značky">Poptat</a></div></div></div></div>
+          <h3><button class="listek-hlava" type="button" aria-expanded="false" aria-controls="sluzba-5"><span class="listek-nazev">Rukopis <span class="spolu">značky&nbsp;<span class="stitek">extra</span></span></span><span class="listek-kratce">Funkční systém na obsah, který vám ušetří desítky hodin práce.</span><span class="listek-plus" aria-hidden="true"></span></button></h3>
+          <div class="listek-telo" id="sluzba-5"><div><div class="listek-obsah"><p>Pro majitele podniků, kteří chtějí být na sítích vidět, ale nemají čas sedět nad každým příspěvkem hodinu.</p><p>Nejdřív spolu přesně pojmenujeme, jak vaše značka mluví a jak vypadá. Na tomhle základu vám nastavím systém na tvorbu obsahu, který odpovídá vašemu provozu a tomu, co potřebujete svým zákazníkům sdělovat. Příspěvky, které se pravidelně opakují, třeba týdenní nabídku nebo pozvánku na akci, pak připravíte během pár minut.</p><p>Součástí je zaškolení, abyste systém od prvního dne používali sami a s jistotou. Váš obsah bude působit jednotně a profesionálně, i když ho chystáte mezi dvěma zákazníky.</p><p>Systém je tak kvalitní, jak kvalitní má podklady. Největší smysl proto dává ve spojení s identitou nebo refreshem ode mě a v takovém případě stojí od&nbsp;6&nbsp;000&nbsp;Kč.</p><div class="listek-pata"><div class="listek-ceny"><p class="listek-cena"><span class="od">od</span>&nbsp;10&nbsp;000&nbsp;Kč</p><p class="listek-cena-dalsi">k nové značce nebo refreshi ode mě od&nbsp;6&nbsp;000&nbsp;Kč</p></div><a class="btn listek-poptat" href="#kontakt" data-sluzba="Rukopis značky">Poptat</a></div></div></div></div>
         </li>
         <li class="listek-polozka">
           <h3><button class="listek-hlava" type="button" aria-expanded="false" aria-controls="sluzba-6"><span class="listek-nazev">Barevný profil značky</span><span class="listek-kratce">Nová paleta a jasno v tom, kde jakou barvu použít.</span><span class="listek-plus" aria-hidden="true"></span></button></h3>
@@ -305,6 +342,10 @@
         <li class="listek-polozka">
           <h3><button class="listek-hlava" type="button" aria-expanded="false" aria-controls="sluzba-8"><span class="listek-nazev">Dílčí projekty</span><span class="listek-kratce">Vizitky, ceník a další menší zakázky.</span><span class="listek-plus" aria-hidden="true"></span></button></h3>
           <div class="listek-telo" id="sluzba-8"><div><div class="listek-obsah"><p>Menší zakázky beru podle volné kapacity. Napište, co potřebujete, a do dvou pracovních dnů vám pošlu, jaké máme možnosti.</p><div class="listek-pata"><p class="listek-cena">cena individuálně</p><a class="btn listek-poptat" href="#kontakt" data-sluzba="Dílčí projekt">Poptat</a></div></div></div></div>
+        </li>
+        <li class="listek-polozka">
+          <h3><button class="listek-hlava" type="button" aria-expanded="false" aria-controls="sluzba-foceni"><span class="listek-nazev">Focení a&nbsp;video <span class="spolu"><span class="stitek">extra</span></span></span><span class="listek-kratce">Aby vaše značka měla co ukazovat.</span><span class="listek-plus" aria-hidden="true"></span></button></h3>
+          <div class="listek-telo" id="sluzba-foceni"><div><div class="listek-obsah"><p>Umím i fotit, a tak vám k nové značce, webu nebo Rukopisu můžu rovnou nafotit materiál. Nafotím vaše výrobky nebo vás při práci a pomůžu natočit krátká videa na sítě. Fotky pak sedí na značku, kterou spolu stavíme.</p><p>Focení nabízím ke svým službám, samostatně nefotím.</p><div class="listek-pata"><p class="listek-cena">cena individuálně</p><a class="btn listek-poptat" href="#kontakt" data-sluzba="Zatím nevím">Poptat</a></div></div></div></div>
         </li>
       </ul>
       <p class="ceny-pozn">První schůzka je zdarma. U nové značky a refreshe se potkáme osobně, u ostatních služeb stačí 30 minut online. Ceny jsou orientační, přesnou vám řeknu právě na ní. Nejsem plátce DPH.</p>
@@ -353,7 +394,7 @@
       <div class="kdo-text">
         <h2 id="kdo-nadpis">Kdo je sasi</h2>
         <p class="kdo-uvod">Jsem Tereza Saska&nbsp;Kadárová, grafička z&nbsp;Děčína, a&nbsp;sasi jsem já.</p>
-        <p>Malování a <mark>výtvarné umění</mark> mě drží od malička a hned vedle nich technologie.</p>
+        <p>Tvoření a <mark>výtvarné umění</mark> mě drží od malička a hned vedle nich technologie. Ráda také fotím, a když vaše značka potřebuje fotky nebo krátká videa, nafotím je s&nbsp;vámi.</p>
         <p>Že jednou skončím u grafiky, mohla napovědět už maturita z výtvarné výchovy a z informatiky.</p>
         <p>Po gymnáziu jsem šla studovat výtvarnou výchovu, jenže mě strhla pedagogika a tu jsem dostudovala. Dnes se mi hodí víc, než bych tehdy čekala.</p>
         <p>Od roku 2017 mám certifikát z barvového poradenství a víc než stovce žen jsem pomohla najít odstíny, ve kterých září. Dál to dělám ve své značce Sama sebou a stejným okem dnes čtu i barvy firem a podniků. Z toho vznikl Barevný profil značky.</p>

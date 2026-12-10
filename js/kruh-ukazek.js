@@ -64,7 +64,13 @@
   let prebarvuje = 0;                            // do kdy sklo překreslovat, než doběhne změna barvy sekce
   function rozjed() { zastaveno = false; }
   const zastav = () => { zastaveno = true; };
-  tlacitkoDal.addEventListener('click', () => { rozjed(); nad = false; });
+  tlacitkoDal.addEventListener('click', () => {
+    rozjed(); nad = false;
+    // Příběhy mají různou délku. Aby se text pod prstem nepřelíval, posuneme kruh do obrazovky:
+    // změny délky se pak dějí pod ním a to, na co se člověk dívá, zůstane na místě.
+    const r = kruh.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > innerHeight) kruh.scrollIntoView({ block: 'center', behavior: klid ? 'auto' : 'smooth' });
+  });
 
   /* ---- pevné rýhované sklo na levém a pravém kraji kruhu ----
      Každý snímek se karty překreslí do skryté scény a sklo z ní láme obraz,

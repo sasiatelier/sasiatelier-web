@@ -157,6 +157,13 @@
   const obdel = i => { const a = sceny[i].getBoundingClientRect(), b = vrstva.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, s: a.width }; };
   const dil = (k, r, kolik = 1) => { const m = M[k]; return { x: r.x + r.s * (m[0] + m[2] / 2) / 2048, y: r.y + r.s * (m[1] + m[3] / 2) / 2048, w: r.s * m[2] / 2048 * kolik }; };
   const bod = (r, f) => ({ x: r.x + r.s * f[0], y: r.y + r.s * f[1] });
+  // plynulá křivka přes body (Catmull-Rom), q od 0 do 1
+  const krivka = (B, q) => {
+    const n = B.length - 1, u = Math.min(n - 1e-6, Math.max(0, q * n)), i = Math.floor(u), t = u - i;
+    const p0 = B[Math.max(0, i - 1)], p1 = B[i], p2 = B[i + 1], p3 = B[Math.min(n, i + 2)];
+    const c = (a, b, c2, d) => .5 * (2 * b + (-a + c2) * t + (2 * a - 5 * b + 4 * c2 - d) * t * t + (-a + 3 * b - 3 * c2 + d) * t * t * t);
+    return { x: c(p0.x, p1.x, p2.x, p3.x), y: c(p0.y, p1.y, p2.y, p3.y) };
+  };
 
   function textDovnitr(n, t) {
     const kr = kroky[n - 1], id = 'k' + n;
@@ -172,7 +179,7 @@
     });
   }
 
-  let KONEC = 0, P2t = 4.6, P3t = 9.3;
+  let KONEC = 0, P2t = 4.6, P3t = 12.1;
   function sestav() {
     start = {}; tweeny = []; volani = []; brany = []; plan = {}; klidy = [];
     for (const k in T) { T[k].style.cssText = ''; delete T[k]; }
@@ -228,13 +235,34 @@
     to('paper', { y: pp.y, r: -2, o: 1 }, p2, 1, ease.back(1.6));
     VECI.forEach((k, i) => {
       const na = bod(r2, P2[i]);
-      to(k, { x: na.x, y: na.y, s: .72, r: rnd(-12, 12) }, p2 + .6 + i * .15, 1.15, ease.p2io);
+      // věci se pomalu snášejí k papíru a obloukem obeplují text, nikdy přes něj nejdou
+      const od = { x: plan[k].x, y: plan[k].y }, r0 = plan[k].r, r1k = rnd(-12, 12), kyv = rnd(-1, 1) * S * .03;
+      let body, mezi;
+      if (r2.y - r1.y > S * .8) {
+        // telefon: kresby jsou pod sebou, mezi nimi text; cesta vede levým sloupcem s čísly
+        const zn = kroky[0].querySelector('.krok-znak').getBoundingClientRect(), vr = vrstva.getBoundingClientRect();
+        const sl = zn.left - vr.left + zn.width / 2;
+        body = [od, { x: r1.x + S * .1, y: r1.y + S * .95 }, { x: sl, y: r1.y + S * 1.25 }, { x: sl, y: r2.y - S * .25 }, { x: r2.x + S * .15, y: r2.y + S * .05 }, na];
+        mezi = .5;
+      } else {
+        // počítač: kresby vedle sebe, věci přeplují mezerou nad nimi
+        body = [od, { x: (od.x + na.x) / 2, y: Math.min(od.y, na.y) - S * .12 }, na];
+        mezi = .85;
+      }
+      to(k, (q, st) => {
+        const p = krivka(body, q), oblouk = Math.sin(Math.PI * q);
+        st.x = p.x + kyv * Math.sin(q * Math.PI * 4);
+        st.y = p.y;
+        st.s = q < .25 ? 1 + (mezi - 1) * q / .25 : q < .75 ? mezi : mezi + (.72 - mezi) * (q - .75) / .25;
+        st.r = r0 + (r1k - r0) * q + 10 * Math.sin(q * Math.PI * 3) * oblouk;
+      }, p2 + .6 + i * .45, 3, ease.p1io);
+      plan[k].x = na.x; plan[k].y = na.y; plan[k].s = .72; plan[k].r = r1k;
     });
-    to('scribble', { s: 1, r: 0, o: 1 }, p2 + 2.3, .9, ease.back(1.7));
-    zavolej(p2 + 2.5, () => pohupuj('cmaranice'));
+    to('scribble', { s: 1, r: 0, o: 1 }, p2 + 5.1, .9, ease.back(1.7));
+    zavolej(p2 + 5.3, () => pohupuj('cmaranice'));
     VECI.forEach((k, i) => {
-      to(k, { x: sc.x, y: sc.y, s: .05, r: '+=540', o: 0 }, p2 + 2.9 + i * .2, .6, ease.p2i);
-      to('scribble', { s: 1.12 }, p2 + 3.4 + i * .2, .2, ease.p1o, true);
+      to(k, { x: sc.x, y: sc.y, s: .05, r: '+=540', o: 0 }, p2 + 5.7 + i * .2, .6, ease.p2i);
+      to('scribble', { s: 1.12 }, p2 + 6.2 + i * .2, .2, ease.p1o, true);
     });
 
     /* 3 wow: čmáranice se rozmotá na smyčku, ta vteče pod poklop, poklop se zvedne */

@@ -1,6 +1,7 @@
 /* Jak spolu budeme pracovat: kreslený příběh přes tři kroky.
-   1 flow: vlna připluje a vyplaví věci. 2 zhmotnění: věci doletí na papír a čmáranice je spolkne.
-   3 wow: čmáranice se naservíruje pod poklop, poklop se zvedne a pod ním je wow.
+   1 flow: tužka, káva, srdce a oko jeden po druhém připlují po hřbetu vlny.
+   2 zhmotnění: věci sklouznou na papír a zamotají se do čmáranice.
+   3 wow: čmáranice se rozmotá na dlouhou smyčku, ta vteče pod poklop, poklop se zvedne a pod ním je rumělkové wow.
    Na počítači se další krok spustí najetím myší (nebo sám po chvíli), na telefonu když vjede do obrazovky.
    Vlastní malý časovač, bez knihoven. */
 (function () {
@@ -23,10 +24,20 @@
     pencil:[818,1097,842,791], eye:[1103,1,881,657], house:[389,229,950,1066], steam:[1484,864,467,856], heart:[725,1375,690,623],
     paper:[371,127,1297,1682], scribble:[129,44,1812,1923], rays:[89,18,1959,863], dome:[482,170,1290,1240],
     wow:[237,781,1734,780], cloche_plate:[236,1167,1647,395] };
-  const Z = { cloche_plate:5, paper:1, wave_big:3, wave_small:4, wow:5, scribble:6, dome:8, rays:8 };
-  const VECI = ['phone', 'cup', 'pencil', 'eye', 'house', 'steam', 'heart'];
-  const F1 = [[.12,.12],[.36,.02],[.64,.04],[.9,.14],[.2,.4],[.98,.44],[.5,.26]];
-  const P2 = [[.34,.22],[.64,.2],[.47,.4],[.7,.55],[.3,.6],[.55,.75],[.36,.42]];
+  const Z = { cloche_plate:5, paper:1, wave_big:3, wave_small:4, wow:5, scribble:9, spring:6, dome:8, rays:8 };
+  // pořadí, v jakém připlují; první dopluje nejdál, srdce je předposlední
+  const VECI = ['pencil', 'cup', 'heart', 'eye'];
+  const CIL1 = [.86, .64, .43, .2];   // kde na vlně (vodorovně) každá věc zastaví
+  const P2 = [[.64,.27],[.36,.3],[.65,.6],[.36,.62]];
+  // horní hrana vlny změřená z kresby: [x, y] ve zlomcích scény
+  const HRBET = [[-.3,.86],[0,.7],[.12,.609],[.2,.539],[.3,.421],[.4,.311],[.5,.234],[.6,.191],[.7,.18],[.8,.206],[.9,.333]];
+  const hrbet = x => {
+    for (let i = 1; i < HRBET.length; i++) if (x <= HRBET[i][0]) {
+      const [x0, y0] = HRBET[i - 1], [x1, y1] = HRBET[i];
+      return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
+    }
+    return HRBET[HRBET.length - 1][1];
+  };
 
   /* kresby: obal se posouvá po scéně, obrázek uvnitř se volně pohupuje */
   const O = {}, I = {};
@@ -63,6 +74,7 @@
   const T = {};   // textové prvky podle klíče
   const nastav = (k, v) => { start[k] = Object.assign({}, S0, v); plan[k] = Object.assign({}, start[k]); };
   function to(k, v, t0, d, e, pulz) {
+    if (typeof v === 'function') { tweeny.push({ k, p: '*', t0, d, fn: v, e: e || ease.lin }); return; }
     for (const p in v) {
       const od = plan[k][p];
       let cil = v[p];
@@ -91,11 +103,19 @@
       let q;
       if (w.pulz) q = p < .5 ? w.e(p * 2) : w.e(2 - p * 2);
       else q = w.e(p);
+      if (w.fn) { w.fn(q, stav[w.k]); continue; }
       stav[w.k][w.p] = w.od + (w.cil - w.od) * q;
     }
     for (const k in stav) {
       const s = stav[k];
-      if (O[k]) {
+      if (k === 'spring') {
+        // pružina se odkrývá od začátku (dz) a mizí od začátku pod poklop (ds)
+        const el = O.spring;
+        el.style.transform = `translate(${s.x}px,${s.y}px) rotate(${s.r}deg) translateX(-50%)`;
+        el.style.clipPath = `inset(${s.ds * 100}% 0 ${(1 - s.dz) * 100}% 0)`;
+        el.style.opacity = s.dz > s.ds + .002 ? 1 : 0;
+        el.style.visibility = s.dz > s.ds + .002 ? 'visible' : 'hidden';
+      } else if (O[k]) {
         O[k].style.transform = `translate(${s.x}px,${s.y}px) translate(-50%,-50%) rotate(${s.r}deg) scale(${s.s})`;
         O[k].style.opacity = s.o;
         O[k].style.visibility = s.o > .001 ? 'visible' : 'hidden';
@@ -152,7 +172,7 @@
     });
   }
 
-  let KONEC = 0, P2t = 3.2, P3t = 8.2;
+  let KONEC = 0, P2t = 4.6, P3t = 9.3;
   function sestav() {
     start = {}; tweeny = []; volani = []; brany = []; plan = {}; klidy = [];
     for (const k in T) { T[k].style.cssText = ''; delete T[k]; }
@@ -164,8 +184,11 @@
     const wp = dil('wow', r3), pl = dil('cloche_plate', r3), dp = dil('dome', r3), rp = dil('rays', r3), dira = bod(r3, [.53, .5]);
     dej('wave_big', { x: wb.x - S * .9, y: wb.y + S * .12 }, wb.w, { r: -12 });
     dej('wave_small', { x: ws.x - S * .9, y: ws.y }, ws.w);
-    const hreben = bod(r1, [.66, .32]);
-    VECI.forEach(k => dej(k, hreben, S * M[k][2] / 2048 * .62, { s: .2, r: rnd(-90, 90) }));
+    // věci začínají na vlně mimo scénu a připlují spolu s ní
+    // věci se vezou po hřbetu vlny: střed nad horní hranou o kus víc než polovinu výšky
+    const nadHrbetem = (k, fx) => { const w = S * M[k][2] / 2048 * .62, h = w * M[k][3] / M[k][2]; return { x: r1.x + S * fx, y: r1.y + S * hrbet(fx) - h * .42 }; };
+    VECI.forEach(k => dej(k, nadHrbetem(k, -.3), S * M[k][2] / 2048 * .62, { r: 0 }));
+    O.spring.classList.add('kresba-smycka');
     dej('paper', { x: pp.x, y: pp.y - S * .45 }, pp.w, { r: -14 });
     dej('scribble', sc, S * .62, { s: 0, r: -270 });
     dej('wow', wp, wp.w);
@@ -173,46 +196,64 @@
     dej('dome', { x: dp.x, y: dp.y - S * .9 }, dp.w);
     O.dome.style.transformOrigin = '85% 100%';
     dej('rays', rp, rp.w, { s: .4 });
+    // pružina od středu papíru pod poklop: délka podle vzdálenosti, šířka s rozumnou mezí
+    const sdx = dira.x - sc.x, sdy = dira.y - sc.y, sL = Math.hypot(sdx, sdy);
+    O.spring.style.width = Math.min(sL * .44, S * .62) + 'px';
+    O.spring.style.height = sL + 'px';
+    nastav('spring', { x: sc.x, y: sc.y, r: Math.atan2(sdy, sdx) * 180 / Math.PI - 90, ds: 0, dz: 0 });
 
-    /* 1 flow: vlna připluje a vyplaví věci */
+    /* 1 flow: vlna připluje a po jejím hřbetu jedna po druhé připlují věci */
     textDovnitr(1, 0);
-    to('wave_big', { x: wb.x, y: wb.y, r: 0, o: 1 }, 0, 1.4, ease.p3o);
-    to('wave_small', { x: ws.x, o: 1 }, .2, 1.3, ease.p3o);
-    zavolej(1, () => pohupuj('vlna'));
+    to('wave_big', { x: wb.x, y: wb.y, r: 0, o: 1 }, 0, 1.3, ease.p3o);
+    to('wave_small', { x: ws.x, o: 1 }, .15, 1.2, ease.p3o);
+    zavolej(1.3, () => pohupuj('vlna'));
     VECI.forEach((k, i) => {
-      to(k, { o: 1 }, 1 + i * .13, .2);
-      oblouk(k, hreben, bod(r1, F1[i]), 1 + i * .13, 1.1, S * .28, { s: 1, r: rnd(-15, 15) });
+      const t = .8 + i * .6, kam = CIL1[i], d = 1.5 + kam * 1.1, kyv = rnd(2.5, 3.5);
+      to(k, { o: 1 }, t, .45);
+      // cesta po hřbetu: vodorovně plynule zpomaluje, svisle drží hranu vlny a lehce se houpe
+      to(k, (q, st) => {
+        const fx = -.3 + (kam + .3) * q, p = nadHrbetem(k, fx);
+        const sklon = (hrbet(fx + .02) - hrbet(fx - .02)) / .04;
+        st.x = p.x; st.y = p.y - S * .025 * Math.sin(q * Math.PI * kyv) * (1 - q);
+        st.r = Math.atan(sklon) * 180 / Math.PI * .7 * (1 - q * .6);
+      }, t, d, ease.p2o);
+      plan[k].x = nadHrbetem(k, kam).x; plan[k].y = nadHrbetem(k, kam).y;
+      plan[k].r = Math.atan((hrbet(kam + .02) - hrbet(kam - .02)) / .04) * 180 / Math.PI * .28;
     });
-    zavolej(2.2, () => pohupuj('veci'));
+    zavolej(.8 + 3 * .6 + 1.5 + .2 * 1.1, () => pohupuj('veci'));
 
-    /* 2 zhmotnění: věci doletí na papír, čmáranice je spolkne */
+    /* 2 zhmotnění: věci sklouznou na papír a zamotají se do čmáranice */
     const p2 = P2t; brany.push({ t: p2, n: 2 });
     textDovnitr(2, p2);
     to('paper', { y: pp.y, r: -2, o: 1 }, p2, 1, ease.back(1.6));
-    VECI.forEach((k, i) => oblouk(k, bod(r1, F1[i]), bod(r2, P2[i]), p2 + .7 + i * .14, 1.05, S * .22, { s: .72, r: (Math.random() < .5 ? '-=360' : '+=360') }));
-    to('scribble', { s: 1, r: 0, o: 1 }, p2 + 2.4, 1, ease.back(1.7));
-    zavolej(p2 + 2.6, () => pohupuj('cmaranice'));
     VECI.forEach((k, i) => {
-      to(k, { x: sc.x, y: sc.y, s: .05, r: '+=540', o: 0 }, p2 + 3.2 + i * .16, .55, ease.p2i);
-      to('scribble', { s: 1.12 }, p2 + 3.7 + i * .16, .2, ease.p1o, true);
+      const na = bod(r2, P2[i]);
+      to(k, { x: na.x, y: na.y, s: .72, r: rnd(-12, 12) }, p2 + .6 + i * .15, 1.15, ease.p2io);
+    });
+    to('scribble', { s: 1, r: 0, o: 1 }, p2 + 2.3, .9, ease.back(1.7));
+    zavolej(p2 + 2.5, () => pohupuj('cmaranice'));
+    VECI.forEach((k, i) => {
+      to(k, { x: sc.x, y: sc.y, s: .05, r: '+=540', o: 0 }, p2 + 2.9 + i * .2, .6, ease.p2i);
+      to('scribble', { s: 1.12 }, p2 + 3.4 + i * .2, .2, ease.p1o, true);
     });
 
-    /* 3 wow: čmáranice pod poklop, poklop se zvedne a pod ním je wow */
+    /* 3 wow: čmáranice se rozmotá na smyčku, ta vteče pod poklop, poklop se zvedne */
     const p3 = P3t; brany.push({ t: p3, n: 3 });
     textDovnitr(3, p3);
     to('cloche_plate', { y: pl.y, o: 1 }, p3, .7, ease.p3o);
     to('dome', { y: dp.y - S * .42, r: 8, o: 1 }, p3, .7, ease.p3o);
-    oblouk('scribble', sc, dira, p3 + .3, 1, S * .35, { s: .4 });
-    to('dome', { y: dp.y, r: 0 }, p3 + 1.2, .45, ease.bounce);
-    to('scribble', { o: 0 }, p3 + 1.5, 0);
-    to('wow', { o: 1 }, p3 + 1.5, 0);
-    to('cloche_plate', { o: 0 }, p3 + 1.5, 0);
-    to('dome', { x: dp.x + S * .06, y: dp.y - S * .44, r: 14 }, p3 + 1.85, .8, ease.back(1.6));
-    to('rays', { s: 1, o: 1 }, p3 + 1.95, .6, ease.back(2.2));
-    to('wow', { s: 1.1 }, p3 + 1.95, .36, ease.p2o, true);
-    zavolej(p3 + 2.4, () => wow.classList.add('otevreny'));
-    zavolej(p3 + 2.7, () => pohupuj('konec'));
-    KONEC = p3 + 3.6;
+    to('scribble', { s: 0, r: '-=900', o: 0 }, p3 + .4, 1.3, ease.p2i);
+    to('spring', { dz: 1 }, p3 + .45, 1.5, ease.p2io);
+    to('spring', { ds: 1 }, p3 + 1.5, 1.1, ease.p2i);
+    to('dome', { y: dp.y, r: 0 }, p3 + 2.5, .45, ease.bounce);
+    to('wow', { o: 1 }, p3 + 2.8, 0);
+    to('cloche_plate', { o: 0 }, p3 + 2.8, 0);
+    to('dome', { x: dp.x + S * .06, y: dp.y - S * .44, r: 14 }, p3 + 3.15, .8, ease.back(1.6));
+    to('rays', { s: 1, o: 1 }, p3 + 3.25, .6, ease.back(2.2));
+    to('wow', { s: 1.12 }, p3 + 3.25, .4, ease.p2o, true);
+    zavolej(p3 + 3.7, () => wow.classList.add('otevreny'));
+    zavolej(p3 + 4, () => pohupuj('konec'));
+    KONEC = p3 + 4.9;
     cas = 0; vykresli(0);
   }
 

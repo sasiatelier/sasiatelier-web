@@ -202,6 +202,9 @@ p { max-width: var(--measure); text-wrap: pretty; }
 .kroky-kresby { position: absolute; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
 .kroky-kresby .kresba { position: absolute; left: 0; top: 0; opacity: 0; visibility: hidden; will-change: transform; }
 .kroky-kresby img { display: block; width: 100%; height: auto; }
+/* dlouhá smyčka (pružina), do které se čmáranice rozmotá; natáhne se od papíru pod poklop */
+.kroky-kresby .kresba-smycka { transform-origin: 0 0; }
+.kroky-kresby .kresba-smycka img { width: 100%; height: 100%; }
 .kroky-znovu { display: flex; margin: var(--s-6) auto 0; position: relative; z-index: 6; }
 .kroky-znovu[hidden] { display: none; }
 

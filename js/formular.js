@@ -43,7 +43,7 @@
       return;
     }
     if (r.ok && odpoved.success !== false) {
-      form.reset(); stav.textContent = 'Děkuju, zpráva dorazila. Ozvu se do dvou pracovních dnů.';
+      form.reset(); stav.textContent = 'Děkuju, zpráva dorazila. Do dvou pracovních dnů se vám ozvu e-mailem a domluvíme si schůzku, osobně v Děčíně, nebo online.';
     } else {
       // ukážeme i důvod od Web3Forms, ať je jasné, co opravit
       stav.textContent = 'Zprávu se nepodařilo odeslat' + (odpoved.message ? ' (' + odpoved.message + ')' : ' (chyba ' + r.status + ')') + '. Napište mi prosím na ateliersasi@gmail.com.';

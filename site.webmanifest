@@ -1,0 +1,11 @@
+{
+  "name": "Sasi Atelier",
+  "short_name": "Sasi Atelier",
+  "icons": [
+    { "src": "/img/ikona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/ikona-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#F04A23",
+  "background_color": "#F7F3EE",
+  "display": "browser"
+}

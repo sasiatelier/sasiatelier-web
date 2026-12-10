@@ -1,12 +1,17 @@
-/* Kruh ukázek: karty stojí na kruhu. Prostřední je největší a má popisek,
-   do stran se zmenšují a zajíždí pod pevné rýhované sklo na krajích. Kruh se sám po chvíli otočí o kus dál.
-   Počítač: pohyb myši bez držení kruhem pomalu otáčí (u kraje rychleji, uprostřed stojí),
-   tahem myší se otáčí rychle, klik na boční kartu ji přitočí doprostřed.
-   Mobil: otáčí se tahem prstu do stran, klepnutí na boční kartu ji přitočí.
-   Šipky na klávesnici otáčí. Kdo má vypnuté animace, kruh se sám netočí. */
+/* Co už vzniklo: projekty běží dokola na kruhu, po krajích pod rýhovaným sklem.
+   Jak projekt projíždí středem, celá sekce se přebarví do jeho barev
+   a pod kruhem se ukáže jeho příběh a další fotky.
+   Kruh se zastaví: najetím myší (pak ho otáčí pohyb myši ke krajům), klepnutím na projekt,
+   tahem do strany nebo šipkami. Tlačítko „Točit dál“ ho znovu rozjede.
+   Na začátku stojí na prvním projektu. Kdo má vypnuté animace, kruh se sám netočí. */
 (function () {
-  const kruh = document.querySelector('.kruh');
+  const sekce = document.querySelector('.svet');
+  const kruh = sekce && sekce.querySelector('.kruh');
   if (!kruh) return;
+  const projekty = [...sekce.querySelectorAll('.svet-projekt')];
+  const tlacitkoDal = sekce.querySelector('.svet-dal');
+  let zastaveno = true, aktivni = null;
+  const RYCHLOST = .22;                         // karet za sekundu, když kruh běží sám
   const rada = kruh.querySelector('.kruh-rada');
   let karty = [...rada.children];
 
@@ -17,26 +22,49 @@
   }
   const n = karty.length;
   const klid = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const KROK = 1500, CAS = 650;                // jak často se otočí a jak dlouho otáčení trvá (ms)
+  const CAS = 650;                             // jak dlouho trvá přitočení na projekt (ms)
 
-  let poloha = 0, anim = null, tah = null, nad = false, fokus = false, dalsi = performance.now() + KROK;
+  let poloha = 0, anim = null, tah = null, nad = false, fokus = false, dalsi = 0;
   let mysX = null, posledniT = performance.now();
   const MYS_RYCHLOST = .9, MRTVA = .2;      // karet za sekundu u kraje, klidné pásmo uprostřed
 
   function rozmisti() {
-    const W = kruh.clientWidth, R = Math.min(W * .44, 540);
+    const W = kruh.clientWidth, R = Math.min(W * .46, 600);
     let stred = null, min = 9;
     karty.forEach((k, i) => {
       let d = ((i - poloha) % n + n) % n; if (d > n / 2) d -= n;     // vzdálenost od středu v kartách
       const a = d * 2 * Math.PI / n, hloubka = (Math.cos(a) + 1) / 2;  // 1 = vpředu, 0 = vzadu
-      const x = Math.sin(a) * R, s = .42 + .58 * Math.pow(hloubka, 1.3);
+      const x = Math.sin(a) * R, s = .3 + 1 * Math.pow(hloubka, 4);   // prostřední karta je zvětšená
       k.style.transform = `translateX(${x}px) scale(${s})`;
       k.style.zIndex = Math.round(hloubka * 100);
       if (Math.abs(d) < min) { min = Math.abs(d); stred = k; }
     });
     karty.forEach(k => k.classList.toggle('stred', k === stred && min < .25));
+    stredni = min < .3 ? stred : null;
+    ukazProjekt();                                // barvy se mění hned, jak projekt projíždí středem
     kresliSklo();
   }
+  let stredni = null;
+
+  // zastavený kruh: sekce převezme barvy projektu uprostřed a ukáže jeho příběh
+  function ukazProjekt() {
+    if (!stredni) return;
+    const id = stredni.dataset.projekt;
+    if (id === aktivni) return;
+    aktivni = id;
+    const p = projekty.find(x => x.dataset.projekt === id);
+    projekty.forEach(x => x.hidden = x !== p);
+    sekce.style.setProperty('--p-bg', p.dataset.bg);
+    sekce.style.setProperty('--p-text', p.dataset.text);
+    sekce.style.setProperty('--p-akcent', p.dataset.akcent);
+    sekce.style.setProperty('--p-detail', p.dataset.detail || p.dataset.akcent);
+    sekce.classList.add('zastaveno');
+    prebarvuje = performance.now() + 900;
+  }
+  let prebarvuje = 0;                            // do kdy sklo překreslovat, než doběhne změna barvy sekce
+  function rozjed() { zastaveno = false; }
+  const zastav = () => { zastaveno = true; };
+  tlacitkoDal.addEventListener('click', () => { rozjed(); nad = false; });
 
   /* ---- pevné rýhované sklo na levém a pravém kraji kruhu ----
      Každý snímek se karty překreslí do skryté scény a sklo z ní láme obraz,
@@ -59,21 +87,24 @@
 
   function kresliSklo() {
     const r = kruh.getBoundingClientRect();
-    const obr0 = karty[0].querySelector('img');
-    const vyska = r.height + 24 + 40;            // sklo sahá od 24 px nad kartami až kus pod popisek
+    const nad = 24;                               // sklo začíná kousek nad kartami
+    const vyska = r.height + nad + 40;           // až kus pod popisek
     dpr = Math.min(devicePixelRatio || 1, 2);
     if (SW !== r.width || SH !== vyska) {
       SW = r.width; SH = vyska;
       for (const c of [plat, scena]) { c.width = Math.round(SW * dpr); c.height = Math.round(SH * dpr); }
       plat.style.height = SH + 'px';
-      pozadi = getComputedStyle(document.body).backgroundColor;
     }
-    const top = r.top - 24;                      // sklo začíná 24 px nad kartami
+    plat.style.top = -nad + 'px';
+    pozadi = getComputedStyle(sekce).backgroundColor;    // sklo láme i barvu sekce, která se mění
+    const top = r.top - nad;
     // scéna: pozadí a karty ve stejném pořadí a velikosti jako na stránce
     sx.setTransform(dpr, 0, 0, dpr, 0, 0);
     sx.fillStyle = pozadi; sx.fillRect(0, 0, SW, SH);
     [...karty].sort((a, b) => a.style.zIndex - b.style.zIndex).forEach(k => {
-      const im = k.querySelector('img'); if (!im.complete || !im.naturalWidth) return;
+      const im = k.querySelector('img');
+      if (!im) { const q = k.querySelector('.karta-obraz').getBoundingClientRect(); sx.fillStyle = 'rgba(201,54,20,.85)'; sx.fillRect(q.left - r.left, q.top - top, q.width, q.height); return; }
+      if (!im.complete || !im.naturalWidth) return;
       const q = im.getBoundingClientRect();
       sx.save();
       sx.shadowColor = 'rgba(28,25,23,.3)'; sx.shadowBlur = 40 * q.width / 340; sx.shadowOffsetY = 20 * q.width / 340;
@@ -114,7 +145,7 @@
     h.addColorStop(0, 'rgba(210,200,190,.55)'); h.addColorStop(1, 'rgba(210,200,190,0)');
     px.fillStyle = h; px.fillRect(Math.min(H - ven * 1.5, H - ven * 7), 0, 5.5, SH);
   }
-  karty.forEach(k => { const im = k.querySelector('img'); if (!im.complete) im.addEventListener('load', kresliSklo, { once: true }); });
+  karty.forEach(k => { const im = k.querySelector('img'); if (im && !im.complete) im.addEventListener('load', kresliSklo, { once: true }); });
 
   const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
   function otoc(cil) {
@@ -131,15 +162,17 @@
       const sila = Math.abs(o) < MRTVA ? 0 : (Math.abs(o) - MRTVA) / (1 - MRTVA);
       if (sila > 0) poloha += Math.sign(o) * sila * sila * MYS_RYCHLOST * dt * 2;
       else poloha += (Math.round(poloha) - poloha) * Math.min(1, dt * 4);   // dojede na nejbližší kartu
+      if (sila > 0) dalsi = t + 350;               // nový projekt se ukáže, až se kruh chvíli nehýbe
       rozmisti();
     }
     if (anim) {
       const p = Math.min(1, (t - anim.t0) / CAS);
       poloha = anim.od + (anim.cil - anim.od) * ease(p); rozmisti();
-      if (p >= 1) { anim = null; poloha = ((Math.round(poloha) % n) + n) % n; rozmisti(); dalsi = t + KROK; }
-    } else if (!klid && !nad && !fokus && !tah && t > dalsi && videt) {
-      otoc(Math.round(poloha) + 1);
+      if (p >= 1) { anim = null; poloha = ((Math.round(poloha) % n) + n) % n; rozmisti(); ukazProjekt(); }
+    } else if (!zastaveno && !klid && !tah && videt) {
+      poloha += RYCHLOST * dt; rozmisti();         // kruh běží sám
     }
+    if (t < prebarvuje) kresliSklo();
     requestAnimationFrame(smycka);
   }
 
@@ -149,7 +182,7 @@
   // tah myší i prstem
   kruh.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    anim = null;
+    anim = null; zastav();
     tah = { x: e.clientX, y: e.clientY, od: poloha, pohnul: false, id: e.pointerId, cil: e.target.closest('.karta') };
   });
   kruh.addEventListener('pointermove', e => {
@@ -176,17 +209,53 @@
   kruh.addEventListener('pointerup', pust);
   kruh.addEventListener('pointercancel', () => { if (tah) { otoc(Math.round(poloha)); tah = null; kruh.classList.remove('tahne'); } });
 
-  kruh.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') nad = true; });
-  kruh.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { nad = false; mysX = null; otoc(Math.round(poloha)); } });
+  kruh.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { nad = true; if (!zastaveno) { zastav(); otoc(Math.round(poloha)); } } });
+  kruh.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { nad = false; mysX = null; if (zastaveno && !anim) otoc(Math.round(poloha)); } });
   kruh.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mysX = e.clientX; });
   kruh.addEventListener('focus', () => fokus = true);
-  kruh.addEventListener('blur', () => { fokus = false; dalsi = performance.now() + KROK; });
+  kruh.addEventListener('blur', () => { fokus = false; });
   kruh.addEventListener('keydown', e => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    e.preventDefault(); otoc(Math.round(poloha) + (e.key === 'ArrowRight' ? 1 : -1));
+    e.preventDefault(); zastav(); otoc(Math.round(poloha) + (e.key === 'ArrowRight' ? 1 : -1));
   });
 
   addEventListener('resize', rozmisti);
-  rozmisti();
+  rozmisti(); ukazProjekt();
   requestAnimationFrame(smycka);
+})();
+
+/* Fotky u projektu: klepnutím se fotka zvětší přes celou obrazovku.
+   Listuje se šipkami, tahem prstem do strany a klávesami. Zavírá se křížkem, Esc nebo klepnutím vedle. */
+(function () {
+  const okno = document.querySelector('.svet-okno');
+  if (!okno) return;
+  const foto = okno.querySelector('.svet-okno-foto'), stav = okno.querySelector('.svet-okno-stav');
+  let fotky = [], i = 0;
+  const ukaz = k => {
+    i = (k + fotky.length) % fotky.length;
+    foto.src = fotky[i].currentSrc || fotky[i].src; foto.alt = fotky[i].alt;
+    stav.textContent = fotky.length > 1 ? `${i + 1} / ${fotky.length}` : '';
+    okno.querySelectorAll('.svet-okno-sipka').forEach(b => b.hidden = fotky.length < 2);
+  };
+  document.querySelectorAll('.svet-foto').forEach(b => b.addEventListener('click', () => {
+    fotky = [...b.closest('.svet-fotky').querySelectorAll('img')];
+    ukaz(fotky.indexOf(b.querySelector('img')));
+    okno.showModal ? okno.showModal() : okno.setAttribute('open', '');
+    document.documentElement.classList.add('okno-otevrene');
+  }));
+  okno.addEventListener('close', () => document.documentElement.classList.remove('okno-otevrene'));
+  okno.querySelector('.svet-okno-zavrit').addEventListener('click', () => okno.close());
+  okno.querySelectorAll('.svet-okno-sipka').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); ukaz(i + +b.dataset.smer); }));
+  okno.addEventListener('click', e => { if (e.target === okno) okno.close(); });
+  okno.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') ukaz(i + 1);
+    if (e.key === 'ArrowLeft') ukaz(i - 1);
+  });
+  let x0 = null;
+  okno.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  okno.addEventListener('pointerup', e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50 && fotky.length > 1) ukaz(i + (dx < 0 ? 1 : -1));
+  });
 })();

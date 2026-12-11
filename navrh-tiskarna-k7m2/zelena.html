@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jak tiskneme (zelená varianta)</title>
+<meta name="claude:search" content="Interaktivní prototyp stránky tiskárny s pásem barevných koleček s produkty, který krok za krokem ukazuje, jak funguje ofsetový stroj, od kontroly dat po knihárnu. Animovaný arch projíždí čtyřmi tiskovými věžemi a skládá se z barev CMYK. Posuvník s počtem kusů ukazuje, proč cena za kus s nákladem klesá. Vysvětlovač výroby a cenová kalkulačka v jednom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: vstřícná dílna, mluví na zákazníka, žádné varování velkými písmeny
+   IDEA: tiskový arch se soutiskovými a ořezovými značkami, který projíždí strojem
+   PICTURE: zjednodušený čtyřbarvový ofsetový stroj, arch se skládá z barev C M Y K
+   COLOUR and TYPE: papírová bílá, procesní barvy v plných plochách, černá jako čtvrtá barva; Archivo 800 + 400
+   LAYOUT: otázka nahoře, stroj přes celou šířku, kroky pod ním, pak cenový pás v plné azurové */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#151515);--ink:light-dark(#161616,#f2f0ea);--mute:light-dark(#5d5a55,#a9a59d);--line:light-dark(#d9d5cc,#34322f);--card:light-dark(#ffffff,#1f1e1c);--c:#00a0e0;--m:#e5007e;--y:#ffe100;--k:#161616;--metal:light-dark(#cfd3d6,#4a4f53);--body:light-dark(#e9e6df,#2a2927);--acc:var(--m);--acct:var(--m);--acc-ink:#fff;--b2:var(--c);--b2i:#0b1b24;--b3:var(--y);--b3i:#161616;--dk:#161616;--cta:var(--m);--cta-i:#fff;--mark:var(--m)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* zelená varianta: barvy současného webu tiskárny */
+:root{--acc:#6bbd06;--acct:#3f7a00;--acc-ink:#1d2a0c;--b2:#6bbd06;--b2i:#16220a;--b3:#f5b900;--b3i:#2b343b;--dk:#2b343b;--cta:#f5b900;--cta-i:#2b343b;--mark:#ffffff}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;color:var(--ink)}
+.brand svg{width:30px;height:30px}
+.note{font-size:13px;color:var(--mute)}
+</style>
+<header class="top">
+  <a class="brand" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 2v36M2 20h36" stroke="currentColor" stroke-width="2.5"/></svg>Děčínská tiskárna</a>
+  <span class="note">Návrh stránky „Jak tiskneme“ v barvách současného webu · prototyp Sasi Atelier</span>
+</header>
+
+<style>
+.hero{padding-bottom:8px}
+.hero h1{font-size:clamp(32px,6vw,52px);max-width:16ch}
+.hero p{font-size:17px;max-width:56ch;color:var(--mute);margin:14px 0 0}
+</style>
+<section class="band hero"><div class="wrap">
+  <h1>Proč 100 letáků stojí skoro jako 500?</h1>
+  <p>Protože nejvíc práce je hotové dřív, než vyjede první arch. Projděte si s námi cestu vaší zakázky strojem.</p>
+</div></section>
+
+<style>
+.press{padding-top:12px}
+.stage{overflow:hidden}
+.stage{overflow-x:auto;scrollbar-width:thin}
+.stage svg{display:block;width:100%;min-width:660px;height:auto}
+.part{transition:opacity .35s}
+.stage[data-step] .part{opacity:.18}
+.stage[data-step="1"] .p1,.stage[data-step="2"] .p2,.stage[data-step="3"] .p3,.stage[data-step="4"] .p4,.stage[data-step="5"] .p5,.stage[data-step="6"] .p6{opacity:1}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 2.4s linear infinite;animation-play-state:paused}
+.running .spin{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lbl{font:700 15px Archivo,sans-serif;fill:var(--ink)}
+.lbl.s{font-weight:500;font-size:13px;fill:var(--mute)}
+.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:18px}
+@media(min-width:860px){.steps{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+.dots{display:flex;flex-wrap:wrap;gap:0 22px;list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+@media(min-width:860px){.dots{flex-direction:column}}
+.dots button{display:flex;align-items:baseline;gap:10px;min-height:44px;padding:10px 0;border:0;background:transparent;color:var(--mute);font-weight:500;font-size:17px;text-align:left}
+.dots button span{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.dots button[aria-current=true]{color:var(--ink);font-weight:800}
+.dots button[aria-current=true] span{color:var(--acct)}
+.card{padding:4px 0 0}
+.card h2{font-size:clamp(26px,3.4vw,34px)}
+.card p{margin:12px 0 0;font-size:17px;max-width:60ch}
+.card .fact{margin-top:18px;padding:2px 0 2px 16px;border-left:3px solid var(--acc);font-size:16px;font-weight:500;max-width:60ch}
+.nav{display:flex;gap:10px;margin-top:18px}
+.nav button{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:700}
+.nav button.go{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.nav button:disabled{opacity:.35;cursor:default}
+</style>
+<section class="band press"><div class="wrap">
+  <div class="stage" id="stage" data-step="1">
+    <svg id="press" viewBox="0 0 900 440" role="img" aria-labelledby="pressT">
+      <title id="pressT">Zjednodušený čtyřbarvový ofsetový stroj: nakladač archů, čtyři tiskové věže a vykladač</title>
+      <defs>
+        <g id="cyl"><circle r="30" fill="var(--metal)" stroke="var(--ink)" stroke-width="2"/><path class="spin" d="M0-26v52M-26 0h52" stroke="var(--ink)" stroke-width="1.5" opacity=".5"/></g>
+        <pattern id="crops" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10L10 0" stroke="var(--line)" stroke-width="1"/></pattern>
+      </defs>
+
+      <!-- krok 1: data -->
+      <g class="part p1" transform="translate(28 30)">
+        <rect x="8" y="8" width="96" height="124" rx="4" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="20" y="22" width="72" height="44" fill="var(--metal)"/>
+        <circle cx="74" cy="44" r="12" fill="var(--acc)"/>
+        <rect x="20" y="76" width="56" height="6" fill="var(--ink)"/><rect x="20" y="90" width="72" height="4" fill="var(--mute)"/><rect x="20" y="100" width="64" height="4" fill="var(--mute)"/>
+        <path d="M0 8h-0M8 0v-0M0 8H-8M8 0V-8M104 0V-8M112 8h-8M0 132h-8M8 140v8M112 132h-8M104 140v8" stroke="var(--ink)" stroke-width="1.5"/>
+        <text class="lbl" x="0" y="172">Vaše PDF</text>
+        <text class="lbl s" x="0" y="190">spadávka, rozlišení, CMYK</text>
+      </g>
+
+      <!-- stroj -->
+      <g class="part p3 p4">
+        <rect x="30" y="250" width="110" height="18" fill="var(--body)" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="40" y="236" width="90" height="14" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/>
+        <rect x="40" y="226" width="90" height="10" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/>
+        <text class="lbl s" x="40" y="296">nakladač</text>
+      </g>
+      <g id="units"></g>
+
+      <!-- arch na cestě -->
+      <g id="sheet" class="part p3 p4" transform="translate(40 300)">
+        <rect width="74" height="10" rx="1" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/>
+      </g>
+
+      <!-- krok 3: makulatura -->
+      <g class="part p3" transform="translate(745 332)">
+        <g id="waste"></g>
+        <text class="lbl s" x="0" y="70">náběhové archy</text>
+      </g>
+
+      <!-- krok 5: vykladač a řezačka -->
+      <g class="part p4 p5" transform="translate(760 226)">
+        <rect x="0" y="24" width="100" height="18" fill="var(--body)" stroke="var(--ink)" stroke-width="2"/>
+        <g id="pile"></g>
+        <text class="lbl s" x="0" y="70">vykladač</text>
+      </g>
+      <g class="part p5" transform="translate(760 40)">
+        <rect x="0" y="40" width="100" height="70" rx="4" fill="var(--body)" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="10" y="20" width="80" height="12" fill="var(--metal)" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M50 32v30" stroke="var(--acc)" stroke-width="3" stroke-dasharray="5 4"/>
+        <text class="lbl" x="0" y="134">řezačka</text>
+      </g>
+
+      <!-- krok 6: knihárna -->
+      <g class="part p6" transform="translate(400 296) scale(.75)">
+        <path d="M0 70l60-26 60 26-60 26z" fill="var(--acc)" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M0 70v44l60 26V96zM120 70v44l-60 26V96z" fill="var(--body)" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M-70 60h50v66h-50z" fill="#fff" stroke="var(--ink)" stroke-width="2"/><path d="M-45 60v66" stroke="var(--acc)" stroke-width="2.5" stroke-dasharray="4 4"/>
+        <text class="lbl" x="-70" y="166" font-size="19">skládání, vazba, balení</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="steps">
+    <ol class="dots" id="dots" aria-label="Kroky výroby"></ol>
+    <div>
+      <article class="card" aria-live="polite">
+        <h2 id="stepT"></h2>
+        <p id="stepP"></p>
+        <div class="fact" id="stepF"></div>
+      </article>
+      <div class="nav"><button id="prev">Zpět</button><button id="next" class="go">Další krok</button></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.price{background:var(--b2);color:var(--b2i);margin-top:clamp(28px,5vw,56px)}
+.price h2{font-size:clamp(30px,4.6vw,46px);max-width:20ch}
+.price .lead{font-size:17px;max-width:58ch;margin:12px 0 0}
+.calc{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:26px}
+@media(min-width:860px){.calc{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.panel{color:#0b1b24}
+.big{font-size:clamp(40px,7vw,64px);font-weight:800;line-height:1;white-space:nowrap}
+.sub{font-size:16px;color:#0b1b24;margin-top:6px}
+input[type=range]{width:100%;height:44px;accent-color:#0b1b24;margin-top:14px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #0b1b24;background:transparent;color:#0b1b24;font-weight:700;font-size:15px}
+.presets button[aria-pressed=true]{background:#0b1b24;color:#fff}
+.split{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-top:18px}
+.split div{display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;transition:width .3s}
+.legend{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#0b1b24;margin-top:6px}
+.verdict{margin-top:20px;padding-left:16px;border-left:3px solid #0b1b24;font-size:17px;font-weight:500}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.disclaim{font-size:13px;margin-top:16px;color:#123}
+</style>
+<section class="band price" id="cena"><div class="wrap">
+  <h2>Kolik stojí jeden kus? Zkuste si to</h2>
+  <p class="lead">Desky a seřízení stroje zaplatíte jednou, ať tisknete sto kusů, nebo pět tisíc. Posuňte počet a sledujte, jak cena za leták padá.</p>
+  <div class="calc">
+    <div class="panel">
+      <div class="presets" id="presets"></div>
+      <label for="qty" class="sub" style="display:block;margin-top:16px">Počet letáků A5, oboustranně barevně</label>
+      <input id="qty" type="range" min="0" max="100" value="23">
+      <div class="big" id="pp"></div>
+      <div class="sub" id="tot"></div>
+      <div class="split" aria-hidden="true"><div id="sa" style="background:#0b1b24;color:#fff"></div><div id="sb" style="background:#fff;color:#0b1b24"></div></div>
+      <div class="legend"><span>příprava: desky a seřízení</span><span>papír, barva, čas stroje</span></div>
+      <div class="verdict" id="verd"></div>
+    </div>
+    <div class="panel">
+      <div class="sub" style="margin:0 0 8px;font-weight:700">Cena za kus podle nákladu</div>
+      <div class="fig"><svg id="chart" role="img" aria-label="Graf ceny za kus pro ofsetový a digitální tisk podle počtu kusů"></svg></div>
+    </div>
+  </div>
+  <p class="disclaim">Ukázková čísla pro prototyp. Skutečné ceny doplní tiskárna.</p>
+</div></section>
+
+<style>
+.pod h2{font-size:clamp(30px,4.6vw,46px);max-width:22ch}
+.pod .lead{font-size:17px;max-width:60ch;margin:12px 0 0;color:var(--mute)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,40px);margin-top:28px;max-width:620px}
+.pair figure{margin:0}.pair svg{width:100%;height:auto;display:block}
+.pair figcaption{margin-top:8px;font-weight:700;font-size:16px}
+.pair figcaption span{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.chk{list-style:none;counter-reset:c;margin:34px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0 48px;max-width:1100px}
+@media(min-width:860px){.chk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chk li{counter-increment:c;padding:16px 0 16px 44px;border-top:1px solid var(--line);position:relative}
+.chk li::before{content:counter(c);position:absolute;left:0;top:14px;font-weight:800;font-size:22px;color:var(--acct)}
+.chk b{display:block;font-size:17px}
+.chk span{color:var(--mute)}
+.ai{margin-top:34px;max-width:64ch;padding-left:16px;border-left:3px solid var(--ink);font-size:17px}
+.help{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:28px}
+.help p{margin:0;font-size:17px;font-weight:500;max-width:46ch}
+.ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);color:var(--ink);font-weight:700;text-decoration:none}
+</style>
+<section class="band pod" id="podklady"><div class="wrap">
+  <h2>Jak připravit podklady, aby tisk vyšel napoprvé</h2>
+  <p class="lead">Na monitoru vypadá skoro každý soubor dobře, chyby se ukážou až na papíře. S tímhle postupem projdete naší kontrolou napoprvé.</p>
+  <div class="pair">
+    <figure>
+      <svg viewBox="0 0 220 300" role="img" aria-label="Správně připravený leták: pozadí přesahuje ořez o spadávku a text je v bezpečné zóně">
+        <rect x="6" y="6" width="208" height="288" fill="var(--acc)" opacity=".28"/>
+        <rect x="18" y="18" width="184" height="264" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="32" y="32" width="156" height="236" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="4 4"/>
+        <rect x="44" y="48" width="104" height="14" fill="var(--ink)"/><rect x="44" y="70" width="80" height="6" fill="var(--ink)" opacity=".6"/>
+        <rect x="44" y="232" width="132" height="6" fill="var(--ink)" opacity=".6"/><rect x="44" y="244" width="96" height="6" fill="var(--ink)" opacity=".6"/>
+        <path d="M18 0v10M202 0v10M18 290v10M202 290v10M0 18h10M0 282h10M210 18h10M210 282h10" stroke="var(--ink)" stroke-width="1.5"/>
+      </svg>
+      <figcaption>Takhle ano<span>Pozadí přesahuje ořez o 3 mm, text drží odstup od okraje.</span></figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 220 300" role="img" aria-label="Špatně připravený leták: pozadí končí na hraně a text je u okraje, po ořezu zůstane bílý proužek">
+        <rect x="18" y="18" width="178" height="264" fill="var(--acc)" opacity=".28"/>
+        <rect x="18" y="18" width="184" height="264" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="196" y="18" width="6" height="264" fill="#fff"/>
+        <rect x="20" y="22" width="150" height="14" fill="var(--ink)"/><rect x="20" y="268" width="176" height="6" fill="var(--ink)" opacity=".6"/>
+        <path d="M18 0v10M202 0v10M18 290v10M202 290v10M0 18h10M0 282h10M210 18h10M210 282h10" stroke="var(--ink)" stroke-width="1.5"/>
+      </svg>
+      <figcaption>Takhle ne<span>Bez spadávky zůstane po ořezu bílý proužek a text u kraje se může uříznout.</span></figcaption>
+    </figure>
+  </div>
+  <ol class="chk">
+    <li><b>Spadávka 3 mm</b><span>Pozadí a fotky, které mají jít až do kraje, protáhněte o 3 mm za formát. Řezačka nikdy neřízne na desetinu milimetru přesně.</span></li>
+    <li><b>Text a loga aspoň 5 mm od okraje</b><span>Všechno důležité nechte uvnitř bezpečné zóny, ať o nic nepřijdete.</span></li>
+    <li><b>Barvy v CMYK</b><span>Obrazovka svítí v RGB. Zářivě modrá nebo zelená z monitoru se na papíře vytiskne tlumeněji, proto barvy převeďte předem a uvidíte skutečný výsledek.</span></li>
+    <li><b>Obrázky v 300 dpi ve skutečné velikosti</b><span>Fotka stažená z webu má často jen 72 dpi. Na monitoru je ostrá, na letáku rozmazaná.</span></li>
+    <li><b>Písma v křivkách nebo vložená do PDF</b><span>Jinak je náš počítač nahradí jiným písmem a české znaky se mohou rozsypat.</span></li>
+    <li><b>Export do PDF pro tisk</b><span>Ideálně PDF/X-1a nebo PDF/X-4, se spadávkou a ořezovými značkami. Vizitky a letáky po jednotlivých stranách.</span></li>
+  </ol>
+  <p class="ai"><b>Grafika z AI nebo z online editoru?</b> Klidně ji pošlete. Jen počítejte s tím, že takové obrázky mívají malé rozlišení, nemají spadávku a v českých textech se schovávají chyby. Rádi je zkontrolujeme dřív, než se pustíme do tisku.</p>
+  <div class="help">
+    <p>Nechcete to řešit sami? Doporučíme vám grafičku, která vám podklady připraví tak, aby šly rovnou do stroje.</p>
+    <a class="ghost" href="https://sasiatelier.cz" target="_blank" rel="noopener">Kontakt na grafičku</a>
+  </div>
+</div></section>
+
+<style>
+.prod{padding-inline:0;overflow:hidden;background:var(--b3);color:var(--b3i)}
+.prod h2{font-size:clamp(28px,4vw,40px);padding:0 max(5vw,16px);max-width:1240px;margin:0 auto}
+.prod .lead2{padding:0 max(5vw,16px);max-width:1240px;margin:10px auto 0;font-size:17px}
+.prod .ph{padding:0 max(5vw,16px);max-width:1240px;margin:18px auto 0;font-size:13px}
+.belt{position:relative;margin-top:28px;overflow:hidden;height:360px}
+.ring{position:absolute;left:0;top:0;display:block;text-decoration:none;color:#161616;font-weight:700;font-size:15px;will-change:transform}
+.ring .disc{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:#161616}
+.ring svg{width:50%;height:50%}
+.ring b{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:700}
+</style>
+<section class="band prod" aria-labelledby="prodT">
+  <h2 id="prodT">Co u nás vytisknete</h2>
+  <p class="lead2">Od jedné vizitky po plachtu na plot. Najeďte na kolečko a pás se zastaví.</p>
+  <div class="belt" id="belt"></div>
+  <p class="ph">V kolečkách budou fotky skutečných výrobků z dílny, kresby jsou jen zástupné.</p>
+</section>
+
+<style>
+.foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.foot h2{font-size:clamp(26px,3.4vw,34px)}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--cta);color:var(--cta-i);font-weight:700;text-decoration:none}
+.foot p{margin:6px 0 0;color:#bdb9b1}
+.dark{background:var(--dk);color:#fbfaf7}
+</style>
+<section class="band dark"><div class="wrap foot">
+  <div><h2>Máte podklady? Pošlete je rovnou nám.</h2><p>Zkontrolujeme je a do druhého dne se ozveme s cenou. Telefon 777 860 473</p></div>
+  <a class="cta" href="#">Nahrát podklady</a>
+</div></section>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C='#00a0e0',M='#e5007e',Y='#ffe100',K='#161616';
+const inks=[['C',C,'azurová'],['M',M,'purpurová'],['Y',Y,'žlutá'],['K',K,'černá']];
+const UX=[250,385,520,655];
+const units=document.getElementById('units');
+units.innerHTML=UX.map((x,i)=>`
+<g class="part p2 p3 p4" transform="translate(${x} 0)">
+  <rect x="-58" y="40" width="116" height="250" rx="10" fill="var(--body)" stroke="var(--ink)" stroke-width="2"/>
+  <g class="part p3 p4"><rect x="-40" y="52" width="80" height="16" rx="3" fill="var(--metal)" stroke="var(--ink)" stroke-width="1.5"/>
+  ${[-22,0,22].map(d=>`<circle cx="${d}" cy="88" r="9" fill="${inks[i][1]}" stroke="var(--ink)" stroke-width="1.5"/>`).join('')}</g>
+  <g class="part p2 p3 p4"><use href="#cyl" y="136"/><rect x="-30" y="132" width="60" height="8" fill="var(--metal)" opacity=".9"/></g>
+  <g class="part p3 p4"><use href="#cyl" y="198"/></g>
+  <g class="part p3 p4"><use href="#cyl" y="262"/></g>
+  <text class="lbl" x="0" y="30" text-anchor="middle">${inks[i][0]}</text>
+</g>`).join('');
+
+/* arch: čtyři kruhy se skládají přes sebe */
+const sheet=document.getElementById('sheet');
+sheet.innerHTML=`<rect x="2" y="-24" width="70" height="36" rx="2" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/>`+
+ inks.map((k,i)=>`<circle class="dot" data-i="${i}" cx="${24+i*8}" cy="-6" r="10" fill="${k[1]}" style="mix-blend-mode:multiply" opacity="0"/>`).join('');
+const dots=[...sheet.querySelectorAll('.dot')];
+
+const steps=[
+ {t:'Kontrola dat',p:'Než cokoli vyrobíme, projdeme vaše PDF. Hlídáme spadávku, rozlišení fotek a jestli jsou barvy připravené pro tisk.',f:'Chybu v PDF opravíme za pár minut. Když ji objevíme až na stroji, přijdete o celý náklad.'},
+ {t:'Tiskové desky',p:'Pro každou tiskovou barvu vzniká vlastní hliníková deska: azurová, purpurová, žlutá a černá. Desky se dělají pro každou zakázku znovu.',f:'Čtyři desky stojí stejně pro 100 kusů jako pro 5 000.'},
+ {t:'Seřízení stroje',p:'Desky se upnou na válce a tiskař ladí soutisk, aby barvy seděly přesně na sobě. K tomu nastavuje, kolik barvy jde na papír.',f:'Prvních pár desítek archů vyjede nepřesně a jde do odpadu. Bez nich by nevyšel ten správný.'},
+ {t:'Tisk',p:'Barva jde z desky na gumový válec a z něj na papír. Arch projede čtyřmi věžemi a v každé dostane jednu barvu, až se z nich složí celý obraz.',f:'Jakmile stroj běží, je každý další arch levný. Proto cena za kus s nákladem tolik padá.'},
+ {t:'Schnutí a řezání',p:'Vytištěné archy musí proschnout, jinak by se barva otiskla na další list. Potom je řezačka rozřeže na hotový formát podle ořezových značek.',f:'Na jeden arch se vejde víc letáků najednou, řezačka je od sebe oddělí.'},
+ {t:'Knihárna a balení',p:'Skládání, sešití, vazba, laminace nebo děrování. Všechno děláme u sebe, takže vaše zakázka nikam necestuje.',f:'Hotové tiskoviny si vyzvednete zabalené a připravené k použití.'}
+];
+const dl=document.getElementById('dots');
+dl.innerHTML=steps.map((s,i)=>`<li><button data-s="${i+1}"><span>${i+1}</span>${s.t}</button></li>`).join('');
+const stage=document.getElementById('stage');
+let cur=1;
+function show(n){
+  cur=Math.max(1,Math.min(6,n));
+  stage.dataset.step=cur;
+  const s=steps[cur-1];
+  document.getElementById('stepT').textContent=cur+'. '+s.t;
+  document.getElementById('stepP').textContent=s.p;
+  document.getElementById('stepF').textContent=s.f;
+  dl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',+b.dataset.s===cur));
+  document.getElementById('prev').disabled=cur===1;
+  const nx=document.getElementById('next');nx.textContent=cur===6?'Spočítat cenu':'Další krok';
+  stage.classList.toggle('running',cur===3||cur===4);
+  const fx=[90,450,450,450,810,450][cur-1]/900*stage.scrollWidth-stage.clientWidth/2;
+  stage.scrollTo({left:Math.max(0,fx),behavior:reduce?'auto':'smooth'});
+  t0=performance.now();
+  if(reduce)frame(t0);
+}
+dl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.s)});
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('next').onclick=()=>{if(cur===6)document.getElementById('cena').scrollIntoView({behavior:'smooth'});else show(cur+1)};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+
+/* animace archu */
+const waste=document.getElementById('waste'),pile=document.getElementById('pile');
+waste.innerHTML=[0,1,2].map(i=>`<g transform="translate(${i*18} ${-i*6}) rotate(${-8+i*7})"><rect width="50" height="30" fill="#fff" stroke="var(--ink)" stroke-width="1.2"/><circle cx="20" cy="15" r="8" fill="var(--metal)"/><circle cx="29" cy="12" r="8" fill="${M}" opacity=".6" style="mix-blend-mode:multiply"/></g>`).join('');
+pile.innerHTML=[0,1,2,3].map(i=>`<rect x="6" y="${16-i*7}" width="88" height="7" fill="#fff" stroke="var(--ink)" stroke-width="1.2"/>`).join('');
+let t0=performance.now();
+const PATH_Y=232,X0=70,X1=820,DUR=5200;
+function frame(now){
+  const active=cur===3||cur===4;
+  let p=active&&!reduce?((now-t0)%DUR)/DUR:(cur>=5?1:(active?.62:0));
+  const x=X0+(X1-X0)*p;
+  sheet.setAttribute('transform',`translate(${x-40} ${PATH_Y})`);
+  const mis=cur===3?1:0;
+  dots.forEach((d,i)=>{
+    d.setAttribute('opacity',x>UX[i]?.95:0);
+    d.setAttribute('cy',-6+(mis?(i%2?5:-4)*(1-p*.6):0));
+    d.setAttribute('cx',24+i*8+(mis?(i===1?7:i===3?-6:0)*(1-p*.6):0));
+  });
+  if(!reduce)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+show(1);
+
+
+/* pás produktů */
+const ic={
+ viz:'<rect x="14" y="30" width="62" height="38" rx="3" fill="#fff" transform="rotate(-8 45 49)"/><rect x="24" y="34" width="62" height="38" rx="3" fill="#fff" stroke="#161616" stroke-width="2.5"/><rect x="32" y="44" width="26" height="5" fill="#161616"/><rect x="32" y="55" width="40" height="3" fill="#161616"/>',
+ let:'<path d="M14 22l24 6v54l-24-6z" fill="#fff" stroke="#161616" stroke-width="2.5"/><path d="M38 28l24-6v54l-24 6z" fill="#fff" stroke="#161616" stroke-width="2.5"/><path d="M62 22l24 6v54l-24-6z" fill="#fff" stroke="#161616" stroke-width="2.5"/><circle cx="74" cy="44" r="7" fill="#161616"/>',
+ kal:'<rect x="18" y="20" width="64" height="62" rx="4" fill="#fff" stroke="#161616" stroke-width="2.5"/><rect x="18" y="20" width="64" height="16" fill="#161616"/>'+[28,40,52,64,76].map(x=>`<circle cx="${x-2}" cy="18" r="3.5" fill="none" stroke="#161616" stroke-width="2.5"/>`).join('')+[0,1,2,3].map(r=>[0,1,2,3,4].map(c=>`<rect x="${25+c*11}" y="${43+r*9}" width="6" height="5" fill="#161616"/>`).join('')).join(''),
+ bro:'<path d="M50 30c-10-6-24-8-36-6v54c12-2 26 0 36 6z" fill="#fff" stroke="#161616" stroke-width="2.5"/><path d="M50 30c10-6 24-8 36-6v54c-12-2-26 0-36 6z" fill="#fff" stroke="#161616" stroke-width="2.5"/><path d="M50 30v54" stroke="#161616" stroke-width="2.5" stroke-dasharray="4 3"/>',
+ tri:'<path d="M36 18l-22 12 8 16 8-4v40h40V42l8 4 8-16-22-12c-2 6-7 9-14 9s-12-3-14-9z" fill="#fff" stroke="#161616" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="52" r="9" fill="none" stroke="#161616" stroke-width="2.5"/><path d="M50 39v26M37 52h26" stroke="#161616" stroke-width="2"/>',
+ vel:'<rect x="10" y="22" width="80" height="44" fill="#fff" stroke="#161616" stroke-width="2.5"/><path d="M28 66v18M72 66v18" stroke="#fff" stroke-width="4"/><rect x="18" y="32" width="30" height="7" fill="#161616"/><circle cx="68" cy="44" r="12" fill="none" stroke="#161616" stroke-width="2.5"/>'
+};
+const prods=[['Vizitky','viz',K],['Letáky a prospekty','let',K],['Kalendáře','kal',K],['Velkoplošná reklama','vel',K],['Potisk textilu','tri',K],['Brožury a vazba','bro',K]];
+const belt=document.getElementById('belt');
+const REP=4;let items=[];
+belt.innerHTML=Array.from({length:REP},(_,r)=>prods.map(([n,i])=>`<a class="ring" href="#" ${r?'tabindex="-1" aria-hidden="true"':''}><span class="disc"><svg viewBox="0 0 100 100" aria-hidden="true">${ic[i]}</svg></span><b>${n}</b></a>`).join('')).join('');
+items=[...belt.children];
+/* vnější strana válce: uprostřed největší kolečko, ke krajům se zmenšují */
+const B=.18,g=t=>(t-B*t*t*t)/(1-B),gd=t=>Math.max(.05,(1-3*B*t*t)/(1-B));
+let off=0,last=performance.now(),paused=false;
+belt.addEventListener('pointerenter',()=>paused=true);belt.addEventListener('pointerleave',()=>paused=false);
+belt.addEventListener('focusin',()=>paused=true);belt.addEventListener('focusout',()=>paused=false);
+function lay(now){
+  const dt=Math.min(64,now-last);last=now;
+  const W=belt.clientWidth,H=W/2,small=W<600;
+  const s0=Math.min(small?W/3.4:W/7,210),d=s0*1.18,L=items.length*d;
+  if(!paused&&!reduce)off=(off+dt*.045)%L;
+  const maxS=s0*gd(0);
+  belt.style.height=(maxS+44)+'px';
+  const cy=maxS/2;
+  items.forEach((el,k)=>{
+    let x=((k*d-off)%L+L)%L-L/2;
+    const t=x/H;
+    if(Math.abs(t)>1.25){el.style.visibility='hidden';return}
+    el.style.visibility='';
+    const sz=s0*gd(t),X=H+H*g(t);
+    el.style.width=el.style.height=sz+'px';
+    el.style.transform=`translate(${X-sz/2}px,${cy-sz/2}px)`;
+    el.lastChild.style.top=(maxS+12-(cy-sz/2))+'px';
+    const at=Math.abs(t),fade=Math.min(1,Math.max(0,(.85-at)/.3));
+    el.lastChild.style.opacity=fade;el.lastChild.style.fontSize=(12+4*fade)+'px';
+  });
+  if(!reduce)requestAnimationFrame(lay);
+}
+requestAnimationFrame(lay);
+if(reduce)new ResizeObserver(()=>lay(performance.now())).observe(belt);
+/* cena */
+const OF={fix:2400,v:0.9},DG={fix:150,v:4.5};
+const fmt=(n,d=0)=>n.toLocaleString('cs-CZ',{minimumFractionDigits:d,maximumFractionDigits:d});
+const toN=t=>{let n=50*Math.pow(100,t/100);const r=n<200?10:n<1000?50:100;return Math.max(50,Math.round(n/r)*r)};
+const toT=n=>100*Math.log(n/50)/Math.log(100);
+const qty=document.getElementById('qty');
+const pre=[100,500,1000,5000];
+const presets=document.getElementById('presets');
+presets.innerHTML=pre.map(n=>`<button data-n="${n}">${fmt(n)} ks</button>`).join('');
+presets.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qty.value=toT(+b.dataset.n);calc()});
+const BE=Math.round((OF.fix-DG.fix)/(DG.v-OF.v));
+let N=100;
+function calc(){
+  N=toN(+qty.value);
+  const tot=OF.fix+OF.v*N, pp=tot/N, dg=(DG.fix+DG.v*N)/N;
+  document.getElementById('pp').textContent=fmt(pp,2)+' Kč / ks';
+  document.getElementById('tot').textContent=`${fmt(N)} letáků ofsetem: celkem ${fmt(tot)} Kč`;
+  const a=OF.fix/tot*100;
+  const sa=document.getElementById('sa'),sb=document.getElementById('sb');
+  sa.style.width=a+'%';sa.textContent=a>12?Math.round(a)+' %':'';
+  sb.style.width=(100-a)+'%';sb.textContent=100-a>12?Math.round(100-a)+' %':'';
+  const t100=OF.fix+OF.v*100;
+  let v;
+  if(N<BE) v=`Při ${fmt(N)} kusech vám vyjde levněji digitální tisk (${fmt(dg,2)} Kč za kus). Ofset se vyplatí zhruba od ${fmt(BE)} kusů.`;
+  else if(N>100) v=`${fmt(N)} letáků stojí jen o ${fmt(tot-t100)} Kč víc než 100 kusů. Většinu ceny tvoří příprava, kterou platíte jednou.`;
+  else v=`Ofset se vyplatí zhruba od ${fmt(BE)} kusů.`;
+  document.getElementById('verd').textContent=v;
+  presets.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===N));
+  draw();
+}
+qty.addEventListener('input',calc);
+
+const s=document.getElementById('chart');
+function draw(){
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const L=46,R=14,T=14,B=34,small=W<520;
+  const xs=n=>L+(W-L-R)*Math.log(n/50)/Math.log(100);
+  const ymax=50,ys=v=>T+(H-T-B)*(1-Math.min(v,ymax)/ymax);
+  const pts=f=>{let d='';for(let i=0;i<=120;i++){const n=50*Math.pow(100,i/120);d+=(i?'L':'M')+xs(n).toFixed(1)+' '+ys((f.fix+f.v*n)/n).toFixed(1)}return d};
+  const grid=[0,10,20,30,40,50].map(v=>`<line x1="${L}" x2="${W-R}" y1="${ys(v)}" y2="${ys(v)}" stroke="rgba(11,27,36,.2)"/><text x="${L-8}" y="${ys(v)+4}" text-anchor="end" font-size="12" fill="#0b1b24">${v} Kč</text>`).join('');
+  const ticks=(small?[50,500,5000]:[50,100,500,1000,5000]).map(n=>`<text x="${xs(n)}" y="${H-10}" text-anchor="${n===5000?'end':n===50?'start':'middle'}" font-size="12" fill="#0b1b24">${fmt(n)} ks</text>`).join('');
+  const x=xs(N),of=(OF.fix+OF.v*N)/N;
+  const lx=Math.min(x+10,W-R-100);
+  s.innerHTML=grid+ticks+
+   `<line x1="${xs(BE)}" x2="${xs(BE)}" y1="${T}" y2="${H-B}" stroke="#0b1b24" stroke-dasharray="3 4" opacity=".6"/>`+
+   `<path d="${pts(DG)}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 5"/>`+
+   `<path d="${pts(OF)}" fill="none" stroke="#0b1b24" stroke-width="4"/>`+
+   `<text x="${W-R}" y="${ys((DG.fix+DG.v*5000)/5000)-10}" text-anchor="end" font-size="13" font-weight="700" fill="#0b1b24">digitální tisk</text>`+
+   `<text x="${xs(200)+6}" y="${ys(20)}" font-size="13" font-weight="700" fill="#0b1b24">ofset</text>`+
+   `<line x1="${x}" x2="${x}" y1="${T}" y2="${H-B}" stroke="var(--mark)" stroke-width="1.5"/>`+
+   `<circle cx="${x}" cy="${ys(of)}" r="7" fill="#fff" stroke="var(--mark)" stroke-width="3"/>`+
+   `<text x="${lx}" y="${Math.max(ys(of)-12,T+12)}" font-size="13" font-weight="700" fill="#0b1b24">${fmt(of,2)} Kč</text>`;
+}
+const ro=new ResizeObserver(draw);ro.observe(s);
+qty.value=toT(100);calc();
+}
+</script>
+</body>
+</html>

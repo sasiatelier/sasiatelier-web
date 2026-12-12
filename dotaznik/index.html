@@ -397,7 +397,7 @@ async function toggleRec(n){
   if(!navigator.mediaDevices||!window.MediaRecorder){rec[n]={msg:"Tenhle prohlížeč nahrávat neumí, napište to prosím."};paintRec(n);return}
   let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){rec[n]={msg:LIVE?"Mikrofon není povolený. Povolte ho v prohlížeči, nebo odpověď napište.":"V náhledu mikrofon nefunguje, na webu ano."};paintRec(n);return}
   const type=["audio/mp4;codecs=mp4a.40.2","audio/mp4","audio/webm;codecs=opus","audio/webm"].find(t=>MediaRecorder.isTypeSupported(t))||"";
-  mr=new MediaRecorder(stream,type?{mimeType:type,audioBitsPerSecond:32000}:{});chunks=[];recName=n;recStart=Date.now();
+  mr=new MediaRecorder(stream,type?{mimeType:type,audioBitsPerSecond:type.includes("mp4")?96000:64000}:{});chunks=[];recName=n;recStart=Date.now();
   mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:mr.mimeType||"audio/webm"});if(rec[n]&&rec[n].url)URL.revokeObjectURL(rec[n].url);rec[n]={blob,url:URL.createObjectURL(blob)};recName=null;clearInterval(recT);paintRec(n);sizes()};
   mr.start(1000);recT=setInterval(()=>paintRec(n),1000);paintRec(n);

@@ -149,6 +149,15 @@ textarea.f{min-height:120px;resize:vertical;line-height:1.5}
   </div>
 </section>
 
+<style>
+.wait{position:fixed;inset:0;z-index:9;background:var(--kr);display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
+.wait.on{display:flex}
+.wait img{width:150px;height:auto;animation:fl 2.4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px) rotate(-3deg)}}
+.wait h2{font-weight:500;font-size:clamp(30px,6vw,42px);line-height:1.1;margin:24px 0 12px}
+.wait p{color:var(--mu);max-width:34ch;margin:0 auto}
+</style>
+<div class="wait" id="wait" role="status" aria-live="polite"><div><img data-i="jak/cup.webp" alt="" aria-hidden="true"><h2>Posílám vaše odpovědi</h2><p>U větších příloh to chvilku trvá. Nezavírejte prosím stránku, za moment je hotovo.</p></div></div>
 <form id="real" class="hp" method="POST" enctype="multipart/form-data" action="https://formsubmit.co/ateliersasi@gmail.com" aria-hidden="true"></form>
 
 <script>
@@ -395,7 +404,7 @@ function next(){
   if(cur<STEPS.length-1){cur++;render();scrollTo(0,0);return}
   if(!S.gdpr){alertIn("Zaškrtněte prosím souhlas, jinak vaše odpovědi nemůžu použít.");return}
   if(total()>MAXB){alertIn("Přílohy mají dohromady víc než 9 MB. Větší soubory prosím pošlete odkazem.");return}
-  if(!LIVE){$("app").hidden=true;$("done").hidden=false;$("doneP").textContent="Tohle je náhled, nic se neodeslalo. Na webu by odpovědi teď odešly Tereze e-mailem.";scrollTo(0,0);return}
+  if(!LIVE){$("wait").classList.add("on");setTimeout(()=>{$("wait").classList.remove("on");$("app").hidden=true;$("done").hidden=false;scrollTo(0,0)},2200);$("doneP").textContent="Tohle je náhled, nic se neodeslalo. Na webu by odpovědi teď odešly Tereze e-mailem.";scrollTo(0,0);return}
   send();
 }
 function alertIn(t){let e=$("err");if(!e){e=document.createElement("div");e.className="err";$("next").before(e)}e.hidden=false;e.textContent=t}
@@ -421,7 +430,7 @@ function send(){
   for(const n in files)for(const fl of files[n])dt.items.add(fl);
   for(const n in rec)if(rec[n].blob){const ext=(rec[n].blob.type.includes("mp4")?"m4a":"webm");dt.items.add(new File([rec[n].blob],"hlas-"+n+"-"+(++k)+"."+ext,{type:rec[n].blob.type}))}
   if(dt.files.length){const fi=document.createElement("input");fi.type="file";fi.name="attachment";fi.multiple=true;f.append(fi);fi.files=dt.files}
-  $("next").disabled=true;$("next").textContent="Odesílám…";
+  $("next").disabled=true;$("next").textContent="Odesílám…";$("wait").classList.add("on");
   try{localStorage.removeItem(KEY)}catch(e){}
   f.submit();
 }

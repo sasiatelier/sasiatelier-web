@@ -156,7 +156,7 @@ textarea.f{min-height:120px;resize:vertical;line-height:1.5}
 .fly{position:relative;width:min(94vw,calc(50vh * 2000 / 960));aspect-ratio:2000/960;margin-bottom:calc(min(94vw,calc(50vh * 2000 / 960)) * .2)}
 .fly img{position:absolute;opacity:0;transition:opacity .3s}
 .fly img.on{opacity:1}
-.fly img.pl{opacity:1;transition:transform .34s linear}
+.fly img.pl{opacity:1;will-change:transform}
 .wait h2{margin-top:8px}
 @media (prefers-reduced-motion:reduce){.fly img{opacity:1}}
 .wait h2{font-weight:500;font-size:clamp(30px,6vw,42px);line-height:1.1;margin:24px 0 12px}
@@ -414,27 +414,39 @@ function flyBuild(){
   Object.assign(pl.style,{left:pcx(x),top:pcy(y),width:pcx(w),transformOrigin:((LET.a[0]-x)/w*100)+"% "+((LET.a[1]-y)/h*100)+"%"});f.append(pl);
 }
 function flyRun(){
-  flyBuild();clearTimeout(flyT);
-  const f=$("fly"),dash=[...f.querySelectorAll("img:not(.pl)")],pl=f.querySelector(".pl"),k=()=>f.clientWidth/LET.W;
-  const pts=LET.d.map(d=>[d[5],d[6]]).concat([LET.a]),fin=Math.atan2(LET.n[1]-LET.a[1],LET.n[0]-LET.a[0])*180/Math.PI;
-  let ang=[],prev=-70;
-  for(let i=0;i<pts.length;i++){const a=i?pts[i-1]:LET.s,b=pts[i];let t=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;while(t-prev>180)t-=360;while(t-prev<-180)t+=360;ang.push(t);prev=t}
-  let off=fin;while(prev-off>180)off+=360;while(prev-off<-180)off-=360;
-  const put=(p,deg,now)=>{pl.style.transition=now?"none":"";pl.style.transform=`translate(${(p[0]-LET.a[0])*k()}px,${(p[1]-LET.a[1])*k()}px) rotate(${deg}deg)`};
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches){dash.forEach(d=>d.classList.add("on"));put(LET.a,0,1);return}
-  dash.forEach(d=>d.classList.remove("on"));put(LET.s,ang[0]-off,1);
-  let i=0;const step=()=>{
+  flyBuild();cancelAnimationFrame(flyT);clearTimeout(flyT);
+  const f=$("fly"),dash=[...f.querySelectorAll("img:not(.pl)")],pl=f.querySelector(".pl");
+  const fin=Math.atan2(LET.n[1]-LET.a[1],LET.n[0]-LET.a[0])*180/Math.PI;
+  const put=(x,y,deg)=>{const k=f.clientWidth/LET.W;pl.style.transform=`translate(${(x-LET.a[0])*k}px,${(y-LET.a[1])*k}px) rotate(${deg}deg)`};
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){dash.forEach(d=>d.classList.add("on"));put(LET.a[0],LET.a[1],0);return}
+  const P=[LET.s].concat(LET.d.map(d=>[d[5],d[6]]),[LET.a]);
+  const ext=[[2*P[0][0]-P[1][0],2*P[0][1]-P[1][1]]].concat(P,[[2*P[P.length-1][0]-P[P.length-2][0],2*P[P.length-1][1]-P[P.length-2][1]]]);
+  const S=[];for(let i=1;i<ext.length-2;i++){const[a,b,c,d]=[ext[i-1],ext[i],ext[i+1],ext[i+2]];for(let t=0;t<1;t+=1/40){const t2=t*t,t3=t2*t;S.push([0,1].map(k=>.5*(2*b[k]+(-a[k]+c[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t2+(-a[k]+3*b[k]-3*c[k]+d[k])*t3)))}}
+  S.push(LET.a);const L=[0];for(let i=1;i<S.length;i++)L.push(L[i-1]+Math.hypot(S[i][0]-S[i-1][0],S[i][1]-S[i-1][1]));
+  const total=L[L.length-1],near=pt=>{let b=0,bd=1e9;S.forEach((q,i)=>{const d=Math.hypot(q[0]-pt[0],q[1]-pt[1]);if(d<bd){bd=d;b=i}});return L[b]};
+  const sd=LET.d.map(d=>near([d[5],d[6]]));
+  dash.forEach(d=>d.classList.remove("on"));
+  const T=5400,t0=performance.now();let rot=null,j=0;
+  const frame=now=>{
     if(!$("wait").classList.contains("on"))return;
-    if(i<dash.length){const p=pts[i],q=pts[i+1],u=Math.hypot(q[0]-p[0],q[1]-p[1])||1;put([p[0]+(q[0]-p[0])/u*50,p[1]+(q[1]-p[1])/u*50],ang[i+1]-off);dash[i].classList.add("on");i++;flyT=setTimeout(step,340)}
-    else{put(LET.a,off-off);flyT=setTimeout(flyRun,1800)}
-  };flyT=setTimeout(step,200);
+    const u=Math.min(1,(now-t0)/T),e=.15*(-(Math.cos(Math.PI*u)-1)/2)+.85*u,sl=e*total;
+    while(j<S.length-2&&L[j+1]<sl)j++;
+    const r=(sl-L[j])/((L[j+1]-L[j])||1),x=S[j][0]+(S[j+1][0]-S[j][0])*r,y=S[j][1]+(S[j+1][1]-S[j][1])*r;
+    const q=S[Math.min(S.length-1,j+3)],o=S[Math.max(0,j-2)];let h=Math.atan2(q[1]-o[1],q[0]-o[0])*180/Math.PI-fin;
+    if(rot!==null){while(h-rot>180)h-=360;while(h-rot<-180)h+=360}
+    if(u>.9){const w=(u-.9)/.1;let z=0;while(h-z>180)z+=360;while(h-z<-180)z-=360;h=h*(1-w)+z*w}
+    rot=h;put(x,y,h);
+    sd.forEach((v,i)=>{if(sl>v+40)dash[i].classList.add("on")});
+    if(u<1)flyT=requestAnimationFrame(frame);else flyT=setTimeout(flyRun,1800);
+  };
+  put(S[0][0],S[0][1],0);flyT=requestAnimationFrame(frame);
 }
 function next(){
   if(cur===0){if(!(S.jmeno||"").trim()||!/.+@.+\..+/.test(S.email||"")){alertIn("Vyplňte prosím jméno a e-mail, ať vám můžu odpovědět.");return}}
   if(cur<STEPS.length-1){cur++;render();scrollTo(0,0);return}
   if(!S.gdpr){alertIn("Zaškrtněte prosím souhlas, jinak vaše odpovědi nemůžu použít.");return}
   if(total()>MAXB){alertIn("Přílohy mají dohromady víc než 9 MB. Větší soubory prosím pošlete odkazem.");return}
-  if(!LIVE){$("wait").classList.add("on");flyRun();setTimeout(()=>{$("wait").classList.remove("on");$("app").hidden=true;$("done").hidden=false;scrollTo(0,0)},6500);$("doneP").textContent="Tohle je náhled, nic se neodeslalo. Na webu by odpovědi teď odešly Tereze e-mailem.";scrollTo(0,0);return}
+  if(!LIVE){$("wait").classList.add("on");flyRun();setTimeout(()=>{$("wait").classList.remove("on");$("app").hidden=true;$("done").hidden=false;scrollTo(0,0)},7000);$("doneP").textContent="Tohle je náhled, nic se neodeslalo. Na webu by odpovědi teď odešly Tereze e-mailem.";scrollTo(0,0);return}
   send();
 }
 function alertIn(t){let e=$("err");if(!e){e=document.createElement("div");e.className="err";$("next").before(e)}e.hidden=false;e.textContent=t}

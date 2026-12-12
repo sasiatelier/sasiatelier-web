@@ -165,7 +165,7 @@ p { max-width: var(--measure); text-wrap: pretty; }
 }
 
 /* ---------- 4. Jak spolu budeme pracovat ---------- */
-.spoluprace { padding-block: var(--section); background: var(--plocha); }
+.spoluprace { position: relative; padding-block: var(--section); background: var(--plocha); }
 .spoluprace h2 { font-size: var(--fs-h2); color: var(--rumelka); max-width: 16ch; }
 .kroky { list-style: none; padding: 0; margin: var(--s-6) 0 0; display: grid; gap: var(--s-6); position: relative; z-index: 2; }
 /* na telefonu: kresba nahoře, pod ní číslo s čarou vlevo a text vpravo */

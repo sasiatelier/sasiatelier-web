@@ -231,7 +231,7 @@
 
     /* 2 zhmotnění: věci sklouznou na papír a zamotají se do čmáranice */
     const p2 = P2t; brany.push({ t: p2, n: 2 });
-    textDovnitr(2, p2);
+    textDovnitr(2, .35);
     to('paper', { y: pp.y, r: -2, o: 1 }, p2, 1, ease.back(1.6));
     VECI.forEach((k, i) => {
       const na = bod(r2, P2[i]);
@@ -267,7 +267,7 @@
 
     /* 3 wow: čmáranice se rozmotá na smyčku, ta vteče pod poklop, poklop se zvedne */
     const p3 = P3t; brany.push({ t: p3, n: 3 });
-    textDovnitr(3, p3);
+    textDovnitr(3, .7);
     to('cloche_plate', { y: pl.y, o: 1 }, p3, .7, ease.p3o);
     to('dome', { y: dp.y - S * .42, r: 8, o: 1 }, p3, .7, ease.p3o);
     to('scribble', { s: 0, r: '-=900', o: 0 }, p3 + .4, 1.3, ease.p2i);
@@ -305,7 +305,7 @@
         rychlost = cil > b.n ? 1.8 : 1;
         if (!pripraven[b.n]) {
           novy = b.t; hraje = false; ceka = b.n;
-          if (mysUI) { clearTimeout(auto); auto = setTimeout(() => otevri(b.n), 3500); }
+          if (mysUI) { clearTimeout(auto); auto = setTimeout(() => otevri(b.n), 900); }
         }
         break;
       }
@@ -367,5 +367,9 @@
   });
 
   const nacteno = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r));
-  Promise.all([document.fonts ? document.fonts.ready : 0, nacteno]).then(zacni);
+  // čeká na písmo a obrázky, ale nejdéle 2,5 s: když se něco na pomalé síti zasekne, animace se i tak rozjede
+  let spustena = false;
+  const jednou = () => { if (!spustena) { spustena = true; zacni(); } };
+  Promise.all([document.fonts ? document.fonts.ready : 0, nacteno]).then(jednou);
+  setTimeout(jednou, 2500);
 })();

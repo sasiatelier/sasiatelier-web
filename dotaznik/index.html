@@ -345,7 +345,7 @@ function render(){
     else if(q.k==="fonts")h+=`<div class="gh"><img src="${IMG}hvezdicka-r-1.png" alt="" aria-hidden="true">${q.label}</div><div class="gal">${q.items.map(f=>`<div class="${cls(q.name,f.id)}" data-c="${q.name}:${f.id}"><div class="sw fontx" style="font-family:${f.ff};font-weight:${f.fw};${f.sz?"font-size:"+f.sz+"px":""}"><div>Dobré ráno, pojďte dál</div><div class="fs">Aa Čč Ďď Řř Žž 123</div></div><div class="cap">${esc(f.cap)}</div>${acts(q.name,f.id)}</div>`).join("")}</div>`;
     else if(q.k==="pals")h+=`<div class="gh"><img src="${IMG}hvezdicka-r-1.png" alt="" aria-hidden="true">${q.label}</div><div class="gal">${q.items.map((p,i)=>`<div class="${cls(q.name,"p"+(i+1))}" data-c="${q.name}:p${i+1}">${palArt(p)}<div class="cap">Paleta ${i+1}</div>${acts(q.name,"p"+(i+1))}</div>`).join("")}</div>`;
     else if(q.k==="file")h+=`<div class="q"><label for="fi_${q.name}">${esc(q.label)}</label><span class="hint">${esc(nb(q.hint))}</span><input class="hp" id="fi_${q.name}" data-file="${q.name}" type="file" multiple accept="image/*,.pdf,.svg,.ai,.eps"><button type="button" class="pick" data-pick="${q.name}">Vybrat soubory</button><ul class="fl" id="fl_${q.name}"></ul><div class="size" id="sz_${q.name}"></div></div>`;
-    else if(q.k==="ok")h+=`<div class="q"><label class="ok"><input type="checkbox" id="gdpr" ${S.gdpr?"checked":""}><span>Souhlasím, že Tereza Saska Kadárová (Sasi Atelier, IČO 07522398) použije moje odpovědi a&nbsp;podklady jen pro přípravu naší spolupráce.</span></label><div class="err" id="err" hidden></div></div>`;
+    else if(q.k==="ok")h+=`<div class="q"><label class="ok"><input type="checkbox" id="gdpr" ${S.gdpr?"checked":""}><span>Souhlasím, že Tereza Saska Kadárová (Sasi Atelier, IČO 07522398) použije moje odpovědi a&nbsp;podklady jen pro přípravu naší spolupráce.</span></label><div class="size" id="sum"></div><div class="err" id="err" hidden></div></div>`;
   }
   h+=`</section><div class="nav">${cur>0?'<button type="button" id="back">Zpět</button>':""}<button type="button" class="nx" id="next">${cur===STEPS.length-1?(LIVE?"Odeslat odpovědi":"Odeslat (v náhledu vypnuto)"):"Pokračovat"}</button></div>`;
   $("steps").innerHTML=h;
@@ -378,7 +378,8 @@ const files={};
 function flist(n){const ul=$("fl_"+n);if(!ul)return;ul.textContent="";(files[n]||[]).forEach((f,i)=>{const li=document.createElement("li");const s=document.createElement("span");s.textContent=f.name+" ("+mb(f.size)+")";const x=document.createElement("button");x.type="button";x.textContent="Odebrat";x.setAttribute("aria-label","Odebrat "+f.name);x.onclick=()=>{files[n].splice(i,1);flist(n);sizes()};li.append(s,x);ul.append(li)})}
 function total(){let t=0;for(const k in files)for(const f of files[k])t+=f.size;for(const k in rec)if(rec[k].blob)t+=rec[k].blob.size;return t}
 function mb(b){return (b/1048576).toLocaleString("cs-CZ",{maximumFractionDigits:1})+" MB"}
-function sizes(){document.querySelectorAll("[id^=sz_]").forEach(e=>{const t=total();e.textContent=t?"Přílohy celkem "+mb(t)+(t>MAXB?". To je moc, větší soubory prosím pošlete odkazem.":""):""})}
+function summary(){const e=$("sum");if(!e)return;let nf=0,nr=0;for(const k in files)nf+=files[k].length;for(const k in rec)if(rec[k].blob)nr++;e.textContent=nf+nr?"S odpověďmi posíláte "+(nf?nf+(nf===1?" soubor":nf<5?" soubory":" souborů"):"")+(nf&&nr?" a ":"")+(nr?nr+(nr===1?" hlasovou zprávu":nr<5?" hlasové zprávy":" hlasových zpráv"):"")+". Stránku teď prosím neobnovujte, přílohy by se ztratily.":""}
+function sizes(){summary();document.querySelectorAll("[id^=sz_]").forEach(e=>{const t=total();e.textContent=t?"Přílohy celkem "+mb(t)+(t>MAXB?". To je moc, větší soubory prosím pošlete odkazem.":""):""})}
 
 let mr=null,chunks=[],recName=null,recT=null,recStart=0;
 function paintRec(n){
@@ -395,11 +396,11 @@ async function toggleRec(n){
   if(recName)return;
   if(!navigator.mediaDevices||!window.MediaRecorder){rec[n]={msg:"Tenhle prohlížeč nahrávat neumí, napište to prosím."};paintRec(n);return}
   let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){rec[n]={msg:LIVE?"Mikrofon není povolený. Povolte ho v prohlížeči, nebo odpověď napište.":"V náhledu mikrofon nefunguje, na webu ano."};paintRec(n);return}
-  const type=["audio/webm;codecs=opus","audio/mp4","audio/webm"].find(t=>MediaRecorder.isTypeSupported(t))||"";
+  const type=["audio/mp4;codecs=mp4a.40.2","audio/mp4","audio/webm;codecs=opus","audio/webm"].find(t=>MediaRecorder.isTypeSupported(t))||"";
   mr=new MediaRecorder(stream,type?{mimeType:type,audioBitsPerSecond:32000}:{});chunks=[];recName=n;recStart=Date.now();
   mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:mr.mimeType||"audio/webm"});if(rec[n]&&rec[n].url)URL.revokeObjectURL(rec[n].url);rec[n]={blob,url:URL.createObjectURL(blob)};recName=null;clearInterval(recT);paintRec(n);sizes()};
-  mr.start();recT=setInterval(()=>paintRec(n),1000);paintRec(n);
+  mr.start(1000);recT=setInterval(()=>paintRec(n),1000);paintRec(n);
 }
 
 function label(n){for(const st of STEPS)for(const q of st.q){const list=q.k==="pair"?q.items:[q];for(const x of list)if(x.name===n)return x.label||n}return n}
@@ -471,7 +472,7 @@ function send(){
   const dt=new DataTransfer();let k=0;
   for(const n in files)for(const fl of files[n])dt.items.add(fl);
   for(const n in rec)if(rec[n].blob){const ext=(rec[n].blob.type.includes("mp4")?"m4a":"webm");dt.items.add(new File([rec[n].blob],"hlas-"+n+"-"+(++k)+"."+ext,{type:rec[n].blob.type}))}
-  if(dt.files.length){const fi=document.createElement("input");fi.type="file";fi.name="attachment";fi.multiple=true;f.append(fi);fi.files=dt.files}
+  [...dt.files].forEach((fl,i)=>{const one=new DataTransfer();one.items.add(fl);const fi=document.createElement("input");fi.type="file";fi.name="priloha"+(i+1);f.append(fi);fi.files=one.files});
   $("next").disabled=true;$("next").textContent="Odesílám…";$("wait").classList.add("on");flyRun();
   try{localStorage.removeItem(KEY)}catch(e){}
   f.submit();

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dotazník před první schůzkou</title>
+<meta name="claude:search" content="Dotazník pro klienty grafického studia před první schůzkou o nové značce nebo refreshi. Šest kroků s otázkami o příběhu, zákaznících a charakteru značky, galerie stylů, písem a barev na zakliknutí, posuvníky, rozpočet, nahrání hlasové zprávy a podkladů. Krémová a rumělková plocha, brief, onboarding klienta.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Figtree:wght@300;400;800&family=Unbounded:wght@800&family=Karla:wght@700&family=Lora:ital,wght@0,500;1,500&family=Grape+Nuts&family=Square+Peg&family=DM+Serif+Display&family=Fredoka:wght@500;600&family=Fraunces:opsz,wght@72,600&family=Cormorant+Garamond:ital,wght@1,500&family=Oswald:wght@500&family=Nunito:wght@700;800&family=Big+Shoulders+Stencil+Display:wght@800&family=Playfair+Display:ital,wght@1,600&family=Manrope:wght@300&family=Patrick+Hand&family=Bebas+Neue&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--kr:#F7F3EE;--ru:#F04A23;--pi:#B9A899;--in:#1C1917;--mu:#6b625b;--ln:#e4dcd3;--card:#fffdfa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--kr);color:var(--in);font:17px/1.55 "Rethink Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ru);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.logo{font-weight:500;letter-spacing:-.01em}.logo span{display:inline-block;transform:scaleX(-1)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.prev{background:var(--in);color:var(--kr);font-size:14px;text-align:center;padding:8px 16px}
+.hero{background:var(--ru);color:var(--kr);position:relative;overflow:hidden;min-height:92vh;display:flex;align-items:center}
+.glass{position:absolute;inset:0 auto 0 0;width:30%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.02) 9px,rgba(120,20,0,.08) 17px,rgba(255,255,255,.16) 18px);backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
+.hero .wrap{position:relative;padding-block:56px}
+.hero .logo{font-size:30px}
+.hero h1{font-weight:500;font-size:clamp(46px,10vw,84px);line-height:1.02;letter-spacing:-.025em;margin:40px 0 22px;max-width:11ch}
+.hero p{font-size:19px;max-width:36ch;margin:0 0 14px}
+.hero .meta{font-size:15px;color:#fde3da;margin-top:22px}
+.hero .go{margin-top:14px}
+.arrow{display:block;width:34px;height:auto;margin:26px 0 0 30px}
+.go2{min-height:58px;padding:0 24px;border-radius:999px;border:1px solid rgba(247,243,238,.7);background:none;color:var(--kr);font-size:17px;font-weight:500;margin-top:30px;margin-left:8px}
+.top .home{background:none;border:0;padding:0;color:var(--ru);font:500 22px "Rethink Sans",sans-serif;min-height:44px}
+.go{min-height:58px;padding:0 30px;border-radius:999px;border:0;background:var(--kr);color:var(--ru);font-size:19px;font-weight:500}
+</style>
+<div class="prev" id="prev" hidden>Náhled dotazníku: odesílání je vypnuté, odpovědi nikam neodejdou.</div>
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="logo">sa<span>s</span>i atelier</div>
+    <h1>Než se potkáme</h1>
+    <p>Pár otázek o&nbsp;vás, vašich zákaznících a&nbsp;o&nbsp;tom, co se vám líbí. Ať se na schůzce nemusíme rozkoukávat a můžeme rovnou tvořit.</p>
+    <p>Zabere to asi 20 minut. Kde se vám nechce psát, odpověď mi klidně namluvte.</p>
+    <img class="arrow" data-i="sipka-dolu-kremova.png" alt="" aria-hidden="true"><br><button class="go" id="begin">Pustit se do toho</button> <button class="go2" id="restart" hidden>Začít znovu</button>
+    <div class="meta">Rozepsané odpovědi se ukládají v&nbsp;tomhle prohlížeči, můžete se k&nbsp;nim kdykoli vrátit.</div>
+  </div>
+</section>
+
+<style>
+.top{position:sticky;top:0;z-index:4;background:var(--kr);border-bottom:1px solid var(--ln)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:58px}
+.top .logo{color:var(--ru);font-size:22px}
+.prog{flex:1;height:6px;border-radius:3px;background:var(--ln);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ru);transition:width .4s}
+.top small{color:var(--mu);font-size:14px;white-space:nowrap}
+.step{padding:40px 0 30px}
+.sic{display:block;width:74px;height:74px;object-fit:contain;margin:0 0 14px}
+.step h2{font-weight:500;font-size:clamp(32px,7vw,46px);line-height:1.06;letter-spacing:-.02em;margin:0 0 10px}
+.step .lead{color:var(--mu);margin:0 0 30px;max-width:44ch}
+.q{margin:0 0 30px}
+.q>label,.q>.lab{display:block;font-weight:500;font-size:19px;line-height:1.35;margin-bottom:4px}
+.q .hint{display:block;color:var(--mu);font-size:15px;margin-bottom:10px}
+.f{width:100%;min-height:52px;padding:12px 14px;border:1px solid var(--ln);border-radius:14px;background:var(--card);font-size:16px}
+textarea.f{min-height:120px;resize:vertical;line-height:1.5}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button{min-height:46px;padding:8px 16px;border-radius:999px;border:1px solid var(--ln);background:var(--card)}
+.pills button[aria-pressed=true]{background:var(--in);color:var(--kr);border-color:var(--in)}
+</style>
+<div id="app" hidden>
+  <div class="top"><div class="wrap"><button class="home logo" id="home" aria-label="Zpět na úvod">sa<span>s</span>i</button><div class="prog" aria-hidden="true"><i id="bar"></i></div><small id="cnt"></small></div></div>
+  <main class="wrap" id="steps"></main>
+
+<style>
+.rec{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.rec button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid var(--ln);background:var(--card);font-size:15px}
+.rec .dot{width:10px;height:10px;border-radius:50%;background:var(--ru)}
+.rec.on button.r{background:var(--ru);color:var(--kr);border-color:var(--ru)}
+.rec.on .dot{background:var(--kr);animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.3}}
+.rec audio{height:40px;max-width:100%}
+.rec small{color:var(--mu);font-size:14px}
+.sl{margin:0 0 22px}
+.sl .ends{display:flex;justify-content:space-between;font-size:15px;color:var(--mu);margin-bottom:6px}
+.sl input{width:100%;accent-color:var(--ru);height:32px}
+.art{position:relative;aspect-ratio:4/3;overflow:hidden;container-type:inline-size}
+.art>*{position:absolute;margin:0}
+.art .lg{left:7cqw;top:9cqw;line-height:1}
+.art .tg{left:7cqw;font-size:3.6cqw;opacity:.85;line-height:1.3}
+.art .card{width:46cqw;height:28cqw;right:6cqw;bottom:8cqw;border-radius:1.2cqw;box-shadow:0 2cqw 4cqw -2cqw rgba(0,0,0,.35);padding:3.5cqw;font-size:2.8cqw;line-height:1.35;display:flex;flex-direction:column;justify-content:space-between}
+.gal.big{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.fs{font-size:15px;opacity:.65;margin-top:12px;letter-spacing:.04em;line-height:1.3}
+.gal{margin-bottom:30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.it{border:1px solid var(--ln);border-radius:16px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.it.like{border-color:var(--ru);box-shadow:0 0 0 2px var(--ru)}
+.it.no{opacity:.45}
+.sw{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center;padding:16px;position:relative;overflow:hidden}
+.sw .nm{font-size:clamp(22px,6vw,30px);line-height:1.05}
+.sw .tg{font-size:13px;margin-top:6px;opacity:.85;line-height:1.3}
+.sw .chips{display:flex;gap:6px;margin-top:12px}
+.sw .chips i{width:18px;height:18px;border-radius:50%}
+.it .cap{font-size:15px;padding:10px 14px 0}
+.it .act{display:flex;gap:6px;padding:10px 12px 12px;margin-top:auto}
+.hrt{width:20px;height:18px;object-fit:contain;vertical-align:-3px;margin-right:5px}
+.it .act button[aria-pressed=true].l .hrt{filter:brightness(0) invert(1)}
+.it .act button{flex:1;min-height:44px;padding:0 6px;border-radius:999px;border:1px solid var(--ln);background:none;font-size:15px}
+.it .act button[aria-pressed=true].l{background:var(--ru);border-color:var(--ru);color:var(--kr)}
+.it .act button[aria-pressed=true].n{background:var(--in);border-color:var(--in);color:var(--kr)}
+.fontx{aspect-ratio:auto;min-height:130px;font-size:clamp(22px,6vw,30px);line-height:1.15;color:var(--in);background:#fbf8f4}
+.pal{aspect-ratio:auto;flex-direction:row;padding:0;height:110px}
+.pal i{flex:1}
+.gh{font-weight:500;font-size:22px;margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+.gh img{width:26px;height:26px}
+.nav{display:flex;gap:12px;justify-content:space-between;padding:10px 0 56px;border-top:1px solid var(--ln);margin-top:10px}
+.nav button{min-height:56px;padding:0 26px;border-radius:999px;border:1px solid var(--ln);background:none;font-weight:500;font-size:17px}
+.nav .nx{background:var(--ru);border-color:var(--ru);color:var(--kr);margin-left:auto}
+.err{color:var(--ru);font-size:15px;margin-top:8px}
+.size{font-size:14px;color:var(--mu);margin-top:8px}
+.ok{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--mu)}
+.ok input{width:22px;height:22px;accent-color:var(--ru);flex:none;margin-top:2px}
+.hp{position:absolute;left:-9999px}
+.pick{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--in);background:none;font-weight:500}
+.fl{list-style:none;padding:0;margin:10px 0 0}
+.fl li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--ln);font-size:15px}
+.fl li span{overflow-wrap:anywhere}
+.fl button,.rec .del{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:none;font-size:14px}
+</style>
+</div>
+
+<style>
+.done{background:var(--kr);color:var(--in);min-height:100vh;display:flex;align-items:center}
+.done h1{font-weight:500;font-size:clamp(44px,9vw,76px);line-height:1.03;letter-spacing:-.025em;margin:0 0 20px;max-width:12ch}
+.done p{font-size:19px;max-width:38ch}
+.done .wow{width:min(260px,60vw);height:auto;display:block;margin-bottom:26px}
+.done .logo{color:var(--ru)}
+.done .logo{font-size:30px;margin-top:40px}
+</style>
+<section class="done" id="done" hidden>
+  <div class="wrap">
+    <img class="wow" data-i="jak/wow.webp" alt="" aria-hidden="true"><h1>Děkuji, odpovědi mám</h1>
+    <p id="doneP">Do schůzky si je v&nbsp;klidu projdu a&nbsp;přinesu první nápady. Kdyby vás mezitím napadlo ještě něco, napište mi na ateliersasi@gmail.com.</p>
+    <div class="logo">sa<span>s</span>i atelier</div>
+  </div>
+</section>
+
+<form id="real" class="hp" method="POST" enctype="multipart/form-data" action="https://formsubmit.co/ateliersasi@gmail.com" aria-hidden="true"></form>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const LIVE=/sasiatelier\.cz$/.test(location.hostname);
+const IMG=LIVE?"/img/":"img/";
+document.querySelectorAll("img[data-i]").forEach(i=>i.src=IMG+i.dataset.i);
+const KEY="sasi-dotaznik-v1";
+const MAXB=9.5*1024*1024;
+const nb=s=>{for(let i=0;i<2;i++)s=s.replace(/(^|[\s\u00a0])([aikosuvzAIKOSUVZ]) /g,"$1$2\u00a0");return s};
+
+const STYLES=[
+ {id:"min",cap:"Klidný minimalismus",nm:"lumen",tg:"studio a obchod",bg:"#F2EFEA",fg:"#2B2B2B",ff:"'Figtree',sans-serif",fw:300,c:["#2B2B2B","#C9C2B8","#E6E0D8"]},
+ {id:"rem",cap:"Teplá řemeslná",nm:"Hrnčírna",tg:"ručně dělané od roku 2009",bg:"#E9DCC8",fg:"#5A3E2B",ff:"'Square Peg',cursive",fw:400,sz:40,c:["#5A3E2B","#B5653A","#D9C3A1"]},
+ {id:"kla",cap:"Elegantní klasika",nm:"Maison Vér",tg:"vinotéka a bistro",bg:"#1F2A2E",fg:"#E8D9B5",ff:"'DM Serif Display',serif",fw:400,c:["#C8A96A","#E8D9B5","#3A4A50"]},
+ {id:"hra",cap:"Výrazná a hravá",nm:"Bublina",tg:"herna pro malé i velké",bg:"#FFD23F",fg:"#1B1B1B",ff:"'Fredoka',sans-serif",fw:600,c:["#EE4266","#3BCEAC","#1B1B1B"]},
+ {id:"ret",cap:"Retro",nm:"Ráno 74",tg:"kavárna a pekárna",bg:"#F3E3C3",fg:"#7A4A2A",ff:"'Fraunces',serif",fw:600,c:["#D9822B","#2F5D50","#7A4A2A"]},
+ {id:"pri",cap:"Přírodní",nm:"Kapradí",tg:"květiny a rostliny",bg:"#E4EBE0",fg:"#3E5C45",ff:"'Lora',serif",fw:500,it:1,c:["#3E5C45","#9DB39A","#C7B79A"]},
+ {id:"mod",cap:"Moderní kontrast",nm:"KVARTÁL",tg:"architektura a design",bg:"#141414",fg:"#FFFFFF",ff:"'Unbounded',sans-serif",fw:400,sz:28,c:["#FFFFFF","#2D5BFF","#5A5A5A"]},
+ {id:"rom",cap:"Jemná romantická",nm:"Pivoňka",tg:"svatební salon",bg:"#F6E7E4",fg:"#7D5A5A",ff:"'Cormorant Garamond',serif",fw:500,it:1,sz:36,c:["#C98E8B","#7D5A5A","#EBD3CD"]},
+ {id:"sev",cap:"Severský útulný",bg:"#EDE6DA",fg:"#4A5A6A"},
+ {id:"ind",cap:"Industriální",bg:"#8F8E8A",fg:"#151515"},
+ {id:"stm",cap:"Středomořský",bg:"#F4E7D3",fg:"#8A3E1E"},
+ {id:"spa",cap:"Wellness a spa",bg:"#EADFCF",fg:"#6A5A45"},
+ {id:"ilu",cap:"Ilustrovaný",bg:"#FBF7EF",fg:"#1C1917"},
+ {id:"out",cap:"Outdoor a hory",bg:"#1F3B2D",fg:"#F3E9D8"},
+ {id:"det",cap:"Dětský jemný",bg:"#FBEFE3",fg:"#5B6C8F"},
+ {id:"apo",cap:"Stará lékárna",bg:"#F3ECDD",fg:"#24453A"},
+ {id:"deco",cap:"Art deco",bg:"#14181C",fg:"#D9B26A",x:1},
+ {id:"bau",cap:"Bauhaus",bg:"#F1ECE2",fg:"#1B1B1B",x:1},
+ {id:"byl",cap:"Botanický akvarel",bg:"#F4F1E8",fg:"#3F5A3C",x:1},
+ {id:"boho",cap:"Boho",bg:"#EFE0CC",fg:"#9A4E2E",x:1},
+ {id:"y2k",cap:"Perleťový a lesklý",bg:"#E9E4F5",fg:"#3A3360",x:1},
+ {id:"bru",cap:"Brutalistní",bg:"#FFFFFF",fg:"#111111",x:1},
+ {id:"jap",cap:"Japonský klid",bg:"#EFE7DA",fg:"#1E1E1E",x:1},
+ {id:"fol",cap:"Lidový ornament",bg:"#F7F0E4",fg:"#B3261E",x:1},
+ {id:"cuk",cap:"Cukrárna",bg:"#FCE4EA",fg:"#7A3B4F",x:1},
+ {id:"nam",cap:"Námořnický",bg:"#F6F3EC",fg:"#1D2F52",x:1},
+ {id:"tma",cap:"Temný a odvážný",bg:"#0F0D0E",fg:"#E9E1D6",x:1},
+ {id:"hot",cap:"Hotelový luxus",bg:"#183A33",fg:"#D8C29A",x:1},
+ {id:"spo",cap:"Sportovní",bg:"#121212",fg:"#D6FF3C",x:1},
+ {id:"eko",cap:"Eko a bez obalu",bg:"#C9A97C",fg:"#1E1A16",x:1},
+ {id:"kin",cap:"Plakát z 50. let",bg:"#F2E6CF",fg:"#C23B22",x:1},
+ {id:"pas",cap:"Pastelový a přívětivý",bg:"#EEF0FB",fg:"#33366B",x:1}
+];
+const FONTS=[
+ {id:"pat",cap:"Patkové klasické",ff:"'DM Serif Display',serif",fw:400},
+ {id:"bez",cap:"Bezpatkové čisté",ff:"'Figtree',sans-serif",fw:400},
+ {id:"ruc",cap:"Ručně psané",ff:"'Grape Nuts',cursive",fw:400,sz:34},
+ {id:"vyr",cap:"Výrazné a těžké",ff:"'Unbounded',sans-serif",fw:800,sz:24},
+ {id:"kul",cap:"Kulaté a přátelské",ff:"'Nunito',sans-serif",fw:800},
+ {id:"uzk",cap:"Úzké a vysoké",ff:"'Oswald',sans-serif",fw:500,sz:32}
+];
+const PALS=[
+ ["#F4EFE6","#D8C7B0","#9C8A74","#4A4038"],["#FFF4E0","#F2A541","#C8553D","#2D3047"],
+ ["#E8F1EC","#A9C5A0","#5C8D6B","#1F3B2D"],["#FBEDEA","#EFB8B0","#C9707D","#5B2A3A"],
+ ["#F1F1EF","#2E2E2E","#E63946","#A8A8A8"],["#EAF2F8","#9EC1D9","#3D6F99","#18324A"],
+ ["#FFF7D6","#FFCF56","#4FB0AE","#EE6C4D"],["#F3EDE4","#C9A96E","#6E4B3A","#1E2A2F"]
+];
+
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+const rec={};
+function store(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+function txt(name,label,hint,opt={}){return {k:"t",name,label,hint,...opt}}
+const STEPS=[
+ {ic:"jak/house.webp",t:"Kdo jste",lead:"Abych věděla, komu píšu a jakou značku spolu budeme tvořit.",q:[
+   {k:"pair",items:[txt("jmeno","Vaše jméno","",{req:1,short:1}),txt("firma","Název firmy nebo projektu","Klidně i pracovní, pokud jméno ještě nemáte.",{short:1})]},
+   {k:"pair",items:[txt("email","E-mail","",{req:1,short:1,type:"email"}),txt("telefon","Telefon","Nepovinné.",{short:1,type:"tel"})]},
+   {k:"pick",name:"typ",label:"S čím za mnou přicházíte?",opts:["Nová značka od začátku","Osvěžení stávající značky","Zatím nevím"]}
+ ]},
+ {ic:"jak/pencil.webp",t:"Vy a váš příběh",lead:"Tady začíná každá dobrá značka. Pište, jak vám to jde pod ruku, nic nemusíte uhlazovat. A kde se vám psát nechce, odpověď mi namluvte.",q:[
+   txt("co","Co děláte?","Jednou nebo dvěma větami, jako byste to říkali u kávy."),
+   txt("zacatek","Jak to celé začalo?","Co vás k tomu přivedlo a proč právě tohle.",{long:1,voice:1}),
+   txt("bavi","Co vás na vaší práci pořád baví?","",{long:1,voice:1})
+ ]},
+ {ic:"jak/cup.webp",t:"Vaši zákazníci",lead:"Značku netvoříme pro sebe, ale pro lidi, kteří k vám mají přijít.",q:[
+   txt("kdo","Kdo k vám chodí nejčastěji?","Věk, odkud k vám jezdí, kvůli čemu přicházejí.",{long:1,voice:1}),
+   txt("koho","Koho byste u sebe chtěli vidět víc?",""),
+   txt("odchazi","S čím k vám lidé přicházejí a s čím odcházejí?","Co jim vyřešíte, jak se u vás cítí.",{long:1,voice:1}),
+   {k:"multi",name:"najdou",label:"Jak vás lidé nejčastěji najdou?",opts:["Doporučení","Google","Instagram","Facebook","Jdou kolem","Jinak"]}
+ ]},
+ {ic:"jak/heart.webp",t:"Charakter značky",lead:"Posuňte jezdce tam, kde se cítíte doma. Správná odpověď neexistuje.",q:[
+   {k:"sl",name:"sl1",a:"Klidná",b:"Hravá"},{k:"sl",name:"sl2",a:"Tradiční",b:"Moderní"},
+   {k:"sl",name:"sl3",a:"Dostupná",b:"Výjimečná"},{k:"sl",name:"sl4",a:"Osobní",b:"Profesionální"},
+   txt("misto","Kdyby vaše značka byla místo, jak by tam vonělo a co by tam hrálo?","Klidně ulítněte, tady se to cení.",{long:1,voice:1}),
+   txt("popis","Jak by vás popsal stálý zákazník kamarádce?","")
+ ]},
+ {ic:"jak/eye.webp",t:"Okolí a konkurence",lead:"Abychom se odlišili, potřebuju vědět, od koho.",q:[
+   txt("konk","Kdo dělá podobnou věc ve vašem okolí?","Jména nebo odkazy, každý na nový řádek.",{long:1}),
+   txt("konkok","Co se vám u nich líbí?",""),
+   txt("lisit","Čím se od nich chcete lišit?","",{long:1,voice:1})
+ ]},
+ {ic:"jak/scribble.webp",t:"Co se vám líbí",lead:"Vybírejte s myšlenkou na svou značku: co byste si u ní dokázali představit, ne co je hezké obecně. Ukázky patří vymyšleným firmám, jde jen o styl. Klikněte na srdíčko „Baví“, nebo na „Ne“, když vůbec. Hodnotit nemusíte všechno.",q:[
+   {k:"gal",name:"styly",label:"Celkový styl",items:STYLES},
+   {k:"fonts",name:"pisma",label:"Písmo",items:FONTS},
+   {k:"pals",name:"barvy",label:"Barvy",items:PALS},
+   {k:"pair",items:[txt("barvaano","Barva, kterou máte rádi","",{short:1}),txt("barvane","Barva, kterou nesnášíte","",{short:1})]},
+   txt("znacky","Značky, které se vám líbí, klidně úplně z jiného oboru","Názvy nebo odkazy. Můžete přidat i obrázky.",{long:1}),
+   {k:"file",name:"inspirace",label:"Obrázky pro inspiraci",hint:"Nepovinné. Screenshoty, fotky, cokoli, co vás zaujalo."},
+   txt("zachovat","Co ze současné značky chcete zachovat?","",{long:1,refresh:1}),
+   txt("trapi","Co vás na ní trápí?","",{long:1,voice:1,refresh:1})
+ ]},
+ {ic:"jak/paper.webp",t:"Prakticky",lead:"Poslední krok. Pomůže mi navrhnout rozsah, který dává smysl.",q:[
+   {k:"multi",name:"kde",label:"Kde všude budete značku používat?",opts:["Provozovna a cedule","Vizitky a tiskoviny","Obaly a etikety","Web","Instagram a Facebook","Oblečení","Auto","Jinde"]},
+   {k:"pick",name:"termin",label:"Do kdy byste značku potřebovali?",opts:["Co nejdřív","Do dvou měsíců","Do půl roku","Nespěchám"]},
+   {k:"pick",name:"rozpocet",label:"S jakým rozpočtem počítáte?",hint:"Orientačně. Nová značka u mě začíná na 22 000 Kč, osvěžení na 12 000 Kč.",opts:["Do 15 000 Kč","15 000–25 000 Kč","25 000–40 000 Kč","Víc","Zatím nevím"]},
+   {k:"file",name:"podklady",label:"Podklady",hint:"Současné logo, fotky provozovny, vizitka. Celkem do 9 MB."},
+   txt("odkaz","Odkaz na větší soubory","Google Drive, Úschovna nebo podobně.",{short:1}),
+   txt("navic","Ještě něco, co bych měla vědět?","",{long:1,voice:1}),
+   {k:"ok"}
+ ]}
+];
+let more=false;
+let cur=Math.min(S._step||0,STEPS.length-1);
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function field(q){
+  const v=esc(S[q.name]||""),id="f_"+q.name,h=q.hint?`<span class="hint">${esc(nb(q.hint))}</span>`:"";
+  const inp=q.long?`<textarea class="f" id="${id}" data-n="${q.name}">${v}</textarea>`:`<input class="f" id="${id}" data-n="${q.name}" type="${q.type||"text"}" value="${v}" ${q.type==="email"?'autocomplete="email"':""}>`;
+  const voice=q.voice?`<div class="rec" data-r="${q.name}"><button type="button" class="r"><i class="dot"></i><span>Raději namluvit</span></button><small></small></div>`:"";
+  return `<div class="q${q.refresh?" rf":""}"><label for="${id}">${esc(nb(q.label))}${q.req?" *":""}</label>${h}${inp}${voice}</div>`;
+}
+function pills(q,multi){
+  const sel=S[q.name]||(multi?[]:"");
+  return `<div class="q"><span class="lab">${esc(nb(q.label))}</span>${q.hint?`<span class="hint">${esc(nb(q.hint))}</span>`:""}<div class="pills" data-p="${q.name}" data-m="${multi?1:0}">${q.opts.map(o=>`<button type="button" aria-pressed="${multi?sel.includes(o):sel===o}">${esc(o)}</button>`).join("")}</div></div>`;
+}
+function acts(name,id){const v=(S[name]||{})[id]||"";return `<div class="act" data-g="${name}" data-i="${id}"><button type="button" class="l" aria-pressed="${v==="l"}"><img class="hrt" src="${IMG}jak/heart.webp" alt="">Baví</button><button type="button" class="n" aria-pressed="${v==="n"}">Ne</button></div>`}
+function cls(name,id){const v=(S[name]||{})[id]||"";return "it"+(v==="l"?" like":v==="n"?" no":"")}
+
+const CARD="Eva Nová<br>Masarykova 12, Děčín";
+const ART={
+min:`<i style="left:7cqw;right:7cqw;top:31cqw;height:1px;background:#C9C2B8"></i><div class="lg" style="font:300 12cqw 'Figtree',sans-serif;letter-spacing:.08em">lumen</div><div class="tg" style="top:24cqw;font-family:'Figtree'">studio a obchod</div><svg style="left:7cqw;bottom:8cqw;width:24cqw" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#2B2B2B" stroke-width="1.2"/><circle cx="50" cy="50" r="3" fill="#2B2B2B"/></svg><div class="card" style="background:#fff;color:#2B2B2B;font-family:'Figtree',sans-serif"><b style="font-weight:300;letter-spacing:.12em;font-size:4.4cqw">lumen</b><span>${CARD}</span></div>`,
+rem:`<div class="lg" style="font:400 19cqw 'Square Peg',cursive;top:3cqw">Hrnčírna</div><div class="tg" style="top:24cqw;font-family:'Lora',serif;font-style:italic">ručně dělané od roku 2009</div><svg style="left:6cqw;bottom:6cqw;width:30cqw" viewBox="0 0 100 100"><defs><path id="cp" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"/></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#B5653A" stroke-width="2"/><text font-size="11" fill="#B5653A" font-family="Rethink Sans" letter-spacing="2"><textPath href="#cp">RUČNĚ DĚLANÉ · DĚČÍN ·</textPath></text><circle cx="50" cy="50" r="8" fill="#B5653A"/></svg><div class="card" style="background:#B5653A;color:#F3E6D3;transform:rotate(-5deg)"><b style="font:400 8cqw 'Square Peg',cursive">Hrnčírna</b><span>${CARD}</span></div>`,
+kla:`<i style="inset:4cqw;border:1px solid #C8A96A"></i><i style="inset:5.5cqw;border:1px solid rgba(200,169,106,.45)"></i><div class="lg" style="left:0;right:0;top:27cqw;text-align:center;font:400 13cqw 'DM Serif Display',serif">Maison Vér</div><div class="tg" style="left:0;right:0;top:45cqw;text-align:center;letter-spacing:.3em;font-size:3cqw;color:#C8A96A">VINOTÉKA A BISTRO</div><svg style="left:43cqw;bottom:9cqw;width:14cqw" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#C8A96A" stroke-width="2"/><text x="50" y="62" text-anchor="middle" font-size="34" fill="#C8A96A" font-family="DM Serif Display">MV</text></svg>`,
+hra:`<i style="width:58cqw;height:58cqw;border-radius:50%;background:#EE4266;right:-14cqw;top:-16cqw"></i><svg style="left:-2cqw;bottom:4cqw;width:70cqw" viewBox="0 0 200 40"><path d="M0 20 q12 -16 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0" fill="none" stroke="#3BCEAC" stroke-width="7" stroke-linecap="round"/></svg><div class="lg" style="font:600 16cqw 'Fredoka',sans-serif;top:26cqw;color:#1B1B1B">Bublina</div><div class="tg" style="top:45cqw;font-family:'Fredoka';font-weight:500">herna pro malé i velké</div><svg style="right:9cqw;bottom:9cqw;width:24cqw;transform:rotate(12deg)" viewBox="0 0 100 100"><polygon points="50,2 61,36 97,36 68,57 79,92 50,71 21,92 32,57 3,36 39,36" fill="#1B1B1B"/><text x="50" y="62" text-anchor="middle" font-size="17" fill="#FFD23F" font-family="Fredoka" font-weight="600">hurá!</text></svg>`,
+ret:`<svg style="right:-6cqw;bottom:-6cqw;width:64cqw" viewBox="0 0 200 110"><path d="M10 110 a90 90 0 0 1 180 0" fill="#D9822B"/><path d="M40 110 a60 60 0 0 1 120 0" fill="#2F5D50"/><path d="M70 110 a30 30 0 0 1 60 0" fill="#7A4A2A"/></svg><div class="lg" style="font:600 14cqw 'Fraunces',serif;color:#7A4A2A;letter-spacing:-.02em">Ráno 74</div><div class="tg" style="top:26cqw;font-family:'Fraunces';font-weight:600;color:#2F5D50">kavárna a pekárna</div><svg style="left:8cqw;bottom:8cqw;width:24cqw;transform:rotate(-12deg)" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#2F5D50"/><text x="50" y="46" text-anchor="middle" font-size="16" fill="#F3E3C3" font-family="Fraunces" font-weight="600">čerstvé</text><text x="50" y="66" text-anchor="middle" font-size="16" fill="#F3E3C3" font-family="Fraunces" font-weight="600">od rána</text></svg>`,
+pri:`<svg style="right:-4cqw;top:-2cqw;width:52cqw" viewBox="0 0 100 130"><g fill="none" stroke-linecap="round"><path d="M70 130 C60 90 55 50 30 5" stroke="#3E5C45" stroke-width="2.5"/>${[0,1,2,3,4,5,6,7].map(i=>{const y=110-i*13,x=62-i*4;return `<path d="M${x} ${y} q-22 -4 -30 -18" stroke="#3E5C45" stroke-width="2"/><path d="M${x+2} ${y-2} q20 -8 24 -24" stroke="#9DB39A" stroke-width="2"/>`}).join("")}</g></svg><div class="lg" style="font:italic 500 13cqw 'Lora',serif;color:#3E5C45;top:12cqw">Kapradí</div><div class="tg" style="top:29cqw;font-family:'Lora';color:#3E5C45">květiny a rostliny</div><div class="card" style="left:7cqw;right:auto;width:40cqw;background:#C7B79A;color:#2F3F2F;transform:rotate(3deg)"><b style="font:italic 500 5cqw 'Lora',serif">Kapradí</b><span>${CARD}</span></div>`,
+mod:`<i style="left:54cqw;top:0;right:0;bottom:0;background:#2D5BFF"></i><i style="left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.25)"></i><div class="lg" style="font:800 5cqw 'Unbounded',sans-serif;letter-spacing:.06em;top:7cqw">KVARTÁL</div><div class="tg" style="top:15cqw;font-size:3.2cqw">architektura a design</div><div style="left:-2cqw;bottom:-9cqw;font:800 40cqw/1 'Unbounded',sans-serif;color:#fff;letter-spacing:-.04em">KV</div>`,
+
+sev:`<i style="inset:0;background:repeating-linear-gradient(90deg,rgba(150,110,70,.07) 0 6cqw,rgba(150,110,70,.02) 6cqw 12cqw)"></i><svg style="right:8cqw;top:8cqw;width:30cqw" viewBox="0 0 100 90" fill="none" stroke="#4A5A6A" stroke-width="3" stroke-linejoin="round"><path d="M8 44 L50 8 L92 44"/><path d="M20 36 V84 H80 V36"/><rect x="42" y="56" width="16" height="28"/><path d="M68 22 V10 H78 V30"/></svg><div class="lg" style="font:800 14cqw 'Nunito',sans-serif;top:12cqw">Chalupa</div><div class="tg" style="top:29cqw;font-family:'Nunito';font-weight:700">pokoje a snídaně</div><div class="card" style="left:7cqw;right:auto;width:44cqw;background:#4A5A6A;color:#EDE6DA;background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.4px);background-size:2.4cqw 2.4cqw"><b style="font:800 5cqw 'Nunito'">Chalupa</b><span>${CARD}</span></div>`,
+ind:`<i style="inset:0;background-image:radial-gradient(rgba(0,0,0,.12) 1px,transparent 1.3px),radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.3px);background-size:2.2cqw 2.2cqw,3.1cqw 3.1cqw;background-position:0 0,1cqw 1.4cqw"></i><i style="left:0;right:0;bottom:0;height:30cqw;background:#151515"></i><i style="right:7cqw;bottom:20cqw;width:22cqw;height:22cqw;background:#B5532A"></i>${[0,1,2,3].map(i=>`<i style="width:2.4cqw;height:2.4cqw;border-radius:50%;background:#3a3a38;${i<2?"top:4cqw":"bottom:34cqw"};${i%2?"right:4cqw":"left:4cqw"}"></i>`).join("")}<div class="lg" style="font:800 15cqw 'Big Shoulders Stencil Display',sans-serif;top:12cqw;letter-spacing:.02em">DÍLNA 12</div><div class="tg" style="top:auto;bottom:11cqw;color:#cfcfca;letter-spacing:.2em;font-size:3cqw">KOVÁŘSTVÍ A OPRAVY</div>`,
+stm:`<i style="width:34cqw;height:34cqw;border-radius:50%;background:#C96B3C;right:6cqw;top:-8cqw"></i><div style="left:0;right:0;bottom:0;height:20cqw;display:flex">${[0,1,2,3,4,5,6,7].map(i=>`<span style="flex:1;background:${i%2?"#F4E7D3":"#2F5D8A"};display:grid;place-items:center"><i style="position:static;display:block;width:9cqw;height:9cqw;border-radius:50%;border:.6cqw solid ${i%2?"#2F5D8A":"#F4E7D3"}"></i></span>`).join("")}</div><svg style="left:6cqw;top:37cqw;width:34cqw" viewBox="0 0 120 40" fill="#6B7A3A"><path d="M2 30 Q60 10 118 18" stroke="#6B7A3A" stroke-width="2" fill="none"/>${[15,35,55,75,95].map((x,i)=>`<ellipse cx="${x}" cy="${i%2?14:28}" rx="9" ry="4" transform="rotate(${i%2?-25:25} ${x} ${i%2?14:28})"/>`).join("")}</svg><div class="lg" style="font:italic 600 13cqw 'Playfair Display',serif;top:9cqw">Olivovník</div><div class="tg" style="top:26cqw;font-family:'Playfair Display';font-style:italic;color:#2F5D8A">řecká taverna</div>`,
+spa:`<i style="left:7cqw;right:7cqw;top:34cqw;height:1px;background:#C6A15B"></i><svg style="right:9cqw;bottom:7cqw;width:30cqw" viewBox="0 0 100 100"><ellipse cx="50" cy="84" rx="42" ry="13" fill="#B9A899"/><ellipse cx="50" cy="62" rx="32" ry="11" fill="#C6A15B"/><ellipse cx="50" cy="43" rx="22" ry="9" fill="#D8CBB8"/><ellipse cx="50" cy="28" rx="13" ry="6" fill="#9C8B76"/></svg><div class="lg" style="font:300 15cqw 'Manrope',sans-serif;letter-spacing:.3em;top:12cqw">klid</div><div class="tg" style="top:27cqw;letter-spacing:.25em;font-size:3cqw;font-family:'Manrope'">MASÁŽE A SAUNA</div><div class="tg" style="top:42cqw;font-size:3.4cqw;max-width:44cqw;font-family:'Manrope'">Zpomalte. Tady máte čas jen pro sebe.</div>`,
+ilu:`<svg style="right:4cqw;bottom:0;width:58cqw" viewBox="0 0 120 90" fill="none" stroke="#1C1917" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 90 V30 L40 14 L70 30 V90"/><path d="M70 90 V40 H110 V90"/><path d="M20 40 h12 v14 h-12z M48 40 h12 v14 h-12z M20 64 h12 v14 h-12z"/><path d="M46 90 V66 q8 -8 16 0 V90"/><path d="M80 50 h20 v12 h-20z"/><path d="M76 44 q14 -8 28 0" /><path d="M2 90 H118"/><circle cx="96" cy="22" r="6"/><path d="M84 74 h22"/></svg><i style="right:16cqw;bottom:22cqw;width:6cqw;height:6cqw;border-radius:50%;background:#D2452F"></i><div class="lg" style="font:400 15cqw 'Patrick Hand',cursive;top:8cqw">Za rohem</div><div class="tg" style="top:25cqw;font-family:'Patrick Hand';font-size:4.4cqw">knihkupectví a čajovna</div>`,
+out:`<svg style="inset:0;width:100%;height:100%" viewBox="0 0 160 120" preserveAspectRatio="none" fill="none" stroke="#E07A2F" stroke-opacity=".35" stroke-width=".7">${[0,1,2,3,4,5].map(i=>`<path d="M-10 ${40+i*12} C30 ${20+i*12} 60 ${70+i*10} 100 ${45+i*12} S150 ${30+i*12} 170 ${50+i*11}"/>`).join("")}</svg><svg style="right:7cqw;top:8cqw;width:28cqw" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#E07A2F"/><path d="M18 70 L40 36 L52 52 L62 40 L82 70 Z" fill="#1F3B2D"/><circle cx="66" cy="28" r="6" fill="#F3E9D8"/></svg><div class="lg" style="font:400 17cqw 'Bebas Neue',sans-serif;top:26cqw;letter-spacing:.04em">PÍSKOVEC</div><div class="tg" style="top:45cqw;color:#E07A2F;letter-spacing:.12em;font-size:3.2cqw">VÝLETY ČESKÝM ŠVÝCARSKEM</div>`,
+det:`${[["#BFD8D2",58,6,34,26],["#F6C6A8",70,30,26,20],["#D9C8E8",50,32,18,14],["#F6DD9A",80,8,14,11]].map(([c,l,t,w,h])=>`<i style="left:${l}cqw;top:${t}cqw;width:${w}cqw;height:${h}cqw;border-radius:50%;background:${c}"></i>`).join("")}<div class="lg" style="font:800 14cqw 'Nunito',sans-serif;top:12cqw">kamínek</div><div class="tg" style="top:28cqw;font-family:'Nunito';font-weight:700">montessori herna</div><div class="card" style="left:7cqw;right:auto;width:42cqw;height:24cqw;background:#fff;color:#5B6C8F;border-radius:4cqw;box-shadow:none"><b style="font:800 5cqw 'Nunito'">kamínek</b><span>${CARD}</span></div>`,
+apo:`<svg style="right:8cqw;bottom:6cqw;width:20cqw" viewBox="0 0 60 100" fill="#24453A"><rect x="22" y="2" width="16" height="12" rx="2"/><path d="M18 14 h24 v10 q12 6 12 20 v48 q0 6 -6 6 h-36 q-6 0 -6 -6 v-48 q0 -14 12 -20z"/><rect x="12" y="50" width="36" height="26" fill="#F3ECDD"/></svg><div style="left:7cqw;top:10cqw;width:58cqw;height:52cqw;border:.5cqw solid #24453A;padding:1.4cqw"><div style="height:100%;border:1px solid #24453A;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.2cqw"><span style="font:400 3cqw 'Libre Caslon Text',serif;letter-spacing:.2em">Nº 7</span><span style="font:700 9cqw/1 'Libre Caslon Text',serif;letter-spacing:.06em">APATYKA</span><span style="width:30cqw;height:1px;background:#24453A"></span><span style="font:italic 400 3.6cqw 'Libre Caslon Text',serif">přírodní kosmetika</span></div></div>`,
+
+deco:`<svg style="left:50%;top:-4cqw;width:80cqw;transform:translateX(-50%)" viewBox="0 0 200 100" fill="none" stroke="#D9B26A" stroke-width=".8">${[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<line x1="100" y1="100" x2="${i*20}" y2="0"/>`).join("")}<path d="M30 100 a70 70 0 0 1 140 0"/><path d="M50 100 a50 50 0 0 1 100 0"/></svg><div class="lg" style="left:0;right:0;text-align:center;top:46cqw;font:400 12cqw 'DM Serif Display',serif;letter-spacing:.12em">MRAMOR</div><div class="tg" style="left:0;right:0;text-align:center;top:62cqw;letter-spacing:.35em;font-size:2.8cqw">KAVÁRNA A BAR</div>`,
+bau:`<i style="width:34cqw;height:34cqw;border-radius:50%;background:#E23B2E;right:8cqw;top:8cqw"></i><i style="width:26cqw;height:26cqw;background:#F2C230;right:30cqw;bottom:8cqw"></i><svg style="right:6cqw;bottom:8cqw;width:24cqw" viewBox="0 0 100 100"><polygon points="0,100 50,10 100,100" fill="#2550A8"/></svg><div class="lg" style="font:800 13cqw 'Figtree',sans-serif;top:10cqw">forma</div><div class="tg" style="top:25cqw;font-family:'Figtree';font-weight:800;letter-spacing:.1em;font-size:3cqw">NÁBYTEK A DESIGN</div>`,
+byl:`${[["#A8C3A0",56,6,30,26],["#C9DCC0",68,26,26,22],["#E8D9A8",54,34,18,16]].map(([c,l,t,w,h])=>`<i style="left:${l}cqw;top:${t}cqw;width:${w}cqw;height:${h}cqw;border-radius:47% 53% 41% 59%;background:${c};opacity:.75;filter:blur(.4cqw)"></i>`).join("")}<svg style="right:10cqw;top:4cqw;width:30cqw" viewBox="0 0 60 80" fill="none" stroke="#3F5A3C" stroke-width="1.4" stroke-linecap="round"><path d="M30 78 V12"/>${[60,48,36,24].map(y=>`<path d="M30 ${y} q-14 -4 -18 -14 q12 0 18 10"/><path d="M30 ${y-5} q14 -4 18 -14 q-12 0 -18 10"/>`).join("")}</svg><div class="lg" style="font:italic 500 12cqw 'Lora',serif;top:40cqw">Bylinkárna</div><div class="tg" style="top:56cqw;font-family:'Lora';font-style:italic">čaje, sirupy a mastičky</div>`,
+boho:`<svg style="right:6cqw;bottom:0;width:42cqw" viewBox="0 0 100 100" fill="none" stroke-width="7"><path d="M10 100 V55 a40 40 0 0 1 80 0 V100" stroke="#C9773E"/><path d="M24 100 V58 a26 26 0 0 1 52 0 V100" stroke="#D9A441"/><path d="M38 100 V62 a12 12 0 0 1 24 0 V100" stroke="#9A4E2E"/></svg><svg style="left:7cqw;bottom:9cqw;width:16cqw" viewBox="0 0 100 100" fill="#D9A441">${[0,30,60,90,120,150].map(a=>`<rect x="47" y="4" width="6" height="30" rx="3" transform="rotate(${a} 50 50)"/><rect x="47" y="66" width="6" height="30" rx="3" transform="rotate(${a} 50 50)"/>`).join("")}<circle cx="50" cy="50" r="12"/></svg><div class="lg" style="font:600 12cqw 'Fraunces',serif;top:10cqw">Slunovrat</div><div class="tg" style="top:26cqw;font-family:'Fraunces';font-weight:600">jóga a dech</div>`,
+y2k:`<i style="inset:0;background:linear-gradient(135deg,#F7D6E8 0%,#D6E4FB 35%,#E7F7EE 60%,#F2E3FB 100%)"></i><i style="width:46cqw;height:46cqw;border-radius:50%;right:-6cqw;top:-8cqw;background:radial-gradient(circle at 35% 30%,#fff 0 8%,#E3D5FF 30%,#B7A6E8 70%,#8C7CD0)"></i><svg style="left:8cqw;bottom:10cqw;width:14cqw" viewBox="0 0 100 100"><path d="M50 0 C55 40 60 45 100 50 C60 55 55 60 50 100 C45 60 40 55 0 50 C40 45 45 40 50 0Z" fill="#fff"/></svg><div class="lg" style="font:800 13cqw 'Unbounded',sans-serif;top:30cqw">lesk</div><div class="tg" style="top:48cqw;font-family:'Figtree';font-weight:800">nehtové studio</div>`,
+bru:`<i style="left:4cqw;right:4cqw;top:4cqw;bottom:4cqw;border:.6cqw solid #111"></i><i style="left:4cqw;right:4cqw;top:26cqw;height:.6cqw;background:#111"></i><i style="left:56cqw;top:26cqw;bottom:4cqw;width:.6cqw;background:#111"></i><i style="left:56.6cqw;top:26.6cqw;right:4.6cqw;bottom:4.6cqw;background:#FF4F00"></i><div class="lg" style="left:8cqw;top:8cqw;font:800 12cqw/1 'Figtree',sans-serif;letter-spacing:-.04em">TISK/03</div><div class="tg" style="left:8cqw;top:31cqw;font:800 4cqw/1.25 'Figtree',sans-serif;opacity:1">TISKÁRNA<br>A&nbsp;VAZBA<br>OD 8 DO 16</div>`,
+jap:`<svg style="right:10cqw;top:10cqw;width:40cqw" viewBox="0 0 100 100"><path d="M50 8 a42 42 0 1 1 -38 24" fill="none" stroke="#1E1E1E" stroke-width="7" stroke-linecap="round"/></svg><i style="left:7cqw;bottom:10cqw;width:12cqw;height:12cqw;background:#B9453A"></i><div class="lg" style="font:300 11cqw 'Figtree',sans-serif;letter-spacing:.2em;top:12cqw">mušle</div><div class="tg" style="top:26cqw;font-family:'Figtree';letter-spacing:.1em">keramika z&nbsp;dílny</div>`,
+fol:`<svg style="left:0;right:0;bottom:0;width:100%" viewBox="0 0 200 40">${[0,1,2,3,4].map(i=>{const x=20+i*40;return `<g transform="translate(${x} 22)"><circle r="8" fill="#B3261E"/>${[0,60,120,180,240,300].map(a=>`<ellipse cx="0" cy="-12" rx="4" ry="7" fill="#B3261E" transform="rotate(${a})"/>`).join("")}<circle r="3" fill="#F2C230"/></g>`}).join("")}</svg><i style="left:0;right:0;bottom:24cqw;height:.8cqw;background:#2E6B3C"></i><div class="lg" style="left:0;right:0;text-align:center;top:14cqw;font:400 12cqw 'DM Serif Display',serif">Perníkárna</div><div class="tg" style="left:0;right:0;text-align:center;top:30cqw;font-family:'Lora';font-style:italic;color:#2E6B3C">od babičky z&nbsp;Podmokel</div>`,
+cuk:`<div style="left:0;right:0;top:0;height:16cqw;background:repeating-linear-gradient(90deg,#F2A7BC 0 8cqw,#FFF 8cqw 16cqw)"></div><svg style="left:0;right:0;top:15cqw;width:100%" viewBox="0 0 200 10" preserveAspectRatio="none">${[0,1,2,3,4,5,6,7,8,9,10,11,12].map(i=>`<circle cx="${i*16+8}" cy="0" r="8" fill="${i%2?"#FFF":"#F2A7BC"}"/>`).join("")}</svg><div class="lg" style="font:800 14cqw 'Nunito',sans-serif;top:32cqw">Kobliha</div><div class="tg" style="top:49cqw;font-family:'Nunito';font-weight:700">cukrárna na rohu</div><i style="right:10cqw;bottom:10cqw;width:20cqw;height:20cqw;border-radius:50%;border:4cqw solid #C97B4A;background:#FCE4EA"></i>`,
+nam:`<div style="left:0;top:0;bottom:0;width:30cqw;background:repeating-linear-gradient(0deg,#1D2F52 0 4cqw,#F6F3EC 4cqw 8cqw)"></div><svg style="right:8cqw;bottom:9cqw;width:18cqw" viewBox="0 0 60 80" fill="none" stroke="#C8352B" stroke-width="5" stroke-linecap="round"><circle cx="30" cy="10" r="7"/><path d="M30 17 V72 M14 30 H46 M6 50 q4 22 24 22 q20 0 24 -22"/></svg><div class="lg" style="left:36cqw;font:500 12cqw 'Oswald',sans-serif;top:12cqw;letter-spacing:.04em">KOTVA</div><div class="tg" style="left:36cqw;top:30cqw;font-family:'Oswald';letter-spacing:.1em">RYBÍ BISTRO U ŘEKY</div>`,
+tma:`<svg style="right:6cqw;top:6cqw;width:40cqw" viewBox="0 0 100 100">${[0,72,144,216,288].map(a=>`<path d="M50 50 C30 30 40 8 50 4 C60 8 70 30 50 50" fill="#7A0F1C" transform="rotate(${a} 50 50)"/>`).join("")}${[36,108,180,252,324].map(a=>`<path d="M50 50 C38 36 44 20 50 16 C56 20 62 36 50 50" fill="#A8152A" transform="rotate(${a} 50 50)"/>`).join("")}</svg><div class="lg" style="font:italic 500 14cqw 'Cormorant Garamond',serif;top:44cqw">Černá růže</div><div class="tg" style="top:62cqw;letter-spacing:.3em;font-size:2.8cqw">TETOVÁNÍ A PIERCING</div>`,
+hot:`<svg style="left:50%;top:9cqw;width:22cqw;transform:translateX(-50%)" viewBox="0 0 100 110" fill="none" stroke="#D8C29A" stroke-width="2.5"><path d="M10 10 H90 V60 q0 34 -40 46 q-40 -12 -40 -46 Z"/><text x="50" y="66" text-anchor="middle" font-size="34" fill="#D8C29A" stroke="none" font-family="Libre Caslon Text">L</text></svg><div class="lg" style="left:0;right:0;text-align:center;top:40cqw;font:400 10cqw 'Libre Caslon Text',serif;letter-spacing:.08em">HOTEL LABE</div><div class="tg" style="left:0;right:0;text-align:center;top:55cqw;letter-spacing:.3em;font-size:2.8cqw">DĚČÍN · OD ROKU 1912</div>`,
+spo:`<i style="left:-10cqw;top:52cqw;width:130cqw;height:22cqw;background:#D6FF3C;transform:rotate(-12deg)"></i><div class="lg" style="font:italic 500 16cqw 'Oswald',sans-serif;top:8cqw;color:#fff;letter-spacing:.02em">TEMPO</div><div class="tg" style="top:28cqw;color:#D6FF3C;font-family:'Oswald';letter-spacing:.12em">FUNKČNÍ TRÉNINK</div><div style="left:58cqw;top:52cqw;font:italic 500 7cqw 'Oswald';color:#121212;white-space:nowrap;transform:rotate(-12deg)">JDEME NA TO</div>`,
+eko:`<i style="inset:0;background-image:radial-gradient(rgba(0,0,0,.08) 1px,transparent 1.3px);background-size:1.8cqw 1.8cqw"></i><svg style="right:8cqw;top:8cqw;width:30cqw" viewBox="0 0 100 100" fill="none" stroke="#1E1A16" stroke-width="3"><circle cx="50" cy="50" r="46" stroke-dasharray="4 3"/><path d="M50 22 c-18 10 -18 34 0 48 c18 -14 18 -38 0 -48z M50 34 v40"/></svg><div class="lg" style="font:700 12cqw 'Karla',sans-serif;top:36cqw">bez obalu</div><div class="tg" style="top:52cqw;font-family:'Karla';font-weight:700">potraviny do vlastních nádob</div>`,
+kin:`<svg style="right:-10cqw;top:-10cqw;width:60cqw" viewBox="0 0 100 100">${[...Array(16)].map((_,i)=>`<polygon points="50,50 ${50+60*Math.cos(i*Math.PI/8)},${50+60*Math.sin(i*Math.PI/8)} ${50+60*Math.cos((i+.5)*Math.PI/8)},${50+60*Math.sin((i+.5)*Math.PI/8)}" fill="${i%2?"#F2B33D":"#2B8C8C"}"/>`).join("")}<circle cx="50" cy="50" r="16" fill="#C23B22"/></svg><div class="lg" style="font:600 15cqw 'Fraunces',serif;top:30cqw">Bio Ráj</div><div class="tg" style="top:48cqw;font-family:'Fraunces';font-weight:600;color:#2B8C8C">letní kino na plovárně</div>`,
+pas:`${[["#C9CCF5",58,8,30,30],["#BFE3F0",70,30,22,22],["#FAD6C8",60,40,12,12]].map(([c,l,t,w,h])=>`<i style="left:${l}cqw;top:${t}cqw;width:${w}cqw;height:${h}cqw;border-radius:30%;background:${c}"></i>`).join("")}<div class="lg" style="font:800 13cqw 'Figtree',sans-serif;top:12cqw">Pecka</div><div class="tg" style="top:28cqw;font-family:'Figtree'">účetní, se kterou se nebojíte</div><div class="card" style="left:7cqw;right:auto;width:42cqw;height:24cqw;background:#fff;color:#33366B;border-radius:3cqw;box-shadow:0 2cqw 4cqw -2cqw rgba(51,54,107,.3)"><b style="font:800 5cqw 'Figtree'">Pecka</b><span>${CARD}</span></div>`,
+rom:`<svg style="right:-6cqw;top:-8cqw;width:62cqw" viewBox="0 0 100 100">${[0,60,120,180,240,300].map(a=>`<ellipse cx="50" cy="28" rx="16" ry="24" fill="#EBD3CD" stroke="#C98E8B" stroke-width=".6" transform="rotate(${a} 50 50)"/>`).join("")}${[30,90,150,210,270,330].map(a=>`<ellipse cx="50" cy="36" rx="10" ry="15" fill="#E3BDB6" transform="rotate(${a} 50 50)"/>`).join("")}<circle cx="50" cy="50" r="7" fill="#C98E8B"/></svg><div class="lg" style="font:italic 500 17cqw 'Cormorant Garamond',serif;color:#7D5A5A;top:22cqw">Pivoňka</div><div class="tg" style="top:42cqw;font-family:'Cormorant Garamond';font-style:italic;font-size:4.4cqw;color:#7D5A5A">svatební salon</div><div class="card" style="left:7cqw;right:auto;width:42cqw;height:24cqw;background:#FFFAF8;color:#7D5A5A;border:1px solid #EBD3CD;box-shadow:none"><b style="font:italic 500 6cqw 'Cormorant Garamond',serif">Pivoňka</b><span>${CARD}</span></div>`
+};
+function palArt(p){return `<div class="art" aria-hidden="true" style="background:${p[0]}"><i style="width:50cqw;height:50cqw;border-radius:50%;background:${p[1]};right:-10cqw;top:-12cqw"></i><i style="left:7cqw;bottom:8cqw;width:46cqw;height:32cqw;border-radius:1.6cqw;background:${p[2]}"></i><b style="left:12cqw;bottom:13cqw;font:500 13cqw/1 'Rethink Sans',sans-serif;color:${p[0]}">Aa</b><i style="right:8cqw;bottom:8cqw;width:15cqw;height:15cqw;border-radius:50%;background:${p[3]}"></i></div>`}
+function render(){
+  const st=STEPS[cur];let h=`<section class="step"><img class="sic" src="${IMG}${st.ic}" alt="" aria-hidden="true"><h2>${esc(st.t)}</h2><p class="lead">${esc(nb(st.lead))}</p>`;
+  for(const q of st.q){
+    if(q.k==="t")h+=field(q);
+    else if(q.k==="pair")h+=`<div class="pair">${q.items.map(field).join("")}</div>`;
+    else if(q.k==="pick")h+=pills(q,false);
+    else if(q.k==="multi")h+=pills(q,true);
+    else if(q.k==="sl")h+=`<div class="sl"><div class="ends"><span>${q.a}</span><span>${q.b}</span></div><input type="range" min="0" max="100" value="${S[q.name]??50}" data-n="${q.name}" aria-label="${q.a} až ${q.b}"></div>`;
+    else if(q.k==="gal")h+=`<div class="gh"><img src="${IMG}hvezdicka-r-1.png" alt="" aria-hidden="true">${q.label}</div><div class="gal big">${q.items.filter(st=>!st.x||more||(S[q.name]||{})[st.id]).map(st=>`<div class="${cls(q.name,st.id)}" data-c="${q.name}:${st.id}"><div class="art" aria-hidden="true" style="background:${st.bg};color:${st.fg}">${ART[st.id]}</div><div class="cap">${esc(st.cap)}</div>${acts(q.name,st.id)}</div>`).join("")}</div>`;
+      if(q.k==="gal"&&!more&&q.items.some(st=>st.x&&!(S[q.name]||{})[st.id]))h+=`<button type="button" class="pick" id="more">Ukázat dalších 16 stylů</button>`;
+    else if(q.k==="fonts")h+=`<div class="gh"><img src="${IMG}hvezdicka-r-1.png" alt="" aria-hidden="true">${q.label}</div><div class="gal">${q.items.map(f=>`<div class="${cls(q.name,f.id)}" data-c="${q.name}:${f.id}"><div class="sw fontx" style="font-family:${f.ff};font-weight:${f.fw};${f.sz?"font-size:"+f.sz+"px":""}"><div>Dobré ráno, pojďte dál</div><div class="fs">Aa Čč Ďď Řř Žž 123</div></div><div class="cap">${esc(f.cap)}</div>${acts(q.name,f.id)}</div>`).join("")}</div>`;
+    else if(q.k==="pals")h+=`<div class="gh"><img src="${IMG}hvezdicka-r-1.png" alt="" aria-hidden="true">${q.label}</div><div class="gal">${q.items.map((p,i)=>`<div class="${cls(q.name,"p"+(i+1))}" data-c="${q.name}:p${i+1}">${palArt(p)}<div class="cap">Paleta ${i+1}</div>${acts(q.name,"p"+(i+1))}</div>`).join("")}</div>`;
+    else if(q.k==="file")h+=`<div class="q"><label for="fi_${q.name}">${esc(q.label)}</label><span class="hint">${esc(nb(q.hint))}</span><input class="hp" id="fi_${q.name}" data-file="${q.name}" type="file" multiple accept="image/*,.pdf,.svg,.ai,.eps"><button type="button" class="pick" data-pick="${q.name}">Vybrat soubory</button><ul class="fl" id="fl_${q.name}"></ul><div class="size" id="sz_${q.name}"></div></div>`;
+    else if(q.k==="ok")h+=`<div class="q"><label class="ok"><input type="checkbox" id="gdpr" ${S.gdpr?"checked":""}><span>Souhlasím, že Tereza Saska Kadárová (Sasi Atelier, IČO 07522398) použije moje odpovědi a&nbsp;podklady jen pro přípravu naší spolupráce.</span></label><div class="err" id="err" hidden></div></div>`;
+  }
+  h+=`</section><div class="nav">${cur>0?'<button type="button" id="back">Zpět</button>':""}<button type="button" class="nx" id="next">${cur===STEPS.length-1?(LIVE?"Odeslat odpovědi":"Odeslat (v náhledu vypnuto)"):"Pokračovat"}</button></div>`;
+  $("steps").innerHTML=h;
+  const typ=S.typ||"";document.querySelectorAll(".rf").forEach(e=>e.hidden=typ==="Nová značka od začátku");
+  $("bar").style.width=((cur+1)/STEPS.length*100)+"%";$("cnt").textContent=(cur+1)+" z "+STEPS.length;
+  bind();S._step=cur;store();
+  for(const n in rec)paintRec(n);
+}
+function bind(){
+  document.querySelectorAll("[data-n]").forEach(e=>e.oninput=()=>{S[e.dataset.n]=e.type==="range"?Number(e.value):e.value;store()});
+  document.querySelectorAll("[data-p]").forEach(box=>box.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    const n=box.dataset.p,v=b.textContent;
+    if(box.dataset.m==="1"){const a=S[n]||[];S[n]=a.includes(v)?a.filter(x=>x!==v):a.concat(v)}else S[n]=S[n]===v?"":v;
+    store();render();
+  }));
+  document.querySelectorAll(".act").forEach(a=>a.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    const g=a.dataset.g,i=a.dataset.i,v=b.classList.contains("l")?"l":"n";S[g]=S[g]||{};S[g][i]=S[g][i]===v?"":v;store();
+    const it=a.closest(".it");it.className=cls(g,i);a.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String((x.classList.contains("l")?"l":"n")===S[g][i])));
+  }));
+  document.querySelectorAll("[data-file]").forEach(e=>{e.onchange=()=>{const n=e.dataset.file;files[n]=(files[n]||[]).concat([...e.files]);e.value="";flist(n);sizes()};flist(e.dataset.file)});
+  document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>$("fi_"+b.dataset.pick).click());
+  document.querySelectorAll(".rec").forEach(r=>{r.querySelector("button").onclick=()=>toggleRec(r.dataset.r);});
+  if($("more"))$("more").onclick=()=>{const y=scrollY;more=true;render();scrollTo(0,y)};
+  if($("gdpr"))$("gdpr").onchange=e=>{S.gdpr=e.target.checked;store()};
+  if($("back"))$("back").onclick=()=>{cur--;render();scrollTo(0,0)};
+  $("next").onclick=next;
+  sizes();
+}
+const files={};
+function flist(n){const ul=$("fl_"+n);if(!ul)return;ul.textContent="";(files[n]||[]).forEach((f,i)=>{const li=document.createElement("li");const s=document.createElement("span");s.textContent=f.name+" ("+mb(f.size)+")";const x=document.createElement("button");x.type="button";x.textContent="Odebrat";x.setAttribute("aria-label","Odebrat "+f.name);x.onclick=()=>{files[n].splice(i,1);flist(n);sizes()};li.append(s,x);ul.append(li)})}
+function total(){let t=0;for(const k in files)for(const f of files[k])t+=f.size;for(const k in rec)if(rec[k].blob)t+=rec[k].blob.size;return t}
+function mb(b){return (b/1048576).toLocaleString("cs-CZ",{maximumFractionDigits:1})+" MB"}
+function sizes(){document.querySelectorAll("[id^=sz_]").forEach(e=>{const t=total();e.textContent=t?"Přílohy celkem "+mb(t)+(t>MAXB?". To je moc, větší soubory prosím pošlete odkazem.":""):""})}
+
+let mr=null,chunks=[],recName=null,recT=null,recStart=0;
+function paintRec(n){
+  const r=document.querySelector(`.rec[data-r="${n}"]`);if(!r)return;const st=rec[n]||{};
+  r.classList.toggle("on",recName===n);
+  r.querySelector("span").textContent=recName===n?"Zastavit nahrávání":(st.blob?"Nahrát znovu":"Raději namluvit");
+  const sm=r.querySelector("small");r.querySelectorAll("audio,.del").forEach(a=>a.remove());
+  if(recName===n){const s=(Date.now()-recStart)/1000|0;sm.textContent="Nahrávám "+(s/60|0)+":"+String(s%60).padStart(2,"0")}
+  else if(st.blob){const a=document.createElement("audio");a.controls=true;a.src=st.url;r.insertBefore(a,sm);sm.textContent="";const d=document.createElement("button");d.type="button";d.className="del";d.textContent="Smazat nahrávku";d.onclick=()=>{URL.revokeObjectURL(st.url);delete rec[n];paintRec(n);sizes()};r.insertBefore(d,sm)}
+  else sm.textContent=st.msg||"";
+}
+async function toggleRec(n){
+  if(recName===n){mr.stop();return}
+  if(recName)return;
+  if(!navigator.mediaDevices||!window.MediaRecorder){rec[n]={msg:"Tenhle prohlížeč nahrávat neumí, napište to prosím."};paintRec(n);return}
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){rec[n]={msg:LIVE?"Mikrofon není povolený. Povolte ho v prohlížeči, nebo odpověď napište.":"V náhledu mikrofon nefunguje, na webu ano."};paintRec(n);return}
+  const type=["audio/webm;codecs=opus","audio/mp4","audio/webm"].find(t=>MediaRecorder.isTypeSupported(t))||"";
+  mr=new MediaRecorder(stream,type?{mimeType:type,audioBitsPerSecond:32000}:{});chunks=[];recName=n;recStart=Date.now();
+  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:mr.mimeType||"audio/webm"});if(rec[n]&&rec[n].url)URL.revokeObjectURL(rec[n].url);rec[n]={blob,url:URL.createObjectURL(blob)};recName=null;clearInterval(recT);paintRec(n);sizes()};
+  mr.start();recT=setInterval(()=>paintRec(n),1000);paintRec(n);
+}
+
+function label(n){for(const st of STEPS)for(const q of st.q){const list=q.k==="pair"?q.items:[q];for(const x of list)if(x.name===n)return x.label||n}return n}
+function galText(name,list,fn){const m=S[name]||{};const l=list.filter((x,i)=>m[fn(x,i)]==="l").map((x,i)=>x.cap||x),n=list.filter((x,i)=>m[fn(x,i)]==="n").map(x=>x.cap||x);return {l,n}}
+function next(){
+  if(cur===0){if(!(S.jmeno||"").trim()||!/.+@.+\..+/.test(S.email||"")){alertIn("Vyplňte prosím jméno a e-mail, ať vám můžu odpovědět.");return}}
+  if(cur<STEPS.length-1){cur++;render();scrollTo(0,0);return}
+  if(!S.gdpr){alertIn("Zaškrtněte prosím souhlas, jinak vaše odpovědi nemůžu použít.");return}
+  if(total()>MAXB){alertIn("Přílohy mají dohromady víc než 9 MB. Větší soubory prosím pošlete odkazem.");return}
+  if(!LIVE){$("app").hidden=true;$("done").hidden=false;$("doneP").textContent="Tohle je náhled, nic se neodeslalo. Na webu by odpovědi teď odešly Tereze e-mailem.";scrollTo(0,0);return}
+  send();
+}
+function alertIn(t){let e=$("err");if(!e){e=document.createElement("div");e.className="err";$("next").before(e)}e.hidden=false;e.textContent=t}
+function send(){
+  const f=$("real");f.innerHTML="";
+  const add=(n,v)=>{const i=document.createElement("input");i.type="hidden";i.name=n;i.value=v;f.append(i)};
+  add("_subject","Dotazník: "+((S.firma||"").trim()||S.jmeno));add("_template","table");add("_captcha","false");
+  add("_next","https://sasiatelier.cz/dotaznik/#hotovo");add("_replyto",S.email||"");
+  const h=document.createElement("input");h.type="text";h.name="_honey";h.tabIndex=-1;f.append(h);
+  for(const st of STEPS)for(const q of st.q){
+    const list=q.k==="pair"?q.items:[q];
+    for(const x of list){
+      if(x.k==="t"||x.k==="pick"||x.k==="multi"){let v=S[x.name];if(Array.isArray(v))v=v.join(", ");if(rec[x.name]&&rec[x.name].blob)v=(v?v+" ":"")+"(+ hlasová zpráva v příloze)";if(v)add(x.label,v)}
+      else if(x.k==="sl")add(x.a+" ↔ "+x.b,(S[x.name]??50)+" / 100 (0 = "+x.a.toLowerCase()+")");
+    }
+  }
+  const g1=galText("styly",STYLES,s=>s.id),g2=galText("pisma",FONTS,s=>s.id),g3=galText("barvy",PALS,(p,i)=>"p"+(i+1));
+  add("Styly, které baví",g1.l.join(", ")||"-");add("Styly, které ne",g1.n.join(", ")||"-");
+  add("Písma, která baví",g2.l.join(", ")||"-");add("Písma, která ne",g2.n.join(", ")||"-");
+  const pl=p=>PALS.map((x,i)=>(S.barvy||{})["p"+(i+1)]===p?"Paleta "+(i+1)+" ("+x.join(" ")+")":"").filter(Boolean).join("; ")||"-";
+  add("Palety, které baví",pl("l"));add("Palety, které ne",pl("n"));
+  const dt=new DataTransfer();let k=0;
+  for(const n in files)for(const fl of files[n])dt.items.add(fl);
+  for(const n in rec)if(rec[n].blob){const ext=(rec[n].blob.type.includes("mp4")?"m4a":"webm");dt.items.add(new File([rec[n].blob],"hlas-"+n+"-"+(++k)+"."+ext,{type:rec[n].blob.type}))}
+  if(dt.files.length){const fi=document.createElement("input");fi.type="file";fi.name="attachment";fi.multiple=true;f.append(fi);fi.files=dt.files}
+  $("next").disabled=true;$("next").textContent="Odesílám…";
+  try{localStorage.removeItem(KEY)}catch(e){}
+  f.submit();
+}
+
+if(!LIVE)$("prev").hidden=false;
+if(location.hash==="#hotovo"){$("hero").hidden=true;$("done").hidden=false}
+function hero(){const has=Object.keys(S).some(k=>k!=="_step"&&S[k]!==""&&S[k]!=null);$("begin").textContent=has?"Pokračovat, kde jsem skončil(a)":"Pustit se do toho";$("restart").hidden=!has;$("app").hidden=true;$("done").hidden=true;$("hero").hidden=false;scrollTo(0,0)}
+$("begin").onclick=()=>{$("hero").hidden=true;$("app").hidden=false;render();scrollTo(0,0)};
+$("restart").onclick=()=>{S={};for(const k in files)delete files[k];for(const k in rec){if(rec[k].url)URL.revokeObjectURL(rec[k].url);delete rec[k]}try{localStorage.removeItem(KEY)}catch(e){}cur=0;$("hero").hidden=true;$("app").hidden=false;render();scrollTo(0,0)};
+$("home").onclick=hero;
+if(location.hash!=="#hotovo")hero();
+}
+</script>
+</body>
+</html>

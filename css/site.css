@@ -45,6 +45,7 @@ p { max-width: var(--measure); text-wrap: pretty; }
   position: relative; min-height: var(--okno, 100svh); background: var(--rumelka);
   display: flex; flex-direction: column; overflow: hidden;
 }
+@media (max-width: 55.99rem) { .plocha { min-height: calc(var(--okno, 100svh) * .8); } }
 .plocha .sklo-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
 .plocha-logo { flex: 1 1 auto; display: grid; place-items: center; padding: var(--s-5) var(--gutter); }
 .plocha-logo img { width: min(78vw, 58rem); height: auto; }
@@ -258,21 +259,21 @@ p { max-width: var(--measure); text-wrap: pretty; }
 .listek-hlava { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: .35rem var(--s-3); align-items: center; padding: var(--s-3) 0; }
 .listek-nazev { grid-column: 1; font-size: var(--fs-h3); font-weight: var(--w-strong); line-height: 1.15; transition: color .2s; }
 .listek-kratce { grid-column: 1; font-size: var(--fs-small); line-height: 1.5; }
-.listek-nazev .stitek { display: inline-block; vertical-align: .2em; margin-left: .45em; font-size: .8125rem; line-height: 1; white-space: nowrap; color: var(--rumelka-tlacitko); border-color: var(--rumelka-tlacitko); }
+.listek-nazev .stitek { display: inline-block; vertical-align: .2em; margin-left: .45em; font-size: .8125rem; line-height: 1; white-space: nowrap; color: var(--cerna); border-color: var(--rumelka); }
 /* štítek drží na řádku s posledním slovem názvu, i na úzkém telefonu */
 .spolu { white-space: nowrap; }
 .sluzby-seznam li.s-extra h3 { display: block; text-wrap: wrap; }
 .sluzby-seznam h3 .stitek { display: inline-block; vertical-align: .3em; margin-left: .35em; }
 .listek h3, .listek-nazev { text-wrap: wrap; }
-.listek-nazev .stitek-plny { background: var(--rumelka-tlacitko); color: var(--kremova); }
+.listek-nazev .stitek-plny { background: var(--rumelka); color: var(--cerna); }
 .listek-stitek { grid-column: 1; font-size: var(--fs-small); font-weight: var(--w-strong); letter-spacing: .02em; }
-.listek-plus { grid-column: 2; grid-row: 1 / span 3; width: 1.5rem; height: 1.5rem; position: relative; color: var(--rumelka-tlacitko); }
-.listek-hlavni .listek-plus { color: var(--kremova); }
+.listek-plus { grid-column: 2; grid-row: 1 / span 3; width: 1.5rem; height: 1.5rem; position: relative; color: var(--rumelka); }
+
 .listek-plus::before, .listek-plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 100%; height: 2px; background: currentColor; transform: translate(-50%, -50%); transition: transform .4s var(--sklo-krivka); }
 .listek-plus::after { transform: translate(-50%, -50%) rotate(90deg); }
 .listek-polozka.otevrena .listek-plus::after { transform: translate(-50%, -50%) rotate(0deg); }
-.listek-hlava:hover .listek-nazev, .listek-hlava:focus-visible .listek-nazev { color: var(--rumelka-tlacitko); }
-.listek-hlava:focus-visible { outline: 2px solid var(--rumelka-tlacitko); outline-offset: 4px; }
+.listek-hlava:hover .listek-nazev, .listek-hlava:focus-visible .listek-nazev { color: var(--rumelka); }
+.listek-hlava:focus-visible { outline: 2px solid var(--rumelka); outline-offset: 4px; }
 .listek-telo { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .5s var(--sklo-krivka), opacity .35s; }
 .listek-telo > div { min-height: 0; overflow: hidden; }
 .listek-polozka.otevrena .listek-telo { grid-template-rows: 1fr; opacity: 1; }
@@ -281,9 +282,9 @@ p { max-width: var(--measure); text-wrap: pretty; }
 .listek-podnadpis { font-weight: var(--w-strong); margin-top: var(--s-4) !important; }
 .listek-rozbal { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: .7rem; margin-top: var(--s-4) !important; padding: .55em 1.1em; font-weight: var(--w-strong); border: 1.5px solid currentColor; border-radius: 99px; transition: background-color .2s, color .2s; }
 .listek-rozbal { -webkit-tap-highlight-color: transparent; }
-.listek-rozbal[aria-expanded="true"] { background: var(--kremova); color: var(--rumelka-tlacitko); }
-@media (hover: hover) { .listek-rozbal:hover { background: var(--kremova); color: var(--rumelka-tlacitko); } }
-.listek-rozbal:focus-visible { outline: 2px solid var(--kremova); outline-offset: 3px; }
+.listek-rozbal[aria-expanded="true"] { background: var(--cerna); border-color: var(--cerna); color: var(--kremova); }
+@media (hover: hover) { .listek-rozbal:hover { background: var(--cerna); border-color: var(--cerna); color: var(--kremova); } }
+.listek-rozbal:focus-visible { outline: 2px solid var(--rumelka); outline-offset: 3px; }
 .listek-rozbal-plus { width: .8rem; height: .8rem; position: relative; }
 .listek-rozbal-plus::before, .listek-rozbal-plus::after { content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 2px; margin-top: -1px; background: currentColor; transition: transform .4s var(--sklo-krivka); }
 .listek-rozbal-plus::after { transform: rotate(90deg); }
@@ -296,23 +297,17 @@ p { max-width: var(--measure); text-wrap: pretty; }
 .listek-body li + li { margin-top: .45em; }
 .listek-body li { padding-left: 1.75em; }
 .listek-body li::before { content: ""; position: absolute; left: 0; top: .2em; width: 1.05em; height: 1.05em;
-  background: url(../img/hvezdicka-1.png) center / contain no-repeat; }
-.listek-body li:nth-child(4n+2)::before { background-image: url(../img/hvezdicka-2.png); }
-.listek-body li:nth-child(4n+3)::before { background-image: url(../img/hvezdicka-3.png); }
-.listek-body li:nth-child(4n)::before { background-image: url(../img/hvezdicka-4.png); }
+  background: url(../img/hvezdicka-r-1.png) center / contain no-repeat; }
+.listek-body li:nth-child(4n+2)::before { background-image: url(../img/hvezdicka-r-2.png); }
+.listek-body li:nth-child(4n+3)::before { background-image: url(../img/hvezdicka-r-3.png); }
+.listek-body li:nth-child(4n)::before { background-image: url(../img/hvezdicka-r-4.png); }
 .listek-obsah strong { font-weight: var(--w-strong); }
 .listek-pata { margin-top: var(--s-3); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); }
-.listek-cena { white-space: nowrap; font-size: var(--fs-h3); font-weight: var(--w-strong); color: var(--rumelka-tlacitko); }
+.listek-cena { white-space: nowrap; font-size: var(--fs-h3); font-weight: var(--w-strong); color: var(--rumelka); }
 .listek-cena .od { font-size: .65em; font-weight: var(--w-text); color: var(--cerna); }
 .listek-cena-dalsi { margin-top: .2rem !important; font-size: var(--fs-small); line-height: 1.4; }
-/* hlavní služba: stejný řádek, jen plný a větší */
-/* hlavní služba: stejný řádek jako ostatní, jen na rumělkovém pruhu přes celou šířku lístku */
-.listek-hlavni { background: var(--rumelka-tlacitko); color: var(--kremova); border-bottom: 0; margin-inline: calc(-1 * var(--listek-pad)); padding-inline: var(--listek-pad); }
-.listek-hlavni .listek-hlava:hover .listek-nazev, .listek-hlavni .listek-hlava:focus-visible .listek-nazev { color: var(--kremova); }
-.listek-hlavni .listek-hlava:focus-visible { outline-color: var(--kremova); }
-.listek-hlavni .listek-cena, .listek-hlavni .listek-cena .od { color: var(--kremova); }
-.listek-hlavni .btn { background: var(--kremova); color: var(--rumelka-tlacitko); }
-.listek-hlavni .btn:hover { background: #fff; }
+/* hlavní služba: stejný řádek jako ostatní, jen jemně zvýrazněná teplým nádechem a rumělkovou linkou vlevo */
+.listek-hlavni { background: color-mix(in srgb, var(--rumelka) 6%, #FCFAF7); box-shadow: inset 3px 0 0 var(--rumelka); margin-inline: calc(-1 * var(--listek-pad)); padding-inline: var(--listek-pad); }
 @media (min-width: 52rem) {
   .listek-hlava { grid-template-columns: 17rem 1fr auto; column-gap: var(--s-5); }
   .listek-nazev { grid-column: 1; grid-row: 2; }
@@ -422,7 +417,7 @@ p { max-width: var(--measure); text-wrap: pretty; }
 .reference blockquote p::before { content: "„"; color: var(--rumelka); }
 .reference blockquote p::after { content: "“"; color: var(--rumelka); }
 .reference figcaption { margin-top: var(--s-3); padding-top: var(--s-2); position: relative; font-size: .875rem; line-height: 1.4; color: #6E655D; }
-.reference figcaption::before { content: ""; position: absolute; top: 0; left: 0; width: 2.5rem; height: 2px; background: var(--rumelka-tlacitko); }
+.reference figcaption::before { content: ""; position: absolute; top: 0; left: 0; width: 2.5rem; height: 2px; background: var(--rumelka); }
 .reference figcaption strong { display: block; font-weight: var(--w-strong); color: var(--cerna); }
 .reference figcaption span { display: block; }
 /* otázky a vedle nich útržek reference */
@@ -485,7 +480,7 @@ main > section { overflow-x: clip; }
   width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; pointer-events: none;
   box-shadow: 0 1.5rem 3rem -1.5rem rgba(28, 25, 23, .45);
 }
-.karta-prazdna { display: grid; place-items: center; background: var(--rumelka-tlacitko); color: var(--kremova); font-style: italic; text-align: center; padding: 1rem; }
+.karta-prazdna { display: grid; place-items: center; background: var(--rumelka); color: var(--cerna); font-style: italic; text-align: center; padding: 1rem; }
 .karta-nazev { margin-top: var(--s-3); text-align: center; font-weight: var(--w-strong); font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); line-height: 1.1; transition: opacity .35s; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3rem .6rem; }
 .karta-nazev .stitek { font-size: .45em; background: var(--p-akcent, var(--rumelka)); color: var(--p-bg, var(--cerna)); border-color: var(--p-akcent, var(--rumelka)); }
 .karta:not(.stred) .karta-nazev { opacity: 0; }
@@ -510,7 +505,7 @@ main > section { overflow-x: clip; }
   background: #FCFAF7; color: var(--cerna); border-radius: var(--radius);
   box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(20 18 16 / .12), 0 .9rem 1.8rem -.6rem rgb(20 18 16 / .35), 0 2.5rem 4rem -1.5rem rgb(20 18 16 / .3); }
 .svet .reference blockquote { margin: 0; max-width: 52ch; }
-.svet .reference blockquote p::before, .svet .reference blockquote p::after { color: var(--rumelka-tlacitko); }
+.svet .reference blockquote p::before, .svet .reference blockquote p::after { color: var(--rumelka); }
 .svet-dal {
   margin-top: var(--s-4); display: inline-flex; gap: .5em; align-items: center;
   background: none; border: 1.5px solid currentColor; color: inherit; border-radius: 99px;

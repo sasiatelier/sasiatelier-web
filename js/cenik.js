@@ -45,3 +45,14 @@ document.querySelectorAll('[data-otevrit]').forEach(a => a.addEventListener('cli
   if (!p.classList.contains('otevrena')) p.querySelector('.listek-hlava').click();
   p.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
 }));
+
+/* Příchod z odkazu zvenku (třeba sasiatelier.cz/#sluzba-7 z Instagramu): položku po načtení otevře a ukáže */
+(function () {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const telo = id && document.getElementById(id), p = telo && telo.closest('.listek-polozka');
+  if (!p) return;
+  addEventListener('load', () => {
+    if (!p.classList.contains('otevrena')) p.querySelector('.listek-hlava').click();
+    setTimeout(() => p.scrollIntoView({ behavior: 'auto', block: 'center' }), 800);
+  });
+})();

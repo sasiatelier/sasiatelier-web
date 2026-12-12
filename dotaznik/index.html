@@ -152,12 +152,17 @@ textarea.f{min-height:120px;resize:vertical;line-height:1.5}
 <style>
 .wait{position:fixed;inset:0;z-index:9;background:var(--kr);display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
 .wait.on{display:flex}
-.wait img{width:190px;height:auto;animation:fl 2.6s ease-in-out infinite}
-@keyframes fl{50%{transform:translate(8px,-10px) rotate(-2deg)}}
+.wait>div{display:flex;flex-direction:column;align-items:center}
+.fly{position:relative;width:min(88vw,62vh);aspect-ratio:1}
+.fly img{position:absolute;opacity:0;transition:opacity .3s}
+.fly img.on{opacity:1}
+.fly img.pl{opacity:1;transition:transform .34s linear}
+.wait h2{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.fly img{opacity:1}}
 .wait h2{font-weight:500;font-size:clamp(30px,6vw,42px);line-height:1.1;margin:24px 0 12px}
 .wait p{color:var(--mu);max-width:34ch;margin:0 auto}
 </style>
-<div class="wait" id="wait" role="status" aria-live="polite"><div><img data-i="jak/vlastovka.webp" alt="" aria-hidden="true"><h2>Posílám vaše odpovědi</h2><p>U větších příloh to chvilku trvá. Nezavírejte prosím stránku, za moment je hotovo.</p></div></div>
+<div class="wait" id="wait" role="status" aria-live="polite"><div><div class="fly" id="fly" aria-hidden="true"></div><h2>Posílám vaše odpovědi</h2><p>U větších příloh to chvilku trvá. Nezavírejte prosím stránku, za moment je hotovo.</p></div></div>
 <form id="real" class="hp" method="POST" enctype="multipart/form-data" action="https://formsubmit.co/ateliersasi@gmail.com" aria-hidden="true"></form>
 
 <script>
@@ -399,12 +404,37 @@ async function toggleRec(n){
 
 function label(n){for(const st of STEPS)for(const q of st.q){const list=q.k==="pair"?q.items:[q];for(const x of list)if(x.name===n)return x.label||n}return n}
 function galText(name,list,fn){const m=S[name]||{};const l=list.filter((x,i)=>m[fn(x,i)]==="l").map((x,i)=>x.cap||x),n=list.filter((x,i)=>m[fn(x,i)]==="n").map(x=>x.cap||x);return {l,n}}
+const LET={"d":[["c1",63,834,44,87,84,877],["c2",102,722,51,96,125,768],["c3",153,632,65,80,184,670],["c4",226,565,62,64,255,595],["c10",282,482,47,85,304,524],["c9",375,473,84,38,416,491],["c8",481,469,82,48,526,489],["c7",515,552,68,70,547,586],["c6",416,624,88,26,458,637],["c5",329,570,72,65,364,603],["c11",265,392,49,65,288,424],["c12",310,301,74,72,345,336],["c13",401,240,97,58,448,268]],"p":["letadlo",479,31,470,260],"a":[505,277]};
+let flyT=null;
+function flyBuild(){
+  const f=$("fly");if(f.dataset.ok)return;f.dataset.ok=1;
+  const pc=v=>(v/960*100)+"%";
+  LET.d.forEach(([n,x,y,w,h])=>{const i=document.createElement("img");i.src=IMG+"jak/let/"+n+".webp";i.alt="";Object.assign(i.style,{left:pc(x),top:pc(y),width:pc(w)});f.append(i)});
+  const [n,x,y,w,h]=LET.p,pl=document.createElement("img");pl.src=IMG+"jak/let/"+n+".webp";pl.alt="";pl.className="pl";
+  Object.assign(pl.style,{left:pc(x),top:pc(y),width:pc(w),transformOrigin:((LET.a[0]-x)/w*100)+"% "+((LET.a[1]-y)/h*100)+"%"});f.append(pl);
+}
+function flyRun(){
+  flyBuild();clearTimeout(flyT);
+  const f=$("fly"),dash=[...f.querySelectorAll("img:not(.pl)")],pl=f.querySelector(".pl"),k=()=>f.clientWidth/960;
+  const pts=LET.d.map(d=>[d[5],d[6]]).concat([LET.a]),fin=Math.atan2(40-277,945-505)*180/Math.PI;
+  let ang=[],prev=-70;
+  for(let i=0;i<pts.length;i++){const a=i?pts[i-1]:[20,1000],b=pts[i];let t=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;while(t-prev>180)t-=360;while(t-prev<-180)t+=360;ang.push(t);prev=t}
+  let off=fin;while(prev-off>180)off+=360;while(prev-off<-180)off-=360;
+  const put=(p,deg,now)=>{pl.style.transition=now?"none":"";pl.style.transform=`translate(${(p[0]-LET.a[0])*k()}px,${(p[1]-LET.a[1])*k()}px) rotate(${deg}deg)`};
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){dash.forEach(d=>d.classList.add("on"));put(LET.a,0,1);return}
+  dash.forEach(d=>d.classList.remove("on"));put([-60,1060],ang[0]-off,1);
+  let i=0;const step=()=>{
+    if(!$("wait").classList.contains("on"))return;
+    if(i<dash.length){const p=pts[i],q=pts[i+1],u=Math.hypot(q[0]-p[0],q[1]-p[1])||1;put([p[0]+(q[0]-p[0])/u*34,p[1]+(q[1]-p[1])/u*34],ang[i+1]-off);dash[i].classList.add("on");i++;flyT=setTimeout(step,340)}
+    else{put(LET.a,off-off);flyT=setTimeout(flyRun,1800)}
+  };flyT=setTimeout(step,200);
+}
 function next(){
   if(cur===0){if(!(S.jmeno||"").trim()||!/.+@.+\..+/.test(S.email||"")){alertIn("Vyplňte prosím jméno a e-mail, ať vám můžu odpovědět.");return}}
   if(cur<STEPS.length-1){cur++;render();scrollTo(0,0);return}
   if(!S.gdpr){alertIn("Zaškrtněte prosím souhlas, jinak vaše odpovědi nemůžu použít.");return}
   if(total()>MAXB){alertIn("Přílohy mají dohromady víc než 9 MB. Větší soubory prosím pošlete odkazem.");return}
-  if(!LIVE){$("wait").classList.add("on");setTimeout(()=>{$("wait").classList.remove("on");$("app").hidden=true;$("done").hidden=false;scrollTo(0,0)},2200);$("doneP").textContent="Tohle je náhled, nic se neodeslalo. Na webu by odpovědi teď odešly Tereze e-mailem.";scrollTo(0,0);return}
+  if(!LIVE){$("wait").classList.add("on");flyRun();setTimeout(()=>{$("wait").classList.remove("on");$("app").hidden=true;$("done").hidden=false;scrollTo(0,0)},6500);$("doneP").textContent="Tohle je náhled, nic se neodeslalo. Na webu by odpovědi teď odešly Tereze e-mailem.";scrollTo(0,0);return}
   send();
 }
 function alertIn(t){let e=$("err");if(!e){e=document.createElement("div");e.className="err";$("next").before(e)}e.hidden=false;e.textContent=t}
@@ -430,7 +460,7 @@ function send(){
   for(const n in files)for(const fl of files[n])dt.items.add(fl);
   for(const n in rec)if(rec[n].blob){const ext=(rec[n].blob.type.includes("mp4")?"m4a":"webm");dt.items.add(new File([rec[n].blob],"hlas-"+n+"-"+(++k)+"."+ext,{type:rec[n].blob.type}))}
   if(dt.files.length){const fi=document.createElement("input");fi.type="file";fi.name="attachment";fi.multiple=true;f.append(fi);fi.files=dt.files}
-  $("next").disabled=true;$("next").textContent="Odesílám…";$("wait").classList.add("on");
+  $("next").disabled=true;$("next").textContent="Odesílám…";$("wait").classList.add("on");flyRun();
   try{localStorage.removeItem(KEY)}catch(e){}
   f.submit();
 }

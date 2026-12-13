@@ -18,7 +18,7 @@ function drzMisto(el) {
     h.addEventListener('click', () => {
       drzMisto(h);
       const otevrit = !p.classList.contains('otevrena');
-      p.parentElement.querySelectorAll('.listek-polozka').forEach(q => { q.classList.remove('otevrena'); q.querySelector('.listek-hlava').setAttribute('aria-expanded', 'false'); });
+      polozky.forEach(q => { q.classList.remove('otevrena'); q.querySelector('.listek-hlava').setAttribute('aria-expanded', 'false'); });
       if (otevrit) { p.classList.add('otevrena'); h.setAttribute('aria-expanded', 'true'); }
     });
   });

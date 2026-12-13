@@ -549,3 +549,6 @@ html.okno-otevrene { overflow: hidden; }
 .reference-rada { display: grid; gap: var(--s-3); margin-top: var(--s-5); align-items: start; }
 .svet .reference-rada .reference { margin: 0; max-width: none; }
 @media (min-width: 52rem) { .reference-rada { grid-template-columns: 1fr 1fr; } }
+
+.ceny-dalsi { margin: var(--s-6, 3rem) 0 0; font-size: var(--fs-h3); font-weight: var(--w-strong); }
+.listek-dalsi { margin-top: var(--s-3); }

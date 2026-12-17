@@ -230,15 +230,21 @@
 </script>
 <link rel="preload" href="fonts/RethinkSans-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/tokens.css?v=20261212c">
-<link rel="stylesheet" href="css/site.css?v=20261217a">
+<link rel="stylesheet" href="css/site.css?v=20261217b">
 <script>
 /* Výška okna jednou při načtení. Prohlížeče na telefonu mění výšku okna, když schovají lištu,
-   a s ní by se měnily sekce nahoře a stránka by pod prstem poskakovala. Přepočítá se jen při otočení telefonu. */
+   a s ní by se měnily sekce nahoře a stránka by pod prstem poskakovala. Přepočítá se při otočení telefonu
+   a taky když se výška změní o víc než čtvrtinu. Chrome na iPhonu otevřený z jiné aplikace totiž
+   na první chvíli hlásí výšku úplně jinou a úvod by pak byl delší než obrazovka. */
 (function () {
-  var d = document.documentElement, w = innerWidth;
-  function nastav() { d.style.setProperty('--okno', innerHeight + 'px'); }
+  var d = document.documentElement, w = innerWidth, h = 0;
+  function nastav() { h = innerHeight; d.style.setProperty('--okno', h + 'px'); }
+  function hlidej() { if (innerWidth !== w || Math.abs(innerHeight - h) > h * .25) { w = innerWidth; nastav(); } }
   nastav();
-  addEventListener('resize', function () { if (innerWidth !== w) { w = innerWidth; nastav(); } });
+  addEventListener('resize', hlidej);
+  addEventListener('DOMContentLoaded', hlidej);
+  addEventListener('load', hlidej);
+  addEventListener('pageshow', hlidej);
 })();
 </script>
 </head>

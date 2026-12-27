@@ -685,3 +685,4 @@ html.okno-otevrene { overflow: hidden; }
 .vstup .vstup-zacinate { margin-top: var(--s-2); }
 .vstup-zacinate a { color: inherit; font-weight: var(--w-strong); text-underline-offset: .2em; }
 .ceny-platba { margin-top: var(--s-2); }
+.svet-odkaz { color: inherit; font-weight: var(--w-strong); text-underline-offset: .25em; white-space: nowrap; }

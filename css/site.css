@@ -569,7 +569,7 @@ html.okno-otevrene { overflow: hidden; }
 
 /* ---------- Přístupnost (27. 12. 2026) ---------- */
 .preskocit { position: absolute; left: 1rem; top: -6rem; z-index: 1001; padding: .9rem 1.4rem; background: var(--cerna); color: var(--kremova); font-weight: var(--w-strong); text-decoration: none; }
-.preskocit:focus { top: 1rem; }
+.preskocit:focus-visible { top: 1rem; }
 /* patička: sídlo a zápis menším písmem, oddělené od jména a IČO */
 .paticka-udaje { font-size: .875rem; line-height: 1.5; margin-top: calc(var(--s-2) * -1); max-width: none; }
 @media (min-width: 56rem) { .paticka-udaje { grid-column: 1 / -1; } }
@@ -734,3 +734,12 @@ html { scroll-padding-top: var(--menu-v); }
 .pas-logo a { display: inline-block; }
 /* na mobilu ať první řádek úvodu nesedí těsně pod menu */
 @media (max-width: 55.99rem) { .uvod-sklo > .uvod { padding-top: calc(var(--menu-v) + var(--s-3)); } }
+/* šipka nahoru ze stejného krémového mléčného skla jako menu */
+.nahoru, .nahoru:hover {
+  background: rgba(247,243,238,.68); color: var(--cerna);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+          backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid rgba(185,168,153,.6); box-shadow: none;
+}
+@media (hover: hover) { .nahoru:hover { background: rgba(247,243,238,.9); } }
+@media (prefers-reduced-transparency: reduce) { .nahoru, .nahoru:hover { background: var(--kremova); -webkit-backdrop-filter: none; backdrop-filter: none; } }

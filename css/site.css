@@ -704,35 +704,25 @@ html.okno-otevrene { overflow: hidden; }
   .svet-foto-video:not(.svet-foto-velka) .svet-prehrat { left: .5rem; bottom: .5rem; width: 2rem; height: 2rem; }
 }
 
-/* ---------- Menu nahoře po celou dobu: čiré rumělkové sklo ----------
-   Stránka pod ním prosvítá. V Chromu a Edgi ji sklo u okrajů i láme (js/menu-sklo.js), Safari a Firefox
-   lom pozadí neumějí, tam ji jen lehce změkčí. Nad tmavou plochou skript přepne text na krémový. */
+/* ---------- Menu nahoře po celou dobu: krémové mléčné sklo ----------
+   Stránka pod ním prosvítá jen jako rozptýlené barvy. Vypadá stejně ve všech prohlížečích a tmavý text je čitelný i nad tmavými ukázkami. */
 :root { --menu-v: 3.75rem; }
 html { scroll-padding-top: var(--menu-v); }
 .menu {
   position: fixed; top: 0; left: 0; right: 0; z-index: 900;
-  background-color: rgba(240,74,35,.58);
-  -webkit-backdrop-filter: blur(3px);
-          backdrop-filter: blur(3px);
-  transition: background-color .3s;
+  background-color: rgba(247,243,238,.68);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+          backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom: 1px solid rgba(185,168,153,.45);
 }
-/* tenký odlesk na spodní hraně skla */
-.menu::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; pointer-events: none; background: linear-gradient(90deg, rgba(255,255,255,.25), rgba(255,255,255,.75) 30%, rgba(255,255,255,.3) 65%, rgba(255,255,255,.6)); }
-.umi-lom .menu { backdrop-filter: url(#menu-lom) blur(1.2px); }
-.menu a { transition: color .3s; }
-.menu-svetly { background-color: rgba(240,74,35,.55); }
-.menu-svetly a { color: var(--kremova); }
-.menu-svetly a:focus-visible { outline-color: var(--kremova); }
-.menu-svetly { -webkit-backdrop-filter: blur(5px) saturate(1.5) brightness(.6); backdrop-filter: blur(5px) saturate(1.5) brightness(.6); }
-.umi-lom .menu-svetly { backdrop-filter: url(#menu-lom) blur(2px) saturate(1.5) brightness(.6); }
-.menu-lom-svg { position: absolute; width: 0; height: 0; }
+.menu .wrap a::before { background-image: url(../img/menu-elipsa-rumelka.png); }
 .plocha, :not(.plocha):has(> .menu) { padding-top: var(--menu-v); }
-.menu .wrap { padding-block: 0; min-height: var(--menu-v); align-items: center; }
+.menu .wrap { padding-block: 0; min-height: calc(var(--menu-v) - 1px); align-items: center; }
 .menu a::before { inset: .15em -.1em; }
 /* na začátku leží menu pod úvodním rýhovaným sklem, které z něj sjede */
 .plocha:not(.sklo-pryc) .sklo-canvas { z-index: 901; }
 .plocha:not(.sklo-pryc) .plocha-dolu { z-index: 902; }
-@media (prefers-reduced-transparency: reduce) { .menu, .menu-svetly, .umi-lom .menu { background: var(--rumelka); -webkit-backdrop-filter: none; backdrop-filter: none; } .menu-svetly a { color: var(--cerna); } }
+@media (prefers-reduced-transparency: reduce) { .menu { background: var(--kremova); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 /* hlavička podstránek: krémové logo potřebuje pod sebou rumělku */
 .pas { background: var(--rumelka); }
 .pas-logo { padding-block: var(--s-4); }

@@ -659,3 +659,6 @@ html.okno-otevrene { overflow: hidden; }
 }
 /* zvednutý poklop u třetího kroku přečnívá nad kresbu, ať nezakryje text o čase */
 @media (min-width: 56rem) { .vas-cas + .kroky { margin-top: 10rem; } }
+/* skok na službu z rozcestníku: název zůstane kousek pod horním okrajem a řádek se otevře hned */
+.listek-polozka { scroll-margin-top: 1.5rem; }
+.cenik-hned .listek-telo { transition: none; }

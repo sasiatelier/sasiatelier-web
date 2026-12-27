@@ -576,3 +576,70 @@ html.okno-otevrene { overflow: hidden; }
 /* větší dotyková plocha odkazů, vzhled zůstává */
 .kontakt-udaje a, .paticka-odkazy a, .formular-pozn a { position: relative; }
 .kontakt-udaje a::after, .paticka-odkazy a::after, .formular-pozn a::after { content: ""; position: absolute; inset: -.65rem -.25rem; }
+
+/* ---------- Přestavba 27. 12. 2026: ukázky hned po úvodu, cena vidět bez rozkliknutí ---------- */
+.ceny-uvod { margin-top: var(--s-2); font-size: var(--fs-lead); line-height: 1.45; max-width: 34ch; }
+.listek-hlava .listek-cena { grid-column: 1; color: var(--rumelka); font-size: max(1.5rem, var(--fs-h3)); }
+.listek-pata .listek-cena-dalsi { flex: 1 1 16rem; margin-top: 0 !important; }
+.listek-obsah .listek-body { padding-top: 0; margin-top: var(--s-1); }
+@media (min-width: 52rem) {
+  .listek:not(.listek-otazky) .listek-hlava, .listek-hlavni .listek-hlava { grid-template-columns: 15.5rem minmax(0, 1fr) 9.5rem auto; column-gap: var(--s-4); }
+  .listek-hlava .listek-cena { grid-column: 3; grid-row: 2; text-align: right; }
+  .listek:not(.listek-otazky) .listek-plus { grid-column: 4; }
+  .listek:not(.listek-otazky) .listek-obsah { margin-left: calc(15.5rem + var(--s-4)); }
+}
+/* příběh projektu: krátká věta, text a schovaná reference */
+.svet-pribeh > .projekt-text { min-width: 0; }
+.projekt-text .projekt-kratce { font-size: var(--fs-lead); line-height: 1.35; font-weight: var(--w-strong); }
+.projekt-text > p + p { margin-top: var(--s-2); }
+.projekt-text > p:first-child { margin-top: var(--s-3); }
+.projekt-reference .listek-rozbal { margin-top: var(--s-3) !important; min-height: 2.75rem; }
+.svet .projekt-reference .listek-rozbal[aria-expanded="true"], .svet .projekt-reference .listek-rozbal:hover { background: var(--p-text, var(--cerna)); border-color: var(--p-text, var(--cerna)); color: var(--p-bg, var(--kremova)); }
+.svet .projekt-reference .reference { margin: var(--s-3) 0 0; box-shadow: none; }
+@media (min-width: 40rem) { .svet-pribeh > .projekt-text { grid-column: 1; grid-row: 1; } .projekt-text > p:first-child { margin-top: 0; } }
+/* dvě krátké citace pod ukázkami, bez karet */
+.citace-rada { display: grid; gap: var(--s-4) var(--s-6); margin-top: var(--s-5); }
+@media (min-width: 52rem) { .citace-rada { grid-template-columns: 1fr 1fr; } }
+.citace { margin: 0; padding-top: var(--s-3); border-top: 1.5px solid currentColor; }
+.citace blockquote { margin: 0; }
+.citace blockquote p { font-size: var(--fs-h3); line-height: 1.3; max-width: 26ch; text-wrap: balance; }
+.citace blockquote p::before { content: "„"; } .citace blockquote p::after { content: "“"; }
+.citace figcaption { margin-top: var(--s-2); font-size: var(--fs-small); line-height: 1.45; }
+.citace figcaption strong, .citace figcaption span { display: block; } .citace figcaption strong { font-weight: var(--w-strong); }
+/* značka je celý systém */
+.co-delam-uvod .system-text { font-size: var(--fs-body); line-height: var(--lh-body); max-width: 46ch; }
+/* kolik času to zabere klientovi */
+.vas-cas { margin-top: var(--s-5); padding-top: var(--s-3); border-top: 1px solid var(--piskova); display: grid; gap: var(--s-1) var(--s-5); }
+.vas-cas h3 { font-size: var(--fs-h3); font-weight: var(--w-strong); }
+.vas-cas p { max-width: 60ch; }
+@media (min-width: 56rem) { .vas-cas { grid-template-columns: 5fr 7fr; } }
+.volny-termin { margin-top: var(--s-3); }
+.volny-termin strong { display: block; font-size: var(--fs-h3); font-weight: var(--w-strong); }
+/* portrét v úvodu: vlna jde za ním, dole stojí na hraně ukázek */
+.uvod-portret { display: none; }
+.s-portretem .uvod-portret { display: block; position: relative; z-index: 1; pointer-events: none; height: auto; width: min(86vw, 34rem); margin: auto 0 0 auto; }
+@media (max-width: 55.99rem) {
+  .s-portretem { justify-content: flex-start; overflow: clip; }
+  .s-portretem .uvod { padding-bottom: 0; width: 100%; }
+  .s-portretem .uvod-portret { padding-top: var(--s-3); }
+  .s-portretem .uvod-kresba-lezata { bottom: min(34vw, 17rem) !important; width: min(100vw, 52rem); }
+}
+@media (min-width: 56rem) {
+  .s-portretem { overflow-x: clip; }
+  .s-portretem .uvod-portret { position: absolute; right: max(var(--gutter), calc((100vw - var(--container)) / 2 - 2rem)); bottom: 0; margin: 0; width: min(39vw, 38rem, calc(var(--okno, 100svh) * .76)); }
+  .s-portretem .uvod { width: 100%; }
+}
+/* odkaz, který pod citací rozbalí celou referenci */
+.citace-odkaz { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: var(--s-1); font-weight: var(--w-strong); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .3em; -webkit-tap-highlight-color: transparent; }
+.citace-odkaz:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.citace-cela p { padding-top: var(--s-1); max-width: 56ch; line-height: 1.6; }
+.citace-cela p::before { content: "„"; } .citace-cela p::after { content: "“"; }
+/* otázky mají vlastní sekci */
+.otazky { padding-block: 0 var(--section); }
+.otazky h2 { font-size: var(--fs-h2); color: var(--rumelka); max-width: 10ch; }
+.otazky .listek-otazky { margin-top: var(--s-4); }
+@media (min-width: 56rem) { .otazky-sloupce { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s-7); align-items: start; } .otazky .listek-otazky { margin-top: 0; } }
+/* tah v úvodu nezasahuje do tmavých ukázek pod ním */
+.uvod-kresba-lezata { bottom: .5rem !important; }
+/* zvýrazněná první položka sahá až k hornímu okraji lístku */
+.listek:has(> .listek-hlavni:first-child) { padding-top: 0; }

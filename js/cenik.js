@@ -29,11 +29,12 @@ function drzMisto(el) {
 })();
 
 /* Nová značka: seznam „Co dostanete“ se rozbalí po kliknutí na tlačítko */
-document.querySelectorAll('.listek-rozbal').forEach(b => {
+document.querySelectorAll('.listek-rozbal, .citace-odkaz').forEach(b => {
   const telo = document.getElementById(b.getAttribute('aria-controls'));
   b.addEventListener('click', () => {
     const o = b.getAttribute('aria-expanded') !== 'true';
     b.setAttribute('aria-expanded', o); telo.classList.toggle('otevrene', o);
+    if (b.classList.contains('citace-odkaz')) b.textContent = o ? 'Skrýt referenci' : 'Celá reference';
   });
 });
 

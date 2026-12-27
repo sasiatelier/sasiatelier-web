@@ -1,26 +1,10 @@
 /* Ceník: lístek služeb, který se rozbaluje po kliknutí */
-/* Když se nad kliknutou položkou zavře jiná, stránka by poskočila a položka ujela pod prstem
-   (Safari na iPhonu neumí scroll anchoring). Po dobu animace ji proto držíme na stejném místě. */
-function drzMisto(el) {
-  const start = el.getBoundingClientRect().top, konec = performance.now() + 700;
-  (function krok() {
-    const posun = el.getBoundingClientRect().top - start;
-    if (Math.abs(posun) > .5) window.scrollBy({ top: posun, behavior: 'instant' });
-    if (performance.now() < konec) requestAnimationFrame(krok);
-  })();
-}
-
-/* Lístek služeb: klik otevře delší popis a cenu, otevřená je vždy jen jedna */
+/* Klik otevře nebo zavře jen svou položku, ostatní zůstanou, jak jsou. Dřív se předchozí položka zavírala
+   a stránka se musela dorovnávat, na iPhonu to cukalo. */
 (function () {
-  const polozky = document.querySelectorAll('.listek-polozka');
-  polozky.forEach(p => {
+  document.querySelectorAll('.listek-polozka').forEach(p => {
     const h = p.querySelector('.listek-hlava');
-    h.addEventListener('click', () => {
-      drzMisto(h);
-      const otevrit = !p.classList.contains('otevrena');
-      polozky.forEach(q => { q.classList.remove('otevrena'); q.querySelector('.listek-hlava').setAttribute('aria-expanded', 'false'); });
-      if (otevrit) { p.classList.add('otevrena'); h.setAttribute('aria-expanded', 'true'); }
-    });
+    h.addEventListener('click', () => h.setAttribute('aria-expanded', p.classList.toggle('otevrena')));
   });
   document.querySelectorAll('.listek-poptat').forEach(a => a.addEventListener('click', () => {
     window.vybranaSluzba = a.dataset.sluzba;
@@ -38,8 +22,7 @@ document.querySelectorAll('.listek-rozbal, .citace-odkaz').forEach(b => {
   });
 });
 
-/* Otevře službu v ceníku a sjede k jejímu názvu. Neotevírá se kliknutím na položku: drzMisto by
-   stránku 700 ms držel na místě a posun by zrušil. Rozbalení je tu bez animace, ať se cíl při posunu nehýbe. */
+/* Otevře službu v ceníku a sjede k jejímu názvu. Rozbalení je tu bez animace, ať se cíl při posunu nehýbe. */
 function ukazSluzbu(id, plynule) {
   const telo = document.getElementById(id), p = telo && telo.closest('.listek-polozka');
   if (!p) return false;

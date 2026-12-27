@@ -670,7 +670,7 @@ html.okno-otevrene { overflow: hidden; }
 .krok .krok-podtitul { font-weight: var(--w-strong); }
 .schuzka { margin-top: var(--s-4); }
 .wrap.schuzka { margin-top: var(--s-5); }
-.schuzka-kroky { position: relative; z-index: 6; }
+.schuzka-kroky { position: relative; z-index: 6; text-align: center; }
 /* v ukázkách má tlačítko barvy právě ukázaného projektu */
 .btn-svet, .btn-svet:hover { background: var(--p-text); color: var(--p-bg); }
 @media (max-width: 34rem) {

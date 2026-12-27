@@ -688,7 +688,7 @@ html.okno-otevrene { overflow: hidden; }
 .svet-odkaz { color: inherit; font-weight: var(--w-strong); text-underline-offset: .25em; white-space: nowrap; }
 /* ukázka webu jako video: velká dlaždice, ostatní fotky vedle ní */
 .svet-fotky-web { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.svet-foto-video { position: relative; grid-column: span 2; overflow: hidden; }
+.svet-foto-video { position: relative; grid-column: 1 / -1; overflow: hidden; }
 .svet-foto-video:hover { transform: none; }
 .svet-foto-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; }
 .svet-foto-video.hraje video { opacity: 1; }
@@ -697,7 +697,9 @@ html.okno-otevrene { overflow: hidden; }
 .svet-foto-video.hraje .svet-prehrat { opacity: 0; }
 .svet-okno-foto[hidden] { display: none; }
 @media (min-width: 40rem) {
-  .svet-fotky-web { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .svet-foto-video { grid-row: span 2; }
-  .svet-foto-video img { height: 100%; aspect-ratio: auto; }
+  .svet-fotky-web { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+  .svet-foto-video { grid-column: auto; }
+  .svet-foto-velka { grid-column: 1; grid-row: span 3; }
+  .svet-foto-velka img { height: 100%; aspect-ratio: auto; }
+  .svet-foto-video:not(.svet-foto-velka) .svet-prehrat { left: .5rem; bottom: .5rem; width: 2rem; height: 2rem; }
 }

@@ -228,11 +228,19 @@
 (function () {
   const okno = document.querySelector('.svet-okno');
   if (!okno) return;
-  const foto = okno.querySelector('.svet-okno-foto'), stav = okno.querySelector('.svet-okno-stav');
+  const foto = okno.querySelector('img.svet-okno-foto'), film = okno.querySelector('.svet-okno-video'), stav = okno.querySelector('.svet-okno-stav');
   let fotky = [], i = 0;
   const ukaz = k => {
     i = (k + fotky.length) % fotky.length;
     foto.src = fotky[i].currentSrc || fotky[i].src; foto.alt = fotky[i].alt;
+    // ukázka webu se ve velkém okně přehraje jako video
+    const v = fotky[i].closest('.svet-foto').querySelector('video');
+    foto.hidden = !!v; film.hidden = !v; film.pause();
+    if (v) {
+      if (film.getAttribute('src') !== v.getAttribute('src')) film.src = v.getAttribute('src');
+      film.poster = foto.src; film.setAttribute('aria-label', foto.alt); film.currentTime = 0;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) film.play().catch(() => {});
+    }
     stav.textContent = fotky.length > 1 ? `${i + 1} / ${fotky.length}` : '';
     okno.querySelectorAll('.svet-okno-sipka').forEach(b => b.hidden = fotky.length < 2);
   };
@@ -242,7 +250,7 @@
     okno.showModal ? okno.showModal() : okno.setAttribute('open', '');
     document.documentElement.classList.add('okno-otevrene');
   }));
-  okno.addEventListener('close', () => document.documentElement.classList.remove('okno-otevrene'));
+  okno.addEventListener('close', () => { document.documentElement.classList.remove('okno-otevrene'); film.pause(); });
   okno.querySelector('.svet-okno-zavrit').addEventListener('click', () => okno.close());
   okno.querySelectorAll('.svet-okno-sipka').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); ukaz(i + +b.dataset.smer); }));
   okno.addEventListener('click', e => { if (e.target === okno) okno.close(); });
@@ -251,10 +259,35 @@
     if (e.key === 'ArrowLeft') ukaz(i - 1);
   });
   let x0 = null;
-  okno.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  okno.addEventListener('pointerdown', e => { x0 = e.target === film ? null : e.clientX; });   // na videu se táhne jeho časová osa
   okno.addEventListener('pointerup', e => {
     if (x0 === null) return;
     const dx = e.clientX - x0; x0 = null;
     if (Math.abs(dx) > 50 && fotky.length > 1) ukaz(i + (dx < 0 ? 1 : -1));
+  });
+})();
+
+/* Ukázka webu jako video. Myš: běží, dokud je nad ní kurzor (nebo má tlačítko fokus z klávesnice).
+   Dotyk: přehraje se jednou, když je celá v obrazovce, a znovu, když se k ní člověk vrátí.
+   Video se stáhne až při prvním spuštění. Při omezení animací se samo nespouští, přehraje se až ve velkém okně. */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const mys = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  document.querySelectorAll('.svet-foto-video').forEach(b => {
+    const v = b.querySelector('video');
+    const start = () => { v.play().catch(() => {}); };
+    const stop = () => { v.pause(); b.classList.remove('hraje'); setTimeout(() => { if (v.paused) v.currentTime = 0; }, 300); };
+    v.addEventListener('playing', () => b.classList.add('hraje'));
+    v.addEventListener('ended', stop);
+    b.addEventListener('click', stop);
+    if (mys) {
+      v.loop = true;
+      b.addEventListener('pointerenter', start);
+      b.addEventListener('pointerleave', stop);
+      b.addEventListener('focus', () => { if (b.matches(':focus-visible')) start(); });
+      b.addEventListener('blur', stop);
+    } else {
+      new IntersectionObserver(e => e.forEach(x => x.intersectionRatio >= .8 ? start() : stop()), { threshold: [0, .8] }).observe(b);
+    }
   });
 })();

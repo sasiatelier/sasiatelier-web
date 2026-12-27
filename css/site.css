@@ -686,3 +686,18 @@ html.okno-otevrene { overflow: hidden; }
 .vstup-zacinate a { color: inherit; font-weight: var(--w-strong); text-underline-offset: .2em; }
 .ceny-platba { margin-top: var(--s-2); }
 .svet-odkaz { color: inherit; font-weight: var(--w-strong); text-underline-offset: .25em; white-space: nowrap; }
+/* ukázka webu jako video: velká dlaždice, ostatní fotky vedle ní */
+.svet-fotky-web { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.svet-foto-video { position: relative; grid-column: span 2; overflow: hidden; }
+.svet-foto-video:hover { transform: none; }
+.svet-foto-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; }
+.svet-foto-video.hraje video { opacity: 1; }
+.svet-prehrat { position: absolute; left: .75rem; bottom: .75rem; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--p-bg); transition: opacity .25s; }
+.svet-prehrat::before { content: ""; position: absolute; inset: 0; margin: auto; width: .85rem; height: 1rem; transform: translateX(.1rem); background: var(--p-text); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.svet-foto-video.hraje .svet-prehrat { opacity: 0; }
+.svet-okno-foto[hidden] { display: none; }
+@media (min-width: 40rem) {
+  .svet-fotky-web { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .svet-foto-video { grid-row: span 2; }
+  .svet-foto-video img { height: 100%; aspect-ratio: auto; }
+}

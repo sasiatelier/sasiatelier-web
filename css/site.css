@@ -660,7 +660,7 @@ html.okno-otevrene { overflow: hidden; }
 .rozcestnik h3 { font-size: clamp(1.5rem, 1.3rem + .8vw, 1.875rem); line-height: 1.2; color: var(--rumelka); }
 @media (min-width: 48rem) {
   .vstup { grid-template-columns: 7fr 5fr; gap: var(--s-5); padding: var(--s-5); align-items: end; }
-  .rozcestnik { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+  .rozcestnik { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-5); }
 }
 /* nejbližší volný termín na rumělkové dlaždici, vede na formulář */
 .termin-odkaz { display: flex; width: fit-content; align-items: baseline; gap: .4em; margin-top: .5rem; padding: .45em .8em .5em; border-radius: var(--radius); background: var(--rumelka); color: var(--cerna); font-size: var(--fs-h3); line-height: 1.2; text-decoration: none; transition: background .2s; }
@@ -682,3 +682,6 @@ html.okno-otevrene { overflow: hidden; }
 /* skok na službu z rozcestníku: název zůstane kousek pod horním okrajem a řádek se otevře hned */
 .listek-polozka { scroll-margin-top: 1.5rem; }
 .cenik-hned .listek-telo { transition: none; }
+.vstup .vstup-zacinate { margin-top: var(--s-2); }
+.vstup-zacinate a { color: inherit; font-weight: var(--w-strong); text-underline-offset: .2em; }
+.ceny-platba { margin-top: var(--s-2); }

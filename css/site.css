@@ -703,3 +703,26 @@ html.okno-otevrene { overflow: hidden; }
   .svet-foto-velka img { height: 100%; aspect-ratio: auto; }
   .svet-foto-video:not(.svet-foto-velka) .svet-prehrat { left: .5rem; bottom: .5rem; width: 2rem; height: 2rem; }
 }
+
+/* ---------- Menu nahoře po celou dobu: rumělkové rýhované sklo ----------
+   Stránka pod ním prosvítá rozostřená. Barva je tak hustá, aby byl text čitelný i nad tmavými ukázkami. */
+:root { --menu-v: 3.75rem; }
+html { scroll-padding-top: var(--menu-v); }
+.menu {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.13) 0 1px, rgba(255,255,255,.04) 3px, rgba(28,25,23,.05) 8px, rgba(28,25,23,.08) 9px 10px),
+    color-mix(in srgb, var(--rumelka) 89%, transparent);
+  -webkit-backdrop-filter: blur(12px) contrast(.5) brightness(1.6) saturate(1.8);
+          backdrop-filter: blur(12px) contrast(.5) brightness(1.6) saturate(1.8);
+  border-bottom: 1px solid rgba(255,255,255,.28);
+}
+.plocha, :not(.plocha):has(> .menu) { padding-top: var(--menu-v); }
+.menu .wrap { padding-block: 0; min-height: calc(var(--menu-v) - 1px); align-items: center; }
+.menu a::before { inset: .15em -.1em; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .menu { background: var(--rumelka); } }
+@media (prefers-reduced-transparency: reduce) { .menu { background: var(--rumelka); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+/* hlavička podstránek: krémové logo potřebuje pod sebou rumělku */
+.pas { background: var(--rumelka); }
+.pas-logo { padding-block: var(--s-4); }
+.pas-logo a { display: inline-block; }

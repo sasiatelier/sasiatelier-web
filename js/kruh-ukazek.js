@@ -1,17 +1,16 @@
-/* Co už vzniklo: projekty běží dokola na kruhu, po krajích pod rýhovaným sklem.
+/* Co už vzniklo: projekty stojí na kruhu, po krajích pod rýhovaným sklem.
    Jak projekt projíždí středem, celá sekce se přebarví do jeho barev
    a pod kruhem se ukáže jeho příběh a další fotky.
-   Kruh se zastaví: najetím myší (pak ho otáčí pohyb myši ke krajům), klepnutím na projekt,
-   tahem do strany nebo šipkami. Tlačítko „Točit dál“ ho znovu rozjede.
-   Na začátku stojí na prvním projektu. Kdo má vypnuté animace, kruh se sám netočí. */
+   Kruh se sám netočí. Otáčí ho pohyb myši ke krajům, klepnutí na projekt, tah do strany a šipky.
+   Tlačítko „Další projekt“ ho posune o jeden projekt a zastaví.
+   Na začátku stojí na prvním projektu. */
 (function () {
   const sekce = document.querySelector('.svet');
   const kruh = sekce && sekce.querySelector('.kruh');
   if (!kruh) return;
   const projekty = [...sekce.querySelectorAll('.svet-projekt')];
   const tlacitkoDal = sekce.querySelector('.svet-dal');
-  let zastaveno = true, aktivni = null;
-  const RYCHLOST = .22;                         // karet za sekundu, když kruh běží sám
+  let aktivni = null;
   const rada = kruh.querySelector('.kruh-rada');
   let karty = [...rada.children];
 
@@ -62,10 +61,9 @@
     prebarvuje = performance.now() + 900;
   }
   let prebarvuje = 0;                            // do kdy sklo překreslovat, než doběhne změna barvy sekce
-  function rozjed() { zastaveno = false; }
-  const zastav = () => { zastaveno = true; };
   tlacitkoDal.addEventListener('click', () => {
-    rozjed(); nad = false;
+    nad = false;
+    otoc((anim ? anim.cil : Math.round(poloha)) + 1);
     // Příběhy mají různou délku. Aby se text pod prstem nepřelíval, posuneme kruh do obrazovky:
     // změny délky se pak dějí pod ním a to, na co se člověk dívá, zůstane na místě.
     const r = kruh.getBoundingClientRect();
@@ -175,20 +173,15 @@
       const p = Math.min(1, (t - anim.t0) / CAS);
       poloha = anim.od + (anim.cil - anim.od) * ease(p); rozmisti();
       if (p >= 1) { anim = null; poloha = ((Math.round(poloha) % n) + n) % n; rozmisti(); ukazProjekt(); }
-    } else if (!zastaveno && !klid && !tah && videt) {
-      poloha += RYCHLOST * dt; rozmisti();         // kruh běží sám
     }
     if (t < prebarvuje) kresliSklo();
     requestAnimationFrame(smycka);
   }
 
-  let videt = true;
-  new IntersectionObserver(e => e.forEach(x => videt = x.isIntersecting)).observe(kruh);
-
   // tah myší i prstem
   kruh.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    anim = null; zastav();
+    anim = null;
     tah = { x: e.clientX, y: e.clientY, od: poloha, pohnul: false, id: e.pointerId, cil: e.target.closest('.karta') };
   });
   kruh.addEventListener('pointermove', e => {
@@ -215,14 +208,14 @@
   kruh.addEventListener('pointerup', pust);
   kruh.addEventListener('pointercancel', () => { if (tah) { otoc(Math.round(poloha)); tah = null; kruh.classList.remove('tahne'); } });
 
-  kruh.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { nad = true; if (!zastaveno) { zastav(); otoc(Math.round(poloha)); } } });
-  kruh.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { nad = false; mysX = null; if (zastaveno && !anim) otoc(Math.round(poloha)); } });
+  kruh.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') nad = true; });
+  kruh.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { nad = false; mysX = null; if (!anim) otoc(Math.round(poloha)); } });
   kruh.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mysX = e.clientX; });
   kruh.addEventListener('focus', () => fokus = true);
   kruh.addEventListener('blur', () => { fokus = false; });
   kruh.addEventListener('keydown', e => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    e.preventDefault(); zastav(); otoc(Math.round(poloha) + (e.key === 'ArrowRight' ? 1 : -1));
+    e.preventDefault(); otoc(Math.round(poloha) + (e.key === 'ArrowRight' ? 1 : -1));
   });
 
   addEventListener('resize', rozmisti);

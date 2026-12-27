@@ -241,6 +241,14 @@
   },
   {
    "@type": "Question",
+   "name": "Co když se mi nebude líbit ani jeden směr?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Řekněte mi to rovnou. Vrátíme se ke stránce, kterou jste mi na začátku schválili, a najdeme, kde jsme se minuli. U nové značky pak nakreslím jeden další směr bez doplatku."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Co když mi dvě kola úprav nestačí?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -268,7 +276,7 @@
 </script>
 <link rel="preload" href="fonts/RethinkSans-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/tokens.css?v=20261212c">
-<link rel="stylesheet" href="css/site.css?v=20261227c">
+<link rel="stylesheet" href="css/site.css?v=20261227d">
 <script>
 /* Výška okna jednou při načtení. Prohlížeče na telefonu mění výšku okna, když schovají lištu,
    a s ní by se měnily sekce nahoře a stránka by pod prstem poskakovala. Přepočítá se při otočení telefonu
@@ -293,9 +301,9 @@
 <header class="plocha" id="plocha">
   <nav class="menu" aria-label="Hlavní menu" data-bez-skla>
     <div class="wrap">
-      <a href="#ukazky" class="jen-pc">Ukázky</a>
+      <a href="#ukazky">Ukázky</a>
       <a href="#sluzby"><span class="jen-pc">Služby a </span><span class="velke-p">c</span>eny</a>
-      <a href="#o-mne" class="jen-pc">O&nbsp;mně</a>
+      <a href="#o-mne">O&nbsp;mně</a>
       <a href="#kontakt">Kontakt</a>
     </div>
   </nav>
@@ -309,7 +317,7 @@
   <section class="uvod wrap" aria-labelledby="uvod-nadpis">
     <h1 id="uvod-nadpis"><span class="uvod-nadtitul">Branding a&nbsp;weby z&nbsp;Děčína</span> Ukažte, jak dobří jste.</h1>
     <div class="uvod-spodek">
-      <p>Stavím celé značky pro malé podniky i&nbsp;zavedené firmy. Od toho, co chcete říct, po to, jak vypadáte na ceduli i&nbsp;v&nbsp;telefonu.</p>
+      <p>Stavím celé značky: logo, barvy, texty i&nbsp;web. Zákazník vás pak pozná na ceduli i&nbsp;v&nbsp;telefonu.</p>
       <p class="misto">Osobně v&nbsp;Děčíně, jinak online</p>
       <div class="uvod-akce">
         <a class="btn" href="#kontakt">Domluvit schůzku zdarma</a>
@@ -384,7 +392,7 @@
         <button class="svet-okno-sipka kulata" type="button" data-smer="1" aria-label="Další fotka"><span aria-hidden="true">→</span></button>
         <p class="svet-okno-stav" aria-live="polite"></p>
       </dialog>
-      <button class="svet-dal" type="button">Točit dál <span aria-hidden="true">→</span></button>
+      <button class="svet-dal" type="button">Další projekt <span aria-hidden="true">→</span></button>
     </div>
     <div class="wrap citace-rada">
       <figure class="citace">
@@ -400,6 +408,7 @@
         <div class="listek-rozbal-telo" id="ref-1"><div><div class="citace-cela"><p>Při tvorbě grafických materiálů pro naši školu dlouhodobě spolupracujeme s&nbsp;Terezkou Saska&nbsp;Kadárovou, která díky vysoké míře profesionality, vstřícnosti a&nbsp;smyslu pro detail fantasticky splňuje veškeré požadavky a&nbsp;výsledná práce je po estetické i&nbsp;technické stránce zcela precizní. Těšíme se na další společné projekty a&nbsp;spolupráci jednoznačně doporučujeme.</p></div></div></div>
       </figure>
     </div>
+    <div class="wrap schuzka"><a class="btn btn-svet" href="#kontakt">Domluvit schůzku zdarma</a></div>
   </section>
 
   <section class="co-delam" id="system" aria-labelledby="system-nadpis">
@@ -444,6 +453,11 @@
     <div class="wrap">
       <h2 id="ceny-nadpis">Služby a&nbsp;ceny</h2>
       <p class="ceny-uvod">Vaše práce je poctivá. Vizuál by o&nbsp;ní měl mluvit stejně.</p>
+      <ul class="rozcestnik" role="list">
+        <li>Začínáte? Podívejte se na <a class="odkaz" href="#sluzba-1" data-otevrit="sluzba-1">novou značku</a>.</li>
+        <li>Lidé vás znají, ale vzhled zestárl? Stačí <a class="odkaz" href="#sluzba-2" data-otevrit="sluzba-2">úprava</a>.</li>
+        <li>Logo máte a&nbsp;příspěvky vypadají pokaždé jinak? Od toho je <a class="odkaz" href="#sluzba-5" data-otevrit="sluzba-5">Rukopis značky</a>.</li>
+      </ul>
       <ul class="listek" role="list">
         <li class="listek-polozka">
           <h3><button class="listek-hlava" type="button" aria-expanded="false" aria-controls="sluzba-1"><span class="listek-nazev">Nová značka</span><span class="listek-kratce">Od prvního nápadu po logo a&nbsp;manuál. Trvá 4&nbsp;až&nbsp;6&nbsp;týdnů.</span><span class="listek-cena"><span class="od">od</span>&nbsp;25&nbsp;000&nbsp;Kč</span><span class="listek-plus" aria-hidden="true"></span></button></h3>
@@ -485,20 +499,25 @@
           <div class="listek-telo" id="sluzba-8"><div><div class="listek-obsah"><span id="sluzba-foceni"></span><p>K&nbsp;nové značce a&nbsp;webu vám nafotím i&nbsp;fotky. Napište, co potřebujete.</p><div class="listek-pata"><a class="btn listek-poptat" href="#kontakt" data-sluzba="Menší zakázka">Poptat</a></div></div></div></div>
         </li>
       </ul>
-      <p class="ceny-pozn">První schůzka je zdarma. Ceny jsou orientační, přesnou dostanete v&nbsp;nabídce. Nejsem plátce DPH.</p>
+      <p class="ceny-pozn">První schůzka je zdarma. Po ní vám pošlu nabídku s&nbsp;přesnou cenou a&nbsp;termínem, a&nbsp;dokud ji nepotvrdíte, nic neplatíte. U&nbsp;zakázek od&nbsp;8&nbsp;000&nbsp;Kč je záloha polovina ceny, zbytek doplatíte před předáním souborů. Menší zakázky platíte až po dokončení. Nejsem plátce DPH.</p>
+      <div class="schuzka"><a class="btn" href="#kontakt">Domluvit schůzku zdarma</a></div>
     </div>
   </section>
 
   <section class="spoluprace" aria-labelledby="spoluprace-nadpis">
     <div class="wrap">
       <h2 id="spoluprace-nadpis">Jak spolu budeme pracovat</h2>
+      <div class="vas-cas">
+        <h3>Kolik času to zabere vám</h3>
+        <p>U&nbsp;nové značky vyplníte dotazník, asi dvacet minut, a&nbsp;jednou se sejdeme. Pak schválíte základy, vyberete směr a&nbsp;pošlete připomínky, máte na ně dvě kola. Na konci si na hodinu sedneme nad manuálem.</p>
+      </div>
       <ol class="kroky" role="list">
         <li class="krok">
           <div class="krok-scena" aria-hidden="true"></div>
           <div class="krok-znak"><span class="krok-cislo-obal"><img class="krok-cislo-stin" src="img/cislo-1.png" alt="" width="171" height="300"><img class="krok-cislo" src="img/cislo-1.png" alt="1." width="171" height="300"></span><span class="krok-cara"></span></div>
           <h3>flow</h3>
           <div class="krok-text">
-            <p>Nejdřív se naladíme na stejnou vlnu. Sejdeme se v&nbsp;Děčíně nad kávou, a&nbsp;když jste dál, tak přes videohovor. Vaši práci rozeberu na atomy a&nbsp;budu hledat, co spolu souvisí.</p><p>Ptám se na věci, které v&nbsp;dotazníku nebývají. Jak by vaše značka voněla a&nbsp;co vás na vaší práci drží, i&nbsp;když je těžký den. Čím víc toho spolu vytáhneme, tím víc z&nbsp;vás bude ve značce vidět.</p>
+            <p class="krok-podtitul">poznám vaši práci</p><p>Nejdřív se naladíme na stejnou vlnu. Sejdeme se v&nbsp;Děčíně nad kávou, a&nbsp;když jste dál, tak přes videohovor. Vaši práci rozeberu na atomy a&nbsp;budu hledat, co spolu souvisí.</p><p>Ptám se na věci, které v&nbsp;dotazníku nebývají. Jak by vaše značka voněla a&nbsp;co vás na vaší práci drží, i&nbsp;když je těžký den. Čím víc toho spolu vytáhneme, tím víc z&nbsp;vás bude ve značce vidět.</p>
           </div>
         </li>
         <li class="krok">
@@ -506,7 +525,7 @@
           <div class="krok-znak"><span class="krok-cislo-obal"><img class="krok-cislo-stin" src="img/cislo-2.png" alt="" width="259" height="300"><img class="krok-cislo" src="img/cislo-2.png" alt="2." width="259" height="300"></span><span class="krok-cara"></span></div>
           <h3>zhmotnění</h3>
           <div class="krok-text">
-            <p>Než začnu kreslit, sepíšu na stránku, komu mluvíte, co slibujete a&nbsp;jaký máte charakter. Tu mi schválíte a&nbsp;teprve potom se z&nbsp;vůní a&nbsp;slov stávají barvy a&nbsp;písmo.</p><p>Pak vám ukážu dva směry, rovnou na vašich věcech, a&nbsp;u&nbsp;každého řeknu proč. Jeden vyberete a&nbsp;spolu ho doladíme.</p>
+            <p class="krok-podtitul">vyberete ze dvou směrů</p><p>Než začnu kreslit, sepíšu na stránku, komu mluvíte, co slibujete a&nbsp;jaký máte charakter. Tu mi schválíte a&nbsp;teprve potom se z&nbsp;vůní a&nbsp;slov stávají barvy a&nbsp;písmo.</p><p>Pak vám ukážu dva směry, rovnou na vašich věcech, a&nbsp;u&nbsp;každého řeknu proč. Jeden vyberete a&nbsp;spolu ho doladíme.</p>
           </div>
         </li>
         <li class="krok">
@@ -514,15 +533,12 @@
           <div class="krok-znak"><span class="krok-cislo-obal"><img class="krok-cislo-stin" src="img/cislo-3.png" alt="" width="204" height="300"><img class="krok-cislo" src="img/cislo-3.png" alt="3." width="204" height="300"></span><span class="krok-cara"></span></div>
           <h3><span class="wow-slovo">wow<img class="wow-kruh" data-jen-otevreny src="img/menu-elipsa.png" alt=""><img class="wow-sipka" data-jen-otevreny src="img/wow-sipka.png" alt=""></span></h3>
           <div class="krok-text">
-            <p>Přijde chvíle, kdy se na svou značku podíváte a&nbsp;poznáte se v&nbsp;ní.</p><p>Dostanete ji i&nbsp;s&nbsp;manuálem a&nbsp;na hodinu si nad ním sedneme. První věc si v&nbsp;nové značce vyrobíte sami a&nbsp;za dva týdny se ozvu, jak vám to jde.</p>
+            <p class="krok-podtitul">převezmete značku i&nbsp;s&nbsp;manuálem</p><p>Přijde chvíle, kdy se na svou značku podíváte a&nbsp;poznáte se v&nbsp;ní.</p><p>Dostanete ji i&nbsp;s&nbsp;manuálem a&nbsp;na hodinu si nad ním sedneme. První věc si v&nbsp;nové značce vyrobíte sami a&nbsp;za dva týdny se ozvu, jak vám to jde.</p>
           </div>
         </li>
       </ol>
       <button class="btn btn-obrys kroky-znovu" type="button" hidden>Přehrát znovu</button>
-      <div class="vas-cas">
-        <h3>Kolik času to zabere vám</h3>
-        <p>U&nbsp;nové značky dotazník asi na dvacet minut a&nbsp;jedna schůzka. Potom mě čekají týdny kreslení a&nbsp;vás tři rozhodnutí: schválíte základy, vyberete směr a&nbsp;pošlete připomínky, na které máte dvě kola.</p>
-      </div>
+      <div class="schuzka schuzka-kroky"><a class="btn" href="#kontakt">Domluvit schůzku zdarma</a></div>
     </div>
     <div class="kroky-kresby" aria-hidden="true" data-bez-skla>
       <img data-k="wave_big" src="img/jak/wave_big.webp" alt="">
@@ -547,7 +563,7 @@
       <div class="kdo-text">
         <h2 id="kdo-nadpis">Kdo je sasi</h2>
         <p class="kdo-uvod">Jsem Tereza Saska&nbsp;Kadárová, stavím značky a&nbsp;weby z&nbsp;Děčína a&nbsp;sasi jsem já.</p>
-        <p>Tvoření a&nbsp;<mark>výtvarné umění</mark> mě drží od malička a&nbsp;hned vedle nich technologie. Maturovala jsem z&nbsp;výtvarné výchovy a&nbsp;z&nbsp;informatiky a&nbsp;tyhle dvě věci dělám vlastně dodnes.</p>
+        <p>Tvoření a&nbsp;<mark>výtvarné umění</mark> mě drží od malička a&nbsp;hned vedle nich technologie. Maturovala jsem z&nbsp;výtvarné výchovy a&nbsp;z&nbsp;informatiky a&nbsp;tyhle dvě věci dělám vlastně dodnes. Grafiku dělám od&nbsp;roku&nbsp;2024 a&nbsp;mám na ni rekvalifikaci pracovník grafického studia.</p>
         <p>Po gymnáziu jsem šla studovat výtvarnou výchovu, jenže mě strhla pedagogika a&nbsp;tu jsem dostudovala. Dnes se mi hodí víc, než bych tehdy čekala. Naučila mě ptát se a&nbsp;poslouchat, co člověk říká i&nbsp;mezi řečí. A&nbsp;taky vysvětlit složitou věc tak, aby si ji odnesl a&nbsp;uměl ji použít.</p>
         <p>U&nbsp;značky mě proto nejdřív zajímají <mark>souvislosti</mark>. Komu prodáváte, jak to vypadá u&nbsp;vás na provozovně, co o&nbsp;sobě říká konkurence a&nbsp;proč to celé vlastně děláte. Teprve když tomu rozumím, sedám ke kreslení.</p>
         <p>Od roku 2017 mám certifikát z&nbsp;barvového poradenství a&nbsp;víc než stovce žen jsem pomohla najít odstíny, ve kterých září. Stejným okem dnes čtu barvy firem. Barva sama o&nbsp;sobě totiž není hezká ani ošklivá, záleží, vedle čeho stojí a&nbsp;co má říct.</p>
@@ -580,6 +596,10 @@
         <li class="listek-polozka">
           <h3><button class="listek-hlava" type="button" aria-expanded="false" aria-controls="otazka-5"><span class="listek-nazev">Co ode mě budete potřebovat?</span><span class="listek-plus" aria-hidden="true"></span></button></h3>
           <div class="listek-telo" id="otazka-5"><div><div class="listek-obsah"><p>Hlavně upřímné odpovědi a&nbsp;jednoho člověka, který má konečné slovo. Připomínky mi pošlete písemně a&nbsp;pohromadě, ať se v&nbsp;nich neztratíme. K&nbsp;webu ještě fakta, ceny a&nbsp;fotky, texty napíšu já.</p></div></div></div>
+        </li>
+        <li class="listek-polozka">
+          <h3><button class="listek-hlava" type="button" aria-expanded="false" aria-controls="otazka-9"><span class="listek-nazev">Co když se mi nebude líbit ani jeden směr?</span><span class="listek-plus" aria-hidden="true"></span></button></h3>
+          <div class="listek-telo" id="otazka-9"><div><div class="listek-obsah"><p>Řekněte mi to rovnou. Vrátíme se ke stránce, kterou jste mi na začátku schválili, a&nbsp;najdeme, kde jsme se minuli. U&nbsp;nové značky pak nakreslím jeden další směr bez doplatku.</p></div></div></div>
         </li>
         <li class="listek-polozka">
           <h3><button class="listek-hlava" type="button" aria-expanded="false" aria-controls="otazka-6"><span class="listek-nazev">Co když mi dvě kola úprav nestačí?</span><span class="listek-plus" aria-hidden="true"></span></button></h3>
@@ -664,7 +684,7 @@
 
 <script src="js/vlnka.js?v=20261212c"></script>
 <script src="js/sklo.js?v=20261212c"></script>
-<script src="js/kruh-ukazek.js?v=20261212c"></script>
+<script src="js/kruh-ukazek.js?v=20261227a"></script>
 <script src="js/kroky.js?v=20261212c"></script>
 <script src="js/cenik.js?v=20261227c"></script>
 <script src="js/termin.js?v=20261227b"></script>

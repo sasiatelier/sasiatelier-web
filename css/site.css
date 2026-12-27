@@ -643,3 +643,19 @@ html.okno-otevrene { overflow: hidden; }
 .uvod-kresba-lezata { bottom: .5rem !important; }
 /* zvýrazněná první položka sahá až k hornímu okraji lístku */
 .listek:has(> .listek-hlavni:first-child) { padding-top: 0; }
+
+/* 27. 12. 2026: rozcestník nad ceníkem, podtitulky kroků, tlačítka na schůzku */
+.rozcestnik { list-style: none; padding: 0; margin: var(--s-3) 0 0; display: grid; gap: .75rem; }
+.rozcestnik li { max-width: 60ch; line-height: 1.6; text-wrap: pretty; }
+.krok .krok-podtitul { font-weight: var(--w-strong); }
+.schuzka { margin-top: var(--s-4); }
+.wrap.schuzka { margin-top: var(--s-5); }
+.schuzka-kroky { position: relative; z-index: 6; }
+/* v ukázkách má tlačítko barvy právě ukázaného projektu */
+.btn-svet, .btn-svet:hover { background: var(--p-text); color: var(--p-bg); }
+@media (max-width: 34rem) {
+  .menu .wrap { gap: 0; justify-content: space-between; }
+  .menu a { padding-inline: .55em; }
+}
+/* zvednutý poklop u třetího kroku přečnívá nad kresbu, ať nezakryje text o čase */
+@media (min-width: 56rem) { .vas-cas + .kroky { margin-top: 10rem; } }

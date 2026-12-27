@@ -22,8 +22,10 @@
     e.preventDefault();
     const chybi = [...form.querySelectorAll('[required]')].filter(p => !p.value.trim() || !p.checkValidity());
     form.querySelectorAll('.pole').forEach(p => p.classList.remove('chyba'));
+    form.querySelectorAll('[aria-invalid]').forEach(p => { p.removeAttribute('aria-invalid'); p.removeAttribute('aria-describedby'); });
     if (chybi.length) {
-      chybi.forEach(p => p.closest('.pole').classList.add('chyba'));
+      stav.id = stav.id || 'formular-stav';
+      chybi.forEach(p => { p.closest('.pole').classList.add('chyba'); p.setAttribute('aria-invalid', 'true'); p.setAttribute('aria-describedby', stav.id); });
       stav.textContent = 'Doplňte prosím: ' + chybi.map(p => p.closest('.pole').querySelector('span').firstChild.textContent.trim().toLowerCase()).join(', ') + '.';
       chybi[0].focus();
       return;

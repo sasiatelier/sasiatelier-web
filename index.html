@@ -230,7 +230,7 @@
 </script>
 <link rel="preload" href="fonts/RethinkSans-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/tokens.css?v=20261212c">
-<link rel="stylesheet" href="css/site.css?v=20261217b">
+<link rel="stylesheet" href="css/site.css?v=20261227a">
 <script>
 /* Výška okna jednou při načtení. Prohlížeče na telefonu mění výšku okna, když schovají lištu,
    a s ní by se měnily sekce nahoře a stránka by pod prstem poskakovala. Přepočítá se při otočení telefonu
@@ -249,6 +249,7 @@
 </script>
 </head>
 <body>
+<a class="preskocit" href="#uvod">Přeskočit na obsah</a>
 
 <div class="hero" id="hero">
 <header class="plocha" id="plocha">
@@ -559,7 +560,7 @@
       <form class="formular" action="https://api.web3forms.com/submit" method="POST" novalidate>
         <input type="hidden" name="access_key" value="c06ad189-a8d9-4ec7-b767-22c47eef6bcf">
         <input type="hidden" name="subject" value="Nová poptávka z webu Sasi Atelier">
-        <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off">
+        <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="pole-mrizka">
           <label class="pole"><span>Jméno</span><input type="text" name="jmeno" autocomplete="name" required></label>
           <label class="pole"><span>E-mail</span><input type="email" name="email" autocomplete="email" required></label>
@@ -585,7 +586,7 @@
           <button class="btn" type="submit">Odeslat</button>
           <p class="formular-pozn">Údaje použiju jen k&nbsp;odpovědi na vaši zprávu. <a class="odkaz" href="ochrana-udaju.html">Jak s&nbsp;nimi zacházím</a></p>
         </div>
-        <p class="formular-stav" role="status" aria-live="polite"></p>
+        <p class="formular-stav" id="formular-stav" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
@@ -602,7 +603,8 @@
       <li><a href="obchodni-podminky.html#odstoupit">Odstoupit od smlouvy</a></li>
       <li><a href="ochrana-udaju.html">Zpracování osobních údajů</a></li>
     </ul>
-    <p class="paticka-pravni">© <span id="rok">2026</span> Bc. Tereza Saska Kadárová, IČO 07522398</p>
+    <p class="paticka-pravni">© <span id="rok">2026</span> Bc. Tereza Saska Kadárová, IČO&nbsp;07522398</p>
+    <p class="paticka-udaje">Sídlo: Na&nbsp;Výšinách&nbsp;1964/41, 405&nbsp;02&nbsp;Děčín&nbsp;IV<br>Fyzická osoba zapsaná v&nbsp;živnostenském rejstříku, Magistrát města Děčín</p>
   </div>
 </footer>
 
@@ -611,7 +613,7 @@
 <script src="js/kruh-ukazek.js?v=20261212c"></script>
 <script src="js/kroky.js?v=20261212c"></script>
 <script src="js/cenik.js?v=20261213b"></script>
-<script src="js/formular.js?v=20261212c"></script>
+<script src="js/formular.js?v=20261227a"></script>
 <script>
 document.getElementById('rok').textContent = new Date().getFullYear();
 /* Úvod: rumělková plocha přes celou obrazovku se sasi atelier, přes ni rýhované sklo.

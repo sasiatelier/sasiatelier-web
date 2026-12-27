@@ -274,9 +274,10 @@ p { max-width: var(--measure); text-wrap: pretty; }
 .listek-polozka.otevrena .listek-plus::after { transform: translate(-50%, -50%) rotate(0deg); }
 .listek-hlava:hover .listek-nazev, .listek-hlava:focus-visible .listek-nazev { color: var(--rumelka); }
 .listek-hlava:focus-visible { outline: 2px solid var(--rumelka); outline-offset: 4px; }
-.listek-telo { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .5s var(--sklo-krivka), opacity .35s; }
+/* zavřený obsah je skrytý i pro klávesnici a čtečky, po zavření se schová až po doběhnutí animace */
+.listek-telo { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .5s var(--sklo-krivka), opacity .35s, visibility 0s .5s; }
 .listek-telo > div { min-height: 0; overflow: hidden; }
-.listek-polozka.otevrena .listek-telo { grid-template-rows: 1fr; opacity: 1; }
+.listek-polozka.otevrena .listek-telo { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition-delay: 0s; }
 .listek-obsah { padding-bottom: var(--s-4); max-width: 60ch; }
 .listek-obsah > * + * { margin-top: var(--s-2); }
 .listek-podnadpis { font-weight: var(--w-strong); margin-top: var(--s-4) !important; }
@@ -289,9 +290,9 @@ p { max-width: var(--measure); text-wrap: pretty; }
 .listek-rozbal-plus::before, .listek-rozbal-plus::after { content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 2px; margin-top: -1px; background: currentColor; transition: transform .4s var(--sklo-krivka); }
 .listek-rozbal-plus::after { transform: rotate(90deg); }
 .listek-rozbal[aria-expanded="true"] .listek-rozbal-plus::after { transform: rotate(0deg); }
-.listek-rozbal-telo { display: grid; grid-template-rows: 0fr; opacity: 0; margin-top: 0 !important; transition: grid-template-rows .5s var(--sklo-krivka), opacity .35s; }
+.listek-rozbal-telo { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; margin-top: 0 !important; transition: grid-template-rows .5s var(--sklo-krivka), opacity .35s, visibility 0s .5s; }
 .listek-rozbal-telo > div { min-height: 0; overflow: hidden; }
-.listek-rozbal-telo.otevrene { grid-template-rows: 1fr; opacity: 1; }
+.listek-rozbal-telo.otevrene { grid-template-rows: 1fr; opacity: 1; visibility: inherit; transition-delay: 0s; }
 .listek-body { list-style: none; padding: 0; margin: 0; padding-top: var(--s-3); }
 .listek-body li { position: relative; padding-left: 1.4em; }
 .listek-body li + li { margin-top: .45em; }
@@ -328,11 +329,11 @@ p { max-width: var(--measure); text-wrap: pretty; }
 .ceny-pozn { margin-top: var(--s-4); font-size: var(--fs-small); }
 
 /* ---------- 7. Kontakt ---------- */
-.kontakt { padding-block: var(--section); background: var(--plocha); }
+.kontakt { padding-block: var(--section); background: color-mix(in srgb, var(--piskova) 11%, var(--kremova)); }
 .kontakt-mrizka { display: grid; gap: var(--s-5); }
 .kontakt h2 { font-size: var(--fs-h2); color: var(--rumelka); }
 .kontakt-uvod p { margin-top: var(--s-3); font-size: var(--fs-lead); line-height: 1.45; max-width: 30ch; }
-.kontakt-udaje { list-style: none; padding: 0; margin-top: var(--s-4); display: grid; gap: var(--s-1); }
+.kontakt-udaje { list-style: none; padding: 0; margin-top: var(--s-4); display: grid; gap: 1.1rem; }
 .formular {
   display: grid; gap: var(--s-4); padding: var(--s-4); border-radius: 1rem; background: var(--kremova);
   box-shadow: inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -3px 0 rgba(185,168,153,.4), 0 2px 0 rgba(185,168,153,.55), 0 30px 60px -30px rgba(28,25,23,.4);
@@ -342,7 +343,7 @@ p { max-width: var(--measure); text-wrap: pretty; }
 .pole > span, .volby legend { font-size: var(--fs-small); font-weight: var(--w-strong); }
 .pole em { font-style: normal; font-weight: var(--w-text); opacity: .7; }
 .pole input, .pole textarea {
-  font: inherit; color: var(--cerna); background: #fff; border: 1.5px solid var(--linka); border-radius: .6rem;
+  font: inherit; color: var(--cerna); background: #fff; border: 1.5px solid #94857A; border-radius: .6rem;
   padding: .75em .9em; width: 100%; transition: border-color .2s, box-shadow .2s;
 }
 .pole textarea { resize: vertical; min-height: 8rem; }
@@ -400,7 +401,7 @@ p { max-width: var(--measure); text-wrap: pretty; }
 .paticka { background: var(--rumelka); color: var(--cerna); padding-block: var(--s-6) var(--s-5); }
 .paticka-mrizka { display: grid; gap: var(--s-4); }
 .paticka-logo { width: 9rem; height: auto; filter: brightness(0) saturate(100%) invert(96%) sepia(6%) saturate(250%) hue-rotate(330deg); }
-.paticka-odkazy { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); }
+.paticka-odkazy { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1.25rem var(--s-4); }
 .paticka a { color: var(--cerna); font-weight: var(--w-strong); text-decoration: none; }
 .paticka a:hover { text-decoration: underline; text-underline-offset: .3em; }
 .paticka-pravni { font-size: var(--fs-small); }
@@ -482,7 +483,7 @@ main > section { overflow-x: clip; }
 }
 .karta-prazdna { display: grid; place-items: center; background: var(--rumelka); color: var(--cerna); font-style: italic; text-align: center; padding: 1rem; }
 .karta-nazev { margin-top: var(--s-3); text-align: center; font-weight: var(--w-strong); font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); line-height: 1.1; transition: opacity .35s; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3rem .6rem; }
-.karta-nazev .stitek { font-size: .45em; background: var(--p-akcent, var(--rumelka)); color: var(--p-bg, var(--cerna)); border-color: var(--p-akcent, var(--rumelka)); }
+.karta-nazev .stitek { font-size: max(.8125rem, .45em); background: var(--p-akcent, var(--rumelka)); color: var(--p-bg, var(--cerna)); border-color: var(--p-akcent, var(--rumelka)); }
 .karta:not(.stred) .karta-nazev { opacity: 0; }
 /* pevné rýhované sklo na krajích kruhu, karty pod ním projíždí */
 .kruh-sklo { position: absolute; left: 0; top: -1.5rem; width: 100%; pointer-events: none; z-index: 200; }
@@ -565,3 +566,13 @@ html.okno-otevrene { overflow: hidden; }
 .nahoru:focus-visible { outline: 2px solid var(--cerna); outline-offset: 3px; }
 @media (min-width: 48rem) { .nahoru { width: 3rem; height: 3rem; right: 1.5rem; bottom: 1.5rem; } }
 @media (prefers-reduced-motion: reduce) { .nahoru, .nahoru.je-videt { transition: none; } }
+
+/* ---------- Přístupnost (27. 12. 2026) ---------- */
+.preskocit { position: absolute; left: 1rem; top: -6rem; z-index: 1001; padding: .9rem 1.4rem; background: var(--cerna); color: var(--kremova); font-weight: var(--w-strong); text-decoration: none; }
+.preskocit:focus { top: 1rem; }
+/* patička: sídlo a zápis menším písmem, oddělené od jména a IČO */
+.paticka-udaje { font-size: .875rem; line-height: 1.5; margin-top: calc(var(--s-2) * -1); max-width: none; }
+@media (min-width: 56rem) { .paticka-udaje { grid-column: 1 / -1; } }
+/* větší dotyková plocha odkazů, vzhled zůstává */
+.kontakt-udaje a, .paticka-odkazy a, .formular-pozn a { position: relative; }
+.kontakt-udaje a::after, .paticka-odkazy a::after, .formular-pozn a::after { content: ""; position: absolute; inset: -.65rem -.25rem; }

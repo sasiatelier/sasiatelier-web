@@ -19,8 +19,10 @@
     // vlastní kontrola polí: náhledy a některé prohlížeče bublinu s chybou neukážou, a pak by se zdálo, že se nic neděje
     const chybi = [...form.querySelectorAll('[required]')].filter(p => !p.value.trim() || !p.checkValidity());
     form.querySelectorAll('.pole').forEach(p => p.classList.remove('chyba'));
+    form.querySelectorAll('[aria-invalid]').forEach(p => { p.removeAttribute('aria-invalid'); p.removeAttribute('aria-describedby'); });
     if (chybi.length) {
-      chybi.forEach(p => p.closest('.pole').classList.add('chyba'));
+      stav.id = stav.id || 'formular-stav';
+      chybi.forEach(p => { p.closest('.pole').classList.add('chyba'); p.setAttribute('aria-invalid', 'true'); p.setAttribute('aria-describedby', stav.id); });
       const jmena = chybi.map(p => p.closest('.pole').querySelector('span').firstChild.textContent.trim().toLowerCase());
       stav.textContent = 'Doplňte prosím: ' + jmena.join(', ') + (chybi.some(p => p.type === 'email' && p.value) ? ' (e-mail ve tvaru jmeno@domena.cz)' : '') + '.';
       chybi[0].focus();

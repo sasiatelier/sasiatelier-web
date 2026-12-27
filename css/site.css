@@ -382,7 +382,7 @@ p { max-width: var(--measure); text-wrap: pretty; }
 }
 .kdo-foto img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
 .kdo-foto .sklo-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.kdo h2 { font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem); line-height: 1; color: var(--rumelka); letter-spacing: -.02em; }
+.kdo h2 { font-size: var(--fs-h2); line-height: 1; color: var(--rumelka); letter-spacing: -.02em; }
 .kdo-uvod { margin-top: var(--s-3); font-size: var(--fs-lead); line-height: 1.4; font-weight: var(--w-strong); }
 .kdo-text p:not(.kdo-uvod) { margin-top: var(--s-2); font-size: 1rem; line-height: 1.6; max-width: 52ch; }
 /* podtržení štětcem: pět tahů od Terezy, střídají se, každý řádek dostane svůj */
@@ -647,7 +647,7 @@ html.okno-otevrene { overflow: hidden; }
 /* 27. 12. 2026: rozcestník nad ceníkem, podtitulky kroků, tlačítka na schůzku */
 /* Pohled zvenku jako vstupní služba: silnější rumělkový rámeček, uvnitř pozadí stránky */
 .vstup { margin-top: var(--s-4); padding: var(--s-4) var(--s-3); border: 4px solid var(--rumelka); border-radius: var(--radius); color: var(--cerna); display: grid; gap: var(--s-3); scroll-margin-top: 1.5rem; }
-.vstup h3 { margin-top: .25rem; font-size: clamp(2.25rem, 1.7rem + 2.2vw, 3.25rem); line-height: 1.05; color: var(--rumelka); }
+.vstup h3 { margin-top: .25rem; font-size: clamp(1.875rem, 1.6rem + 1.3vw, 2.75rem); line-height: 1.05; color: var(--rumelka); }
 .vstup-stitek { font-weight: var(--w-strong); }
 .vstup h3 + p { margin-top: var(--s-2); max-width: 46ch; }
 .vstup .vstup-cena { font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); font-weight: var(--w-strong); line-height: 1.1; color: var(--rumelka); }
@@ -743,3 +743,5 @@ html { scroll-padding-top: var(--menu-v); }
 }
 @media (hover: hover) { .nahoru:hover { background: rgba(247,243,238,.9); } }
 @media (prefers-reduced-transparency: reduce) { .nahoru, .nahoru:hover { background: var(--kremova); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+/* nadpisy sekcí jsou o stupeň větší než cokoliv pod nimi */
+main > section h2 { line-height: 1; letter-spacing: -.025em; }

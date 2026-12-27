@@ -55,3 +55,24 @@ document.querySelectorAll('[data-otevrit]').forEach(a => a.addEventListener('cli
   ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { zasah = true; }, { once: true, passive: true }));
   addEventListener('load', () => [800, 1600].forEach(cas => setTimeout(() => { if (!zasah) ukazSluzbu(id, false); }, cas)));
 })();
+
+/* Odkazy na místo na stránce: když se cestou ještě něco donačte a stránka se protáhne, zastaví sjetí jinde, než má.
+   Po zastavení proto polohu jednou dorovnáme. Jakmile člověk mezitím sám posune, necháme ho být. */
+document.querySelectorAll('a[href^="#"]:not([data-otevrit]):not(.preskocit)').forEach(a => a.addEventListener('click', () => {
+  const cil = document.getElementById(a.getAttribute('href').slice(1));
+  if (!cil) return;
+  const klid = matchMedia('(prefers-reduced-motion: reduce)').matches, udalosti = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+  let zasah = false, y = scrollY, stoji = 0, t0 = performance.now();
+  const stop = () => { zasah = true; };
+  setTimeout(() => udalosti.forEach(u => addEventListener(u, stop, { once: true, passive: true })), 50);
+  const uklid = () => udalosti.forEach(u => removeEventListener(u, stop));
+  const hlidej = setInterval(() => {
+    stoji = scrollY === y ? stoji + 1 : 0; y = scrollY;
+    if (zasah || performance.now() - t0 > 5000) { clearInterval(hlidej); uklid(); return; }
+    if (stoji < 4 || performance.now() - t0 < 400) return;
+    clearInterval(hlidej); uklid();
+    const s = getComputedStyle(cil), odsazeni = parseFloat(s.scrollMarginTop) + (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
+    const chybi = cil.getBoundingClientRect().top - odsazeni, naKonci = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    if (Math.abs(chybi) > 3 && !(naKonci && chybi > 0)) cil.scrollIntoView({ behavior: klid ? 'instant' : 'smooth', block: 'start' });
+  }, 50);
+}));

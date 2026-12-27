@@ -645,14 +645,14 @@ html.okno-otevrene { overflow: hidden; }
 .listek:has(> .listek-hlavni:first-child) { padding-top: 0; }
 
 /* 27. 12. 2026: rozcestník nad ceníkem, podtitulky kroků, tlačítka na schůzku */
-/* Pohled zvenku jako vstupní služba: na rumělkové světlý jen velký text, drobnější je tmavý kvůli čitelnosti */
-.vstup { margin-top: var(--s-4); padding: var(--s-4) var(--s-3); border-radius: var(--radius); background: var(--rumelka); color: var(--cerna); display: grid; gap: var(--s-3); scroll-margin-top: 1.5rem; }
-.vstup h3 { margin-top: .25rem; font-size: clamp(2.25rem, 1.7rem + 2.2vw, 3.25rem); line-height: 1.05; color: var(--kremova); }
+/* Pohled zvenku jako vstupní služba: silnější rumělkový rámeček, uvnitř pozadí stránky */
+.vstup { margin-top: var(--s-4); padding: var(--s-4) var(--s-3); border: 4px solid var(--rumelka); border-radius: var(--radius); color: var(--cerna); display: grid; gap: var(--s-3); scroll-margin-top: 1.5rem; }
+.vstup h3 { margin-top: .25rem; font-size: clamp(2.25rem, 1.7rem + 2.2vw, 3.25rem); line-height: 1.05; color: var(--rumelka); }
 .vstup-stitek { font-weight: var(--w-strong); }
 .vstup h3 + p { margin-top: var(--s-2); max-width: 46ch; }
-.vstup .vstup-cena { font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); font-weight: var(--w-strong); line-height: 1.1; color: var(--kremova); }
+.vstup .vstup-cena { font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); font-weight: var(--w-strong); line-height: 1.1; color: var(--rumelka); }
 .vstup-cena + p { margin-top: .5rem; max-width: 32ch; }
-.vstup .btn, .vstup .btn:hover { margin-top: var(--s-3); background: var(--kremova); color: var(--cerna); }
+.vstup .btn { margin-top: var(--s-3); }
 /* rozcestník: velká otázka a pod ní tlačítko na službu */
 .rozcestnik-uvod { margin-top: var(--s-5); font-size: var(--fs-lead); line-height: 1.45; }
 .rozcestnik { list-style: none; padding: 0; margin: var(--s-3) 0 var(--s-5); display: grid; }

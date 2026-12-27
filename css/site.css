@@ -714,7 +714,12 @@ html { scroll-padding-top: var(--menu-v); }
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
           backdrop-filter: blur(14px) saturate(1.4);
   border-bottom: 1px solid rgba(185,168,153,.45);
+  transition: background-color .35s, border-color .35s;
 }
+/* na úvodní rumělkové ploše je menu čiré, zmléční až na krémové části (třídu řídí skript na konci index.html) */
+.menu-cire { background-color: rgba(247,243,238,0); border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.menu-cire .wrap a::before { background-image: url(../img/menu-elipsa-svetla.png); }
+#uvod { scroll-margin-top: calc(-1 * var(--menu-v)); }
 .menu .wrap a::before { background-image: url(../img/menu-elipsa-rumelka.png); }
 .plocha, :not(.plocha):has(> .menu) { padding-top: var(--menu-v); }
 .menu .wrap { padding-block: 0; min-height: calc(var(--menu-v) - 1px); align-items: center; }
@@ -722,8 +727,10 @@ html { scroll-padding-top: var(--menu-v); }
 /* na začátku leží menu pod úvodním rýhovaným sklem, které z něj sjede */
 .plocha:not(.sklo-pryc) .sklo-canvas { z-index: 901; }
 .plocha:not(.sklo-pryc) .plocha-dolu { z-index: 902; }
-@media (prefers-reduced-transparency: reduce) { .menu { background: var(--kremova); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-reduced-transparency: reduce) { .menu:not(.menu-cire) { background: var(--kremova); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 /* hlavička podstránek: krémové logo potřebuje pod sebou rumělku */
 .pas { background: var(--rumelka); }
 .pas-logo { padding-block: var(--s-4); }
 .pas-logo a { display: inline-block; }
+/* na mobilu ať první řádek úvodu nesedí těsně pod menu */
+@media (max-width: 55.99rem) { .uvod-sklo > .uvod { padding-top: calc(var(--menu-v) + var(--s-3)); } }

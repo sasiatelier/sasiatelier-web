@@ -276,7 +276,7 @@
 </script>
 <link rel="preload" href="fonts/RethinkSans-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/tokens.css?v=20261212c">
-<link rel="stylesheet" href="css/site.css?v=20261227o">
+<link rel="stylesheet" href="css/site.css?v=20261227p">
 <script>
 /* Výška okna jednou při načtení. Prohlížeče na telefonu mění výšku okna, když schovají lištu,
    a s ní by se měnily sekce nahoře a stránka by pod prstem poskakovala. Přepočítá se při otočení telefonu
@@ -299,7 +299,7 @@
 
 <div class="hero" id="hero">
 <header class="plocha" id="plocha">
-  <nav class="menu" aria-label="Hlavní menu">
+  <nav class="menu menu-cire" aria-label="Hlavní menu">
     <div class="wrap">
       <a href="#ukazky">Ukázky</a>
       <a href="#sluzby"><span class="jen-pc">Služby a </span><span class="velke-p">c</span>eny</a>
@@ -742,6 +742,12 @@ document.getElementById('rok').textContent = new Date().getFullYear();
       uvod.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 4200);
   };
+  // menu je na rumělkové ploše čiré, na krémové části zmléční
+  const menu = document.querySelector('.menu');
+  const stavMenu = () => menu.classList.toggle('menu-cire', plocha.getBoundingClientRect().bottom > menu.offsetHeight / 2);
+  addEventListener('scroll', stavMenu, { passive: true });
+  addEventListener('resize', stavMenu);
+  stavMenu();
   const logo = document.getElementById('logo');
   // fotka v sekci Kdo je sasi: lesklé rýhované sklo, které ji láme a odsouvá se
   const foto = document.querySelector('.kdo-foto');

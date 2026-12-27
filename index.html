@@ -276,7 +276,7 @@
 </script>
 <link rel="preload" href="fonts/RethinkSans-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/tokens.css?v=20261212c">
-<link rel="stylesheet" href="css/site.css?v=20261227m">
+<link rel="stylesheet" href="css/site.css?v=20261227n">
 <script>
 /* Výška okna jednou při načtení. Prohlížeče na telefonu mění výšku okna, když schovají lištu,
    a s ní by se měnily sekce nahoře a stránka by pod prstem poskakovala. Přepočítá se při otočení telefonu
@@ -299,7 +299,7 @@
 
 <div class="hero" id="hero">
 <header class="plocha" id="plocha">
-  <nav class="menu" aria-label="Hlavní menu" data-bez-skla>
+  <nav class="menu" aria-label="Hlavní menu">
     <div class="wrap">
       <a href="#ukazky">Ukázky</a>
       <a href="#sluzby"><span class="jen-pc">Služby a </span><span class="velke-p">c</span>eny</a>
@@ -729,7 +729,8 @@ document.getElementById('rok').textContent = new Date().getFullYear();
   const spust = () => {
     s = sklo(plocha, {
       zdroj: (W, H, dpr) => snimek(plocha, W, H, dpr),
-      osa: 'vodorovne', smer: 'dolu', spoustec: 'zadny', ryha: 12, hl: 2.4, lesk: 1, sterbina: 14, cas: 1400
+      osa: 'vodorovne', smer: 'dolu', spoustec: 'zadny', ryha: 12, hl: 2.4, lesk: 1, sterbina: 14, cas: 1400,
+      naPohyb: g => plocha.classList.toggle('sklo-pryc', g > .999)   // dokud sklo sjíždí, leží i přes menu
     });
     if (klid) { s.otevrit(); return; }
     setTimeout(() => s.otevrit(), 700);
@@ -756,5 +757,6 @@ document.getElementById('rok').textContent = new Date().getFullYear();
 })();
 </script>
 <script src="js/nahoru.js?v=20261217a"></script>
+<script src="js/menu-sklo.js?v=20261227a"></script>
 </body>
 </html>

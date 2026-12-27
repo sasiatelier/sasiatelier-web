@@ -276,7 +276,7 @@
 </script>
 <link rel="preload" href="fonts/RethinkSans-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/tokens.css?v=20261212c">
-<link rel="stylesheet" href="css/site.css?v=20261227f">
+<link rel="stylesheet" href="css/site.css?v=20261227g">
 <script>
 /* Výška okna jednou při načtení. Prohlížeče na telefonu mění výšku okna, když schovají lištu,
    a s ní by se měnily sekce nahoře a stránka by pod prstem poskakovala. Přepočítá se při otočení telefonu
@@ -453,10 +453,32 @@
     <div class="wrap">
       <h2 id="ceny-nadpis">Služby a&nbsp;ceny</h2>
       <p class="ceny-uvod">Vaše práce je poctivá. Vizuál by o&nbsp;ní měl mluvit stejně.</p>
+      <div class="vstup" id="sluzba-7">
+        <div class="vstup-text">
+          <p class="vstup-stitek">Kde začít</p>
+          <h3>Pohled zvenku</h3>
+          <p>Cítíte, že vzhled nesedí, a&nbsp;nevíte, čím začít? Projdu vaše logo, web i&nbsp;sítě a&nbsp;řeknu vám, co opravit jako první. Dostanete to v&nbsp;PDF a&nbsp;projdeme to spolu online.</p>
+        </div>
+        <div class="vstup-akce">
+          <p class="vstup-cena">2&nbsp;000&nbsp;Kč</p>
+          <p>Když si do dvou měsíců objednáte novou značku nebo úpravu, cenu odečtu.</p>
+          <a class="btn listek-poptat" href="#formular" data-sluzba="Pohled zvenku">Chci Pohled zvenku</a>
+        </div>
+      </div>
+      <p class="rozcestnik-uvod">Už víte, co řešíte? Vyberte si podle situace.</p>
       <ul class="rozcestnik" role="list">
-        <li><a class="dlazdice" href="#sluzba-1" data-otevrit="sluzba-1"><span>Začínáte?</span> <strong>Nová značka&nbsp;<span aria-hidden="true">↓</span></strong></a></li>
-        <li><a class="dlazdice" href="#sluzba-2" data-otevrit="sluzba-2"><span>Lidé vás znají, ale vzhled zestárl?</span> <strong>Úprava značky&nbsp;<span aria-hidden="true">↓</span></strong></a></li>
-        <li><a class="dlazdice" href="#sluzba-5" data-otevrit="sluzba-5"><span>Logo máte a&nbsp;příspěvky vypadají pokaždé jinak?</span> <strong>Rukopis značky&nbsp;<span aria-hidden="true">↓</span></strong></a></li>
+        <li>
+          <h3>Začínáte?</h3>
+          <a class="btn" href="#sluzba-1" data-otevrit="sluzba-1">Nová značka&nbsp;<span aria-hidden="true">↓</span></a>
+        </li>
+        <li>
+          <h3>Lidé vás znají, ale vzhled zestárl?</h3>
+          <a class="btn" href="#sluzba-2" data-otevrit="sluzba-2">Úprava značky&nbsp;<span aria-hidden="true">↓</span></a>
+        </li>
+        <li>
+          <h3>Logo máte a&nbsp;příspěvky vypadají pokaždé jinak?</h3>
+          <a class="btn" href="#sluzba-5" data-otevrit="sluzba-5">Rukopis značky&nbsp;<span aria-hidden="true">↓</span></a>
+        </li>
       </ul>
       <ul class="listek" role="list">
         <li class="listek-polozka">
@@ -486,10 +508,6 @@
       </ul>
       <h3 class="ceny-dalsi">Chcete začít něčím menším?</h3>
       <ul class="listek listek-dalsi" role="list">
-        <li class="listek-polozka">
-          <h3><button class="listek-hlava" type="button" aria-expanded="false" aria-controls="sluzba-7"><span class="listek-nazev">Pohled zvenku</span><span class="listek-kratce">Projdu vaše logo, web i&nbsp;sítě a&nbsp;řeknu vám, co opravit jako první.</span><span class="listek-cena">2&nbsp;000&nbsp;Kč</span><span class="listek-plus" aria-hidden="true"></span></button></h3>
-          <div class="listek-telo" id="sluzba-7"><div><div class="listek-obsah"><p>Když si do dvou měsíců objednáte novou značku nebo úpravu, cenu odečtu.</p><div class="listek-pata"><a class="btn listek-poptat" href="#kontakt" data-sluzba="Pohled zvenku">Poptat</a></div></div></div></div>
-        </li>
         <li class="listek-polozka">
           <h3><button class="listek-hlava" type="button" aria-expanded="false" aria-controls="sluzba-6"><span class="listek-nazev">Barevný profil značky</span><span class="listek-kratce">Nová paleta a&nbsp;jasno v&nbsp;tom, kde jakou barvu použít.</span><span class="listek-cena"><span class="od">od</span>&nbsp;3&nbsp;500&nbsp;Kč</span><span class="listek-plus" aria-hidden="true"></span></button></h3>
           <div class="listek-telo" id="sluzba-6"><div><div class="listek-obsah"><p>Paletu dostanete s&nbsp;poměrem ploch a&nbsp;ukážu vám ji rovnou na vašich materiálech.</p><div class="listek-pata"><a class="btn listek-poptat" href="#kontakt" data-sluzba="Barevný profil značky">Poptat</a></div></div></div></div>
@@ -622,7 +640,7 @@
       <div class="kontakt-uvod">
         <h2 id="kontakt-nadpis">Napište mi</h2>
         <p>Stačí pár vět o&nbsp;tom, co děláte a&nbsp;s&nbsp;čím potřebujete pomoct. Ozvu se do dvou pracovních dnů.</p>
-        <p class="volny-termin">Nejbližší volný termín <strong id="volny-termin">na dotaz</strong></p>
+        <p class="volny-termin">Nejbližší volný termín <a class="termin-odkaz" href="#formular"><strong id="volny-termin">na dotaz</strong> <span aria-hidden="true">→</span></a></p>
         <ul class="kontakt-udaje" role="list">
           <li><a class="odkaz" href="mailto:ateliersasi@gmail.com">ateliersasi@gmail.com</a></li>
           <li><a class="odkaz" href="tel:+420733787757">+420&nbsp;733&nbsp;787&nbsp;757</a></li>
@@ -630,7 +648,7 @@
           <li>Děčín a&nbsp;okolí, i&nbsp;online</li>
         </ul>
       </div>
-      <form class="formular" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <form class="formular" id="formular" action="https://api.web3forms.com/submit" method="POST" novalidate>
         <input type="hidden" name="access_key" value="c06ad189-a8d9-4ec7-b767-22c47eef6bcf">
         <input type="hidden" name="subject" value="Nová poptávka z webu Sasi Atelier">
         <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -687,7 +705,7 @@
 <script src="js/kruh-ukazek.js?v=20261227a"></script>
 <script src="js/kroky.js?v=20261212c"></script>
 <script src="js/cenik.js?v=20261227d"></script>
-<script src="js/termin.js?v=20261227b"></script>
+<script src="js/termin.js?v=20261227c"></script>
 <script src="js/formular.js?v=20261227a"></script>
 <script>
 document.getElementById('rok').textContent = new Date().getFullYear();

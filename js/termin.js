@@ -13,4 +13,7 @@ function volnyTermin(dnes, prvni) {
 (function () {
   const el = document.getElementById('volny-termin');
   if (el) el.textContent = volnyTermin(new Date(), PRVNI_VOLNY);
+  // termín vede na formulář; na počítači rovnou i kurzor do jména (na telefonu by vyskočila klávesnice)
+  const odkaz = document.querySelector('.termin-odkaz'), jmeno = document.querySelector('#formular [name=jmeno]');
+  if (odkaz && jmeno && matchMedia('(hover: hover) and (pointer: fine)').matches) odkaz.addEventListener('click', () => jmeno.focus({ preventScroll: true }));
 })();

@@ -645,8 +645,20 @@ html.okno-otevrene { overflow: hidden; }
 .listek:has(> .listek-hlavni:first-child) { padding-top: 0; }
 
 /* 27. 12. 2026: rozcestník nad ceníkem, podtitulky kroků, tlačítka na schůzku */
-.rozcestnik { list-style: none; padding: 0; margin: var(--s-3) 0 0; display: grid; gap: .75rem; }
-.rozcestnik li { max-width: 60ch; line-height: 1.6; text-wrap: pretty; }
+.rozcestnik { list-style: none; padding: 0; margin: var(--s-3) 0 0; display: grid; gap: .5rem; }
+.dlazdice {
+  display: flex; flex-direction: column; justify-content: space-between; gap: .15rem; height: 100%;
+  padding: .6rem .9rem .65rem; border-radius: var(--radius); background: var(--rumelka); color: var(--cerna);
+  text-decoration: none; font-size: var(--fs-small); line-height: 1.4; transition: background .2s;
+}
+.dlazdice:hover { background: #DE3F1A; }
+.dlazdice:focus-visible { outline: 2px solid var(--cerna); outline-offset: 3px; }
+.dlazdice > span { text-wrap: pretty; }
+.dlazdice strong { font-size: var(--fs-body); font-weight: var(--w-strong); }
+@media (min-width: 40rem) { .rozcestnik { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 56rem) { .rozcestnik { max-width: 54rem; } }
+/* nejbližší volný termín na rumělkové dlaždici */
+.volny-termin strong { width: fit-content; margin-top: .5rem; padding: .3em .7em .35em; border-radius: var(--radius); background: var(--rumelka); color: var(--cerna); line-height: 1.2; }
 .krok .krok-podtitul { font-weight: var(--w-strong); }
 .schuzka { margin-top: var(--s-4); }
 .wrap.schuzka { margin-top: var(--s-5); }

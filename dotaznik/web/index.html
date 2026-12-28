@@ -47,7 +47,7 @@ button{cursor:pointer}
     <p>Pár otázek o&nbsp;vás a&nbsp;o&nbsp;tom, co má váš web umět. Dotazník se podle odpovědí přizpůsobí, takže se nebudu ptát na věci, které se vás netýkají.</p>
     <p>Zabere to asi 10 až 15 minut. Kde se vám nechce psát, odpověď mi klidně namluvte.</p>
     <img class="arrow" data-i="sipka-dolu-kremova.png" alt="" aria-hidden="true"><br><button class="go" id="begin">Pustit se do toho</button> <button class="go2" id="restart" hidden>Začít znovu</button>
-    <div class="meta">Rozepsané odpovědi se ukládají v&nbsp;tomhle prohlížeči, můžete se k&nbsp;nim kdykoli vrátit. <a href="/ochrana-udaju.html">Jak zacházím s&nbsp;vašimi údaji</a></div>
+    <div class="meta">Rozepsané odpovědi se ukládají v&nbsp;tomto prohlížeči, můžete se k&nbsp;nim kdykoli vrátit. <a href="/ochrana-udaju.html">Jak zacházím s&nbsp;vašimi údaji</a></div>
   </div>
 </section>
 
@@ -164,7 +164,7 @@ textarea.f{min-height:120px;resize:vertical;line-height:1.5}
 .wait h2{font-weight:500;font-size:clamp(30px,6vw,42px);line-height:1.1;margin:24px 0 12px}
 .wait p{color:var(--mu);max-width:34ch;margin:0 auto}
 </style>
-<div class="wait" id="wait" role="status" aria-live="polite"><div><div class="fly" id="fly" aria-hidden="true"></div><h2>Posílám vaše odpovědi</h2><p>U větších příloh to chvilku trvá. Nezavírejte prosím stránku, za moment je hotovo.</p></div></div>
+<div class="wait" id="wait" role="status" aria-live="polite"><div><div class="fly" id="fly" aria-hidden="true"></div><h2>Posílám vaše odpovědi</h2><p>U větších příloh to chvilku trvá. Nezavírejte prosím stránku, za chvíli je hotovo.</p></div></div>
 <form id="real" class="hp" method="POST" enctype="multipart/form-data" action="https://formsubmit.co/ateliersasi@gmail.com" aria-hidden="true"></form>
 
 <script>
@@ -176,7 +176,6 @@ document.querySelectorAll("img[data-i]").forEach(i=>i.src=IMG+i.dataset.i);
 const KEY="sasi-dotaznik-web-v1";
 const MAXB=9.5*1024*1024;
 const nb=s=>{for(let i=0;i<2;i++)s=s.replace(/(^|[\s\u00a0])([aikosuvzAIKOSUVZ]) /g,"$1$2\u00a0");return s.replace(/(\d) (?=\d{3}|Kč|MB)/g,"$1\u00a0")};
-
 const STYLES=[
  {id:"min",cap:"Klidný minimalismus",nm:"lumen",tg:"studio a obchod",bg:"#F2EFEA",fg:"#2B2B2B",ff:"'Figtree',sans-serif",fw:300,c:["#2B2B2B","#C9C2B8","#E6E0D8"]},
  {id:"rem",cap:"Teplá řemeslná",nm:"Hrnčírna",tg:"ručně dělané od roku 2009",bg:"#E9DCC8",fg:"#5A3E2B",ff:"'Square Peg',cursive",fw:400,sz:40,c:["#5A3E2B","#B5653A","#D9C3A1"]},
@@ -225,12 +224,9 @@ const PALS=[
  ["#F1F1EF","#2E2E2E","#E63946","#A8A8A8"],["#EAF2F8","#9EC1D9","#3D6F99","#18324A"],
  ["#FFF7D6","#FFCF56","#4FB0AE","#EE6C4D"],["#F3EDE4","#C9A96E","#6E4B3A","#1E2A2F"]
 ];
-
 let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
 const rec={};
 function store(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-
-// ===== Větvení: které kroky a otázky se kdy ukážou =====
 const OBOR_R="Realitní makléř nebo kancelář";
 const KDO=["Pracuji samostatně, na vlastní IČO","Pracuji pod realitní kanceláří nebo franšízou","Vedu vlastní realitní kancelář","Jsem asistent nebo asistentka, případně pracuji v týmu makléře"];
 const isR=()=>S.obor===OBOR_R;
@@ -242,7 +238,6 @@ const mamZnacku=()=>S.znacka==="Mám hotovou značku a chci se jí držet"||S.zn
 const galOn=()=>!mamZnacku();
 const vis=()=>STEPS.filter(s=>!s.show||s.show());
 const vq=st=>st.q.filter(q=>!q.show||q.show());
-
 function txt(name,label,hint,opt={}){return {k:"t",name,label,hint,...opt}}
 const ANO=["Ano","Ne","Nevím"];
 const STEPS=[
@@ -251,30 +246,28 @@ const STEPS=[
    {k:"pair",items:[txt("email","E-mail","",{req:1,short:1,type:"email"}),txt("telefon","Telefon","Nepovinné.",{short:1,type:"tel"})]},
    {k:"pick",name:"obor",label:"Čím se živíte?",opts:[OBOR_R,"Služby nebo řemeslo","Obchod nebo e-shop","Restaurace, kavárna nebo ubytování","Zdraví, krása nebo osobní péče","Kreativní nebo lektorská práce","Jinak"]},
    {k:"pick",name:"potreba",label:"S čím za mnou přicházíte?",opts:["Nový web od nuly","Předělat stávající web","Zatím nevím"]},
-   txt("weburl","Adresa současného webu","Ať se na něj můžu podívat.",{short:1,show:()=>S.potreba==="Předělat stávající web"})
+   txt("weburl","Adresa současného webu","Abych se na něj mohla podívat.",{short:1,show:()=>S.potreba==="Předělat stávající web"})
  ]},
- {ic:"jak/pencil.webp",t:"Vy a váš byznys",lead:"Pište, jak vám to jde pod ruku, nic nemusíte uhlazovat. A kde se vám psát nechce, odpověď mi namluvte.",q:[
+ {ic:"jak/pencil.webp",t:"Vy a vaše podnikání",lead:"Pište, jak vám to jde pod ruku, nic nemusíte uhlazovat. A kde se vám psát nechce, odpověď mi namluvte.",q:[
    txt("co","Co děláte?","Jednou nebo dvěma větami, jako byste to říkali u kávy."),
    txt("kdo_chodi","Kdo jsou vaši zákazníci a jak vás nacházejí?","Věk, odkud jsou, kvůli čemu se ozývají.",{long:1,voice:1}),
    txt("lisit","Čím se lišíte od ostatních ve vašem oboru?","",{long:1,voice:1})
  ]},
  {ic:"jak/cup.webp",t:"Realitní zázemí",show:isR,lead:"Podle toho, jestli jste samostatně, nebo pod kanceláří, se liší pravidla pro web i to, odkud se budou brát nabídky.",q:[
    {k:"pick",name:"kdo",label:"Jak v realitách pracujete?",opts:KDO},
-   // pod kanceláří nebo franšízou
    txt("kancelar","Pod jakou kanceláří nebo franšízou pracujete?","",{short:1,show:()=>pod()||tym()}),
    {k:"pick",name:"smiweb",label:"Smíte mít vlastní web?",opts:["Ano, kancelář to povoluje","Ne, kancelář to nepovoluje","Nevím, zeptám se"],show:pod},
-   txt("pravidla","Má kancelář pravidla pro logo, barvy a povinné údaje na webu?","Pokud existují, pošlete mi je klidně v příloze na posledním kroku.",{long:1,show:pod}),
+   txt("pravidla","Má kancelář pravidla pro logo, barvy a povinné údaje na webu?","Pokud existují, pošlete mi je klidně v příloze v posledním kroku.",{long:1,show:pod}),
    {k:"pick",name:"zdroj",label:"Kde máte své nabídky vedené?",opts:["Jen v systému kanceláře, sám je nezadávám","Zadávám je sám nebo sama a kancelář je přebírá","Obojí"],show:pod},
    {k:"pick",name:"export",label:"Umí systém kanceláře nabídky exportovat?",hint:"Třeba feed, XML, nebo aspoň odkaz na váš profil makléře.",opts:ANO,show:pod},
    {k:"pick",name:"fotky",label:"Smíte fotky a texty z inzerátů použít na vlastním webu?",opts:ANO,show:pod},
    txt("kdorozhoduje","Kdo rozhoduje o vzhledu a obsahu webu?","Makléř, kancelář, nebo se to schvaluje společně?",{long:1,show:tym}),
-   // samostatně nebo vlastní kancelář
    {k:"pick",name:"sw",label:"Používáte realitní software (RealSoft, Realman a podobně)?",opts:["Ano","Ne, nabídky vedu ručně"],show:sam},
    txt("swn","Který?","",{short:1,show:()=>sam()&&S.sw==="Ano"}),
    {k:"multi",name:"portaly",label:"Kde všude inzerujete?",opts:["Sreality","Bezrealitky","Reality iDNES","Facebook a Instagram","Jinde"],show:sam},
    txt("povinne","Jaké údaje musí být na webu uvedené?","IČO, odborná způsobilost, pojištění, členství v komoře a podobně.",{long:1,show:sam})
  ]},
- {ic:"jak/paper.webp",t:"Vaše nabídka",show:isR,lead:"Tohle rozhodne o tom, jak bude vypadat správa nabídek.",q:[
+ {ic:"jak/paper.webp",t:"Vaše nabídka",show:isR,lead:"Toto rozhodne o tom, jak bude vypadat správa nabídek.",q:[
    {k:"pick",name:"pocet",label:"Kolik nemovitostí máte průměrně najednou v nabídce?",opts:["1 až 5","6 až 15","16 až 40","Víc než 40"]},
    {k:"pick",name:"nove",label:"Kolik nových nabídek vám přibude za měsíc?",opts:["Do 2","3 až 6","Víc"]},
    {k:"multi",name:"typy",label:"Co nabízíte?",opts:["Byty","Domy","Pozemky","Komerční prostory","Pronájmy"]},
@@ -294,7 +287,7 @@ const STEPS=[
    {k:"pick",name:"blog",label:"Kdo bude psát příspěvky na blog?",opts:["Já","Napíšete mi je vy","Zatím nevím"],show:()=>has("umet","Mít blog nebo novinky")},
    {k:"pick",name:"sprava",label:"Chcete si web později sami upravovat?",opts:["Ano, chci si ho umět upravovat","Stačí, když ho upravíte vy","Nevím"],show:()=>!isR()},
    txt("meneni","Co budete měnit nejčastěji?","Texty, ceny, fotky, otevírací dobu a podobně.",{long:1,show:()=>S.sprava==="Ano, chci si ho umět upravovat"}),
-   {k:"pick",name:"pc",label:"Jak se cítíte u počítače?",opts:["Jsem v tom doma","Zvládnu jednodušší věci","Potřebuju návod nebo video"],show:()=>isR()||S.sprava==="Ano, chci si ho umět upravovat"}
+   {k:"pick",name:"pc",label:"Jak se cítíte u počítače?",opts:["Jsem v tom doma","Zvládnu jednodušší věci","Potřebuji návod nebo video"],show:()=>isR()||S.sprava==="Ano, chci si ho umět upravovat"}
  ]},
  {ic:"jak/scribble.webp",t:"Vzhled a značka",lead:"Vybírejte s myšlenkou na váš web: co byste si u něj dokázali představit, ne co je hezké obecně. Ukázky patří vymyšleným firmám, jde jen o styl. Klikněte na srdíčko „Baví“, nebo na „Ne“.",q:[
    {k:"pick",name:"znacka",label:"Máte logo a barvy?",opts:["Mám hotovou značku a chci se jí držet","Mám logo, ale zbytek řeším","Nemám nic"],show:()=>!pod()},
@@ -305,14 +298,14 @@ const STEPS=[
    {k:"fonts",name:"pisma",label:"Písmo",items:FONTS,show:galOn},
    {k:"pals",name:"barvy",label:"Barvy",items:PALS,show:galOn},
    {k:"pair",items:[txt("barvaano","Barva, kterou máte rádi","",{short:1}),txt("barvane","Barva, kterou nesnášíte","",{short:1})],show:galOn},
-   {k:"file",name:"inspirace",label:"Obrázky pro inspiraci",hint:"Nepovinné. Screenshoty, fotky, cokoli, co vás zaujalo."}
+   {k:"file",name:"inspirace",label:"Obrázky pro inspiraci",hint:"Nepovinné. Snímky obrazovky, fotky, cokoli, co vás zaujalo."}
  ]},
  {ic:"jak/paper.webp",t:"Prakticky",lead:"Poslední krok. Pomůže mi navrhnout rozsah, který dává smysl.",q:[
    {k:"pick",name:"domena",label:"Máte doménu, tedy adresu webu?",opts:ANO},
-   txt("domena_kde","Kde je zaplacená?","Třeba Wedos, Active24, nebo nevíte.",{short:1,show:()=>S.domena==="Ano"}),
-   {k:"multi",name:"podklady_stav",label:"Co už máte připravené?",opts:["Texty mám","Texty potřebuju napsat","Fotky mám","Fotky potřebuju nafotit"]},
+   txt("domena_kde","Kde je zaplacená?","Třeba Wedos nebo Active24. Pokud nevíte, nechte pole prázdné.",{short:1,show:()=>S.domena==="Ano"}),
+   {k:"multi",name:"podklady_stav",label:"Co už máte připravené?",opts:["Texty mám","Texty potřebuji napsat","Fotky mám","Fotky potřebuji pořídit"]},
    {k:"pick",name:"termin",label:"Do kdy web potřebujete?",opts:["Co nejdřív","Do dvou měsíců","Do půl roku","Nespěchám"]},
-   {k:"pick",name:"rozpocet",label:"S jakým rozpočtem počítáte?",hint:"Orientačně. Jednostránkový web u mě začíná na 8 000 Kč.",opts:["Do 10 000 Kč","10 000 až 20 000 Kč","20 000 až 40 000 Kč","Víc","Zatím nevím"]},
+   {k:"pick",name:"rozpocet",label:"S jakým rozpočtem počítáte?",hint:"Orientačně. Jednostránkový web u mě stojí 10 000 Kč.",opts:["Do 10 000 Kč","10 000 až 20 000 Kč","20 000 až 40 000 Kč","Víc","Zatím nevím"]},
    {k:"file",name:"podklady",label:"Podklady",hint:"Logo, fotky, vzorový inzerát, pravidla kanceláře. Celkem do 9 MB."},
    txt("odkaz","Odkaz na větší soubory","Google Drive, Úschovna nebo podobně.",{short:1}),
    txt("navic","Ještě něco, co bych měla vědět?","",{long:1,voice:1}),
@@ -321,7 +314,6 @@ const STEPS=[
 ];
 let more=false;
 let cur=Math.min(S._step||0,vis().length-1);
-
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function field(q){
   const v=esc(S[q.name]||""),id="f_"+q.name,h=q.hint?`<span class="hint">${esc(nb(q.hint))}</span>`:"";
@@ -335,7 +327,6 @@ function pills(q,multi){
 }
 function acts(name,id){const v=(S[name]||{})[id]||"";return `<div class="act" data-g="${name}" data-i="${id}"><button type="button" class="l" aria-pressed="${v==="l"}"><img class="hrt" src="${IMG}jak/heart.webp" alt="">Baví</button><button type="button" class="n" aria-pressed="${v==="n"}">Ne</button></div>`}
 function cls(name,id){const v=(S[name]||{})[id]||"";return "it"+(v==="l"?" like":v==="n"?" no":"")}
-
 const CARD="Eva Nová<br>Masarykova 12, Děčín";
 const ART={
 min:`<i style="left:7cqw;right:7cqw;top:31cqw;height:1px;background:#C9C2B8"></i><div class="lg" style="font:300 12cqw 'Figtree',sans-serif;letter-spacing:.08em">lumen</div><div class="tg" style="top:24cqw;font-family:'Figtree'">studio a obchod</div><svg style="left:7cqw;bottom:8cqw;width:24cqw" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#2B2B2B" stroke-width="1.2"/><circle cx="50" cy="50" r="3" fill="#2B2B2B"/></svg><div class="card" style="background:#fff;color:#2B2B2B;font-family:'Figtree',sans-serif"><b style="font-weight:300;letter-spacing:.12em;font-size:4.4cqw">lumen</b><span>${CARD}</span></div>`,
@@ -345,7 +336,6 @@ hra:`<i style="width:58cqw;height:58cqw;border-radius:50%;background:#EE4266;rig
 ret:`<svg style="right:-6cqw;bottom:-6cqw;width:64cqw" viewBox="0 0 200 110"><path d="M10 110 a90 90 0 0 1 180 0" fill="#D9822B"/><path d="M40 110 a60 60 0 0 1 120 0" fill="#2F5D50"/><path d="M70 110 a30 30 0 0 1 60 0" fill="#7A4A2A"/></svg><div class="lg" style="font:600 14cqw 'Fraunces',serif;color:#7A4A2A;letter-spacing:-.02em">Ráno 74</div><div class="tg" style="top:26cqw;font-family:'Fraunces';font-weight:600;color:#2F5D50">kavárna a pekárna</div><svg style="left:8cqw;bottom:8cqw;width:24cqw;transform:rotate(-12deg)" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#2F5D50"/><text x="50" y="46" text-anchor="middle" font-size="16" fill="#F3E3C3" font-family="Fraunces" font-weight="600">čerstvé</text><text x="50" y="66" text-anchor="middle" font-size="16" fill="#F3E3C3" font-family="Fraunces" font-weight="600">od rána</text></svg>`,
 pri:`<svg style="right:-4cqw;top:-2cqw;width:52cqw" viewBox="0 0 100 130"><g fill="none" stroke-linecap="round"><path d="M70 130 C60 90 55 50 30 5" stroke="#3E5C45" stroke-width="2.5"/>${[0,1,2,3,4,5,6,7].map(i=>{const y=110-i*13,x=62-i*4;return `<path d="M${x} ${y} q-22 -4 -30 -18" stroke="#3E5C45" stroke-width="2"/><path d="M${x+2} ${y-2} q20 -8 24 -24" stroke="#9DB39A" stroke-width="2"/>`}).join("")}</g></svg><div class="lg" style="font:italic 500 13cqw 'Lora',serif;color:#3E5C45;top:12cqw">Kapradí</div><div class="tg" style="top:29cqw;font-family:'Lora';color:#3E5C45">květiny a rostliny</div><div class="card" style="left:7cqw;right:auto;width:40cqw;background:#C7B79A;color:#2F3F2F;transform:rotate(3deg)"><b style="font:italic 500 5cqw 'Lora',serif">Kapradí</b><span>${CARD}</span></div>`,
 mod:`<i style="left:54cqw;top:0;right:0;bottom:0;background:#2D5BFF"></i><i style="left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.25)"></i><div class="lg" style="font:800 5cqw 'Unbounded',sans-serif;letter-spacing:.06em;top:7cqw">KVARTÁL</div><div class="tg" style="top:15cqw;font-size:3.2cqw">architektura a design</div><div style="left:-2cqw;bottom:-9cqw;font:800 40cqw/1 'Unbounded',sans-serif;color:#fff;letter-spacing:-.04em">KV</div>`,
-
 sev:`<i style="inset:0;background:repeating-linear-gradient(90deg,rgba(150,110,70,.07) 0 6cqw,rgba(150,110,70,.02) 6cqw 12cqw)"></i><svg style="right:8cqw;top:8cqw;width:30cqw" viewBox="0 0 100 90" fill="none" stroke="#4A5A6A" stroke-width="3" stroke-linejoin="round"><path d="M8 44 L50 8 L92 44"/><path d="M20 36 V84 H80 V36"/><rect x="42" y="56" width="16" height="28"/><path d="M68 22 V10 H78 V30"/></svg><div class="lg" style="font:800 14cqw 'Nunito',sans-serif;top:12cqw">Chalupa</div><div class="tg" style="top:29cqw;font-family:'Nunito';font-weight:700">pokoje a snídaně</div><div class="card" style="left:7cqw;right:auto;width:44cqw;background:#4A5A6A;color:#EDE6DA;background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.4px);background-size:2.4cqw 2.4cqw"><b style="font:800 5cqw 'Nunito'">Chalupa</b><span>${CARD}</span></div>`,
 ind:`<i style="inset:0;background-image:radial-gradient(rgba(0,0,0,.12) 1px,transparent 1.3px),radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.3px);background-size:2.2cqw 2.2cqw,3.1cqw 3.1cqw;background-position:0 0,1cqw 1.4cqw"></i><i style="left:0;right:0;bottom:0;height:30cqw;background:#151515"></i><i style="right:7cqw;bottom:20cqw;width:22cqw;height:22cqw;background:#B5532A"></i>${[0,1,2,3].map(i=>`<i style="width:2.4cqw;height:2.4cqw;border-radius:50%;background:#3a3a38;${i<2?"top:4cqw":"bottom:34cqw"};${i%2?"right:4cqw":"left:4cqw"}"></i>`).join("")}<div class="lg" style="font:800 15cqw 'Big Shoulders Stencil Display',sans-serif;top:12cqw;letter-spacing:.02em">DÍLNA 12</div><div class="tg" style="top:auto;bottom:11cqw;color:#cfcfca;letter-spacing:.2em;font-size:3cqw">KOVÁŘSTVÍ A OPRAVY</div>`,
 stm:`<i style="width:34cqw;height:34cqw;border-radius:50%;background:#C96B3C;right:6cqw;top:-8cqw"></i><div style="left:0;right:0;bottom:0;height:20cqw;display:flex">${[0,1,2,3,4,5,6,7].map(i=>`<span style="flex:1;background:${i%2?"#F4E7D3":"#2F5D8A"};display:grid;place-items:center"><i style="position:static;display:block;width:9cqw;height:9cqw;border-radius:50%;border:.6cqw solid ${i%2?"#2F5D8A":"#F4E7D3"}"></i></span>`).join("")}</div><svg style="left:6cqw;top:37cqw;width:34cqw" viewBox="0 0 120 40" fill="#6B7A3A"><path d="M2 30 Q60 10 118 18" stroke="#6B7A3A" stroke-width="2" fill="none"/>${[15,35,55,75,95].map((x,i)=>`<ellipse cx="${x}" cy="${i%2?14:28}" rx="9" ry="4" transform="rotate(${i%2?-25:25} ${x} ${i%2?14:28})"/>`).join("")}</svg><div class="lg" style="font:italic 600 13cqw 'Playfair Display',serif;top:9cqw">Olivovník</div><div class="tg" style="top:26cqw;font-family:'Playfair Display';font-style:italic;color:#2F5D8A">řecká taverna</div>`,
@@ -354,7 +344,6 @@ ilu:`<svg style="right:4cqw;bottom:0;width:58cqw" viewBox="0 0 120 90" fill="non
 out:`<svg style="inset:0;width:100%;height:100%" viewBox="0 0 160 120" preserveAspectRatio="none" fill="none" stroke="#E07A2F" stroke-opacity=".35" stroke-width=".7">${[0,1,2,3,4,5].map(i=>`<path d="M-10 ${40+i*12} C30 ${20+i*12} 60 ${70+i*10} 100 ${45+i*12} S150 ${30+i*12} 170 ${50+i*11}"/>`).join("")}</svg><svg style="right:7cqw;top:8cqw;width:28cqw" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#E07A2F"/><path d="M18 70 L40 36 L52 52 L62 40 L82 70 Z" fill="#1F3B2D"/><circle cx="66" cy="28" r="6" fill="#F3E9D8"/></svg><div class="lg" style="font:400 17cqw 'Bebas Neue',sans-serif;top:26cqw;letter-spacing:.04em">PÍSKOVEC</div><div class="tg" style="top:45cqw;color:#E07A2F;letter-spacing:.12em;font-size:3.2cqw">VÝLETY ČESKÝM ŠVÝCARSKEM</div>`,
 det:`${[["#BFD8D2",58,6,34,26],["#F6C6A8",70,30,26,20],["#D9C8E8",50,32,18,14],["#F6DD9A",80,8,14,11]].map(([c,l,t,w,h])=>`<i style="left:${l}cqw;top:${t}cqw;width:${w}cqw;height:${h}cqw;border-radius:50%;background:${c}"></i>`).join("")}<div class="lg" style="font:800 14cqw 'Nunito',sans-serif;top:12cqw">kamínek</div><div class="tg" style="top:28cqw;font-family:'Nunito';font-weight:700">montessori herna</div><div class="card" style="left:7cqw;right:auto;width:42cqw;height:24cqw;background:#fff;color:#5B6C8F;border-radius:4cqw;box-shadow:none"><b style="font:800 5cqw 'Nunito'">kamínek</b><span>${CARD}</span></div>`,
 apo:`<svg style="right:8cqw;bottom:6cqw;width:20cqw" viewBox="0 0 60 100" fill="#24453A"><rect x="22" y="2" width="16" height="12" rx="2"/><path d="M18 14 h24 v10 q12 6 12 20 v48 q0 6 -6 6 h-36 q-6 0 -6 -6 v-48 q0 -14 12 -20z"/><rect x="12" y="50" width="36" height="26" fill="#F3ECDD"/></svg><div style="left:7cqw;top:10cqw;width:58cqw;height:52cqw;border:.5cqw solid #24453A;padding:1.4cqw"><div style="height:100%;border:1px solid #24453A;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.2cqw"><span style="font:400 3cqw 'Libre Caslon Text',serif;letter-spacing:.2em">Nº 7</span><span style="font:700 9cqw/1 'Libre Caslon Text',serif;letter-spacing:.06em">APATYKA</span><span style="width:30cqw;height:1px;background:#24453A"></span><span style="font:italic 400 3.6cqw 'Libre Caslon Text',serif">přírodní kosmetika</span></div></div>`,
-
 deco:`<svg style="left:50%;top:-4cqw;width:80cqw;transform:translateX(-50%)" viewBox="0 0 200 100" fill="none" stroke="#D9B26A" stroke-width=".8">${[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<line x1="100" y1="100" x2="${i*20}" y2="0"/>`).join("")}<path d="M30 100 a70 70 0 0 1 140 0"/><path d="M50 100 a50 50 0 0 1 100 0"/></svg><div class="lg" style="left:0;right:0;text-align:center;top:46cqw;font:400 12cqw 'DM Serif Display',serif;letter-spacing:.12em">MRAMOR</div><div class="tg" style="left:0;right:0;text-align:center;top:62cqw;letter-spacing:.35em;font-size:2.8cqw">KAVÁRNA A BAR</div>`,
 bau:`<i style="width:34cqw;height:34cqw;border-radius:50%;background:#E23B2E;right:8cqw;top:8cqw"></i><i style="width:26cqw;height:26cqw;background:#F2C230;right:30cqw;bottom:8cqw"></i><svg style="right:6cqw;bottom:8cqw;width:24cqw" viewBox="0 0 100 100"><polygon points="0,100 50,10 100,100" fill="#2550A8"/></svg><div class="lg" style="font:800 13cqw 'Figtree',sans-serif;top:10cqw">forma</div><div class="tg" style="top:25cqw;font-family:'Figtree';font-weight:800;letter-spacing:.1em;font-size:3cqw">NÁBYTEK A DESIGN</div>`,
 byl:`${[["#A8C3A0",56,6,30,26],["#C9DCC0",68,26,26,22],["#E8D9A8",54,34,18,16]].map(([c,l,t,w,h])=>`<i style="left:${l}cqw;top:${t}cqw;width:${w}cqw;height:${h}cqw;border-radius:47% 53% 41% 59%;background:${c};opacity:.75;filter:blur(.4cqw)"></i>`).join("")}<svg style="right:10cqw;top:4cqw;width:30cqw" viewBox="0 0 60 80" fill="none" stroke="#3F5A3C" stroke-width="1.4" stroke-linecap="round"><path d="M30 78 V12"/>${[60,48,36,24].map(y=>`<path d="M30 ${y} q-14 -4 -18 -14 q12 0 18 10"/><path d="M30 ${y-5} q14 -4 18 -14 q-12 0 -18 10"/>`).join("")}</svg><div class="lg" style="font:italic 500 12cqw 'Lora',serif;top:40cqw">Bylinkárna</div><div class="tg" style="top:56cqw;font-family:'Lora';font-style:italic">čaje, sirupy a mastičky</div>`,
@@ -387,11 +376,10 @@ function render(){
     else if(q.k==="fonts")h+=`<div class="gh"><img src="${IMG}hvezdicka-r-1.png" alt="" aria-hidden="true">${q.label}</div><div class="gal">${q.items.map(f=>`<div class="${cls(q.name,f.id)}" data-c="${q.name}:${f.id}"><div class="sw fontx" style="font-family:${f.ff};font-weight:${f.fw};${f.sz?"font-size:"+f.sz+"px":""}"><div>Dobré ráno, pojďte dál</div><div class="fs">Aa Čč Ďď Řř Žž 123</div></div><div class="cap">${esc(f.cap)}</div>${acts(q.name,f.id)}</div>`).join("")}</div>`;
     else if(q.k==="pals")h+=`<div class="gh"><img src="${IMG}hvezdicka-r-1.png" alt="" aria-hidden="true">${q.label}</div><div class="gal">${q.items.map((p,i)=>`<div class="${cls(q.name,"p"+(i+1))}" data-c="${q.name}:p${i+1}">${palArt(p)}<div class="cap">Paleta ${i+1}</div>${acts(q.name,"p"+(i+1))}</div>`).join("")}</div>`;
     else if(q.k==="file")h+=`<div class="q"><label for="fi_${q.name}">${esc(q.label)}</label><span class="hint">${esc(nb(q.hint))}</span><input class="hp" id="fi_${q.name}" data-file="${q.name}" type="file" multiple accept="image/*,.pdf,.svg,.ai,.eps"><button type="button" class="pick" data-pick="${q.name}">Vybrat soubory</button><ul class="fl" id="fl_${q.name}"></ul><div class="size" id="sz_${q.name}"></div></div>`;
-    else if(q.k==="ok")h+=`<div class="q"><label class="ok"><input type="checkbox" id="gdpr" ${S.gdpr?"checked":""}><span>Souhlasím, že Tereza Saska Kadárová (Sasi Atelier, IČO 07522398) použije moje odpovědi a&nbsp;podklady jen pro přípravu naší spolupráce. Souhlas můžu kdykoli odvolat. <a href="/ochrana-udaju.html" target="_blank" rel="noopener">Víc v&nbsp;ochraně údajů</a> (otevře se v&nbsp;novém okně)</span></label><div class="size" id="sum"></div><div class="err" id="err" role="alert" hidden></div></div>`;
+    else if(q.k==="ok")h+=`<div class="q"><label class="ok"><input type="checkbox" id="gdpr" ${S.gdpr?"checked":""}><span>Souhlasím s tím, že Tereza Saska Kadárová (Sasi Atelier, IČO 07522398) použije moje odpovědi a&nbsp;podklady jen pro přípravu naší spolupráce. Souhlas mohu kdykoli odvolat. <a href="/ochrana-udaju.html" target="_blank" rel="noopener">Víc v&nbsp;ochraně údajů</a> (otevře se v&nbsp;novém okně)</span></label><div class="size" id="sum"></div><div class="err" id="err" role="alert" hidden></div></div>`;
   }
   h+=`</section><div class="nav">${cur>0?'<button type="button" id="back">Zpět</button>':""}<button type="button" class="nx" id="next">${cur===ST.length-1?(LIVE?"Odeslat odpovědi":"Odeslat (v náhledu vypnuto)"):"Pokračovat"}</button></div>`;
   $("steps").innerHTML=h;
-  
   $("bar").style.width=((cur+1)/ST.length*100)+"%";$("cnt").textContent=(cur+1)+" z "+ST.length;
   bind();S._step=cur;store();
   for(const n in rec)paintRec(n);
@@ -422,7 +410,6 @@ function total(){let t=0;for(const k in files)for(const f of files[k])t+=f.size;
 function mb(b){return (b/1048576).toLocaleString("cs-CZ",{maximumFractionDigits:1})+" MB"}
 function summary(){const e=$("sum");if(!e)return;let nf=0,nr=0;for(const k in files)nf+=files[k].length;for(const k in rec)if(rec[k].blob)nr++;e.textContent=nf+nr?"S odpověďmi posíláte "+(nf?nf+(nf===1?" soubor":nf<5?" soubory":" souborů"):"")+(nf&&nr?" a ":"")+(nr?nr+(nr===1?" hlasovou zprávu":nr<5?" hlasové zprávy":" hlasových zpráv"):"")+". Stránku teď prosím neobnovujte, přílohy by se ztratily.":""}
 function sizes(){summary();document.querySelectorAll("[id^=sz_]").forEach(e=>{const t=total();e.textContent=t?"Přílohy celkem "+mb(t)+(t>MAXB?". To je moc, větší soubory prosím pošlete odkazem.":""):""})}
-
 let mr=null,chunks=[],recName=null,recT=null,recStart=0;
 function paintRec(n){
   const r=document.querySelector(`.rec[data-r="${n}"]`);if(!r)return;const st=rec[n]||{};
@@ -436,7 +423,7 @@ function paintRec(n){
 async function toggleRec(n){
   if(recName===n){mr.stop();return}
   if(recName)return;
-  if(!navigator.mediaDevices||!window.MediaRecorder){rec[n]={msg:"Tenhle prohlížeč nahrávat neumí, napište to prosím."};paintRec(n);return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){rec[n]={msg:"Tento prohlížeč nahrávat neumí, napište to prosím."};paintRec(n);return}
   let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){rec[n]={msg:LIVE?"Mikrofon není povolený. Povolte ho v prohlížeči, nebo odpověď napište.":"V náhledu mikrofon nefunguje, na webu ano."};paintRec(n);return}
   const type=["audio/mp4;codecs=mp4a.40.2","audio/mp4","audio/webm;codecs=opus","audio/webm"].find(t=>MediaRecorder.isTypeSupported(t))||"";
   mr=new MediaRecorder(stream,type?{mimeType:type,audioBitsPerSecond:type.includes("mp4")?96000:64000}:{});chunks=[];recName=n;recStart=Date.now();
@@ -444,7 +431,6 @@ async function toggleRec(n){
   mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:mr.mimeType||"audio/webm"});if(rec[n]&&rec[n].url)URL.revokeObjectURL(rec[n].url);rec[n]={blob,url:URL.createObjectURL(blob)};recName=null;clearInterval(recT);paintRec(n);sizes()};
   mr.start(1000);recT=setInterval(()=>paintRec(n),1000);paintRec(n);
 }
-
 function label(n){for(const st of STEPS)for(const q of st.q){const list=q.k==="pair"?q.items:[q];for(const x of list)if(x.name===n)return x.label||n}return n}
 function galText(name,list,fn){const m=S[name]||{};const l=list.filter((x,i)=>m[fn(x,i)]==="l").map((x,i)=>x.cap||x),n=list.filter((x,i)=>m[fn(x,i)]==="n").map(x=>x.cap||x);return {l,n}}
 const LET={"W":2000,"H":960,"d":[["c1",161,659,110,104,214,708],["c2",339,578,118,65,396,607],["c3",503,554,133,45,568,573],["c4",692,565,147,41,764,583],["c5",918,620,107,87,979,659],["c6",969,755,77,79,1008,795],["c7",826,785,83,82,863,826],["c8",790,639,69,116,823,697],["c9",865,511,101,64,914,541],["c10",1037,437,102,56,1087,464],["c11",1198,372,178,307,1255,400],["c12",1370,298,113,62,1424,327]],"p":["letadlo-r",1472,58,468,275],"a":[1503,322],"n":[1935,70],"s":[40,880]};
@@ -485,11 +471,11 @@ function flyRun(){
   put(S[0][0],S[0][1],0);flyT=requestAnimationFrame(frame);
 }
 function next(){
-  if(cur===0){if(!(S.jmeno||"").trim()||!/.+@.+\..+/.test(S.email||"")){alertIn("Vyplňte prosím jméno a e-mail, ať vám můžu odpovědět.");return}}
+  if(cur===0){if(!(S.jmeno||"").trim()||!/.+@.+\..+/.test(S.email||"")){alertIn("Vyplňte prosím jméno a e-mail, ať vám mohu odpovědět.");return}}
   if(cur<vis().length-1){cur++;render();scrollTo(0,0);return}
-  if(!S.gdpr){alertIn("Zaškrtněte prosím souhlas, jinak vaše odpovědi nemůžu použít.");return}
+  if(!S.gdpr){alertIn("Zaškrtněte prosím souhlas, jinak vaše odpovědi nemohu použít.");return}
   if(total()>MAXB){alertIn("Přílohy mají dohromady víc než 9 MB. Větší soubory prosím pošlete odkazem.");return}
-  if(!LIVE){$("wait").classList.add("on");flyRun();setTimeout(()=>{$("wait").classList.remove("on");$("app").hidden=true;$("done").hidden=false;scrollTo(0,0)},7000);$("doneP").textContent="Tohle je náhled, nic se neodeslalo. Na webu by odpovědi teď odešly Tereze e-mailem.";scrollTo(0,0);return}
+  if(!LIVE){$("wait").classList.add("on");flyRun();setTimeout(()=>{$("wait").classList.remove("on");$("app").hidden=true;$("done").hidden=false;scrollTo(0,0)},7000);$("doneP").textContent="Toto je náhled, nic se neodeslalo. Na webu by odpovědi teď odešly Tereze e-mailem.";scrollTo(0,0);return}
   send();
 }
 function alertIn(t){let e=$("err");if(!e){e=document.createElement("div");e.className="err";e.setAttribute("role","alert");$("next").before(e)}e.hidden=false;e.textContent=t}
@@ -519,7 +505,6 @@ function send(){
   try{localStorage.removeItem(KEY)}catch(e){}
   f.submit();
 }
-
 if(!LIVE)$("prev").hidden=false;
 if(location.hash==="#hotovo"){$("hero").hidden=true;$("done").hidden=false}
 function hero(){const has=Object.keys(S).some(k=>k!=="_step"&&S[k]!==""&&S[k]!=null);$("begin").textContent=has?"Pokračovat, kde jsem skončil(a)":"Pustit se do toho";$("restart").hidden=!has;$("app").hidden=true;$("done").hidden=true;$("hero").hidden=false;scrollTo(0,0)}

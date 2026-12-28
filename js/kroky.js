@@ -1,9 +1,3 @@
-/* Jak spolu budeme pracovat: kreslený příběh přes tři kroky.
-   1 flow: tužka, káva, srdce a oko jeden po druhém připlují po hřbetu vlny.
-   2 zhmotnění: věci sklouznou na papír a zamotají se do čmáranice.
-   3 wow: čmáranice se rozmotá na dlouhou smyčku, ta vteče pod poklop, poklop se zvedne a pod ním je rumělkové wow.
-   Na počítači se další krok spustí najetím myší (nebo sám po chvíli), na telefonu když vjede do obrazovky.
-   Vlastní malý časovač, bez knihoven. */
 (function () {
   const sekce = document.querySelector('.spoluprace');
   if (!sekce) return;
@@ -13,23 +7,17 @@
   const sceny = [...sekce.querySelectorAll('.krok-scena')];
   const znovu = sekce.querySelector('.kroky-znovu');
   const klid = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // bez IntersectionObserveru jen dokreslit wow a nechat text, jak je
   if (!vrstva || sceny.length !== 3 || !('IntersectionObserver' in window)) { if (wow) wow.classList.add('otevreny'); return; }
   sekce.classList.add('kroky-zive');
   znovu.hidden = false;
-
-  /* poloha každé kresby na čtverci 2048 × 2048: x, y, šířka, výška */
   const M = { wave_big:[129,361,1861,973], wave_small:[224,1235,1064,309], cup:[1065,148,856,860], phone:[305,415,666,983],
     pencil:[818,1097,842,791], eye:[1103,1,881,657], house:[389,229,950,1066], steam:[1484,864,467,856], heart:[725,1375,690,623],
     paper:[371,127,1297,1682], scribble:[129,44,1812,1923], rays:[89,18,1959,863], dome:[482,170,1290,1240],
     wow:[237,781,1734,780], cloche_plate:[236,1167,1647,395] };
   const Z = { cloche_plate:5, paper:1, wave_big:3, wave_small:4, wow:5, scribble:9, spring:6, dome:8, rays:8 };
-  // pořadí, v jakém připlují; první dopluje nejdál, srdce je předposlední
   const VECI = ['pencil', 'cup', 'heart', 'eye'];
-  const CIL1 = [.86, .64, .43, .2];   // kde na vlně (vodorovně) každá věc zastaví
+  const CIL1 = [.86, .64, .43, .2];
   const P2 = [[.64,.27],[.36,.3],[.65,.6],[.36,.62]];
-  // horní hrana vlny změřená z kresby: [x, y] ve zlomcích scény
   const HRBET = [[-.3,.86],[0,.7],[.12,.609],[.2,.539],[.3,.421],[.4,.311],[.5,.234],[.6,.191],[.7,.18],[.8,.206],[.9,.333]];
   const hrbet = x => {
     for (let i = 1; i < HRBET.length; i++) if (x <= HRBET[i][0]) {
@@ -38,8 +26,6 @@
     }
     return HRBET[HRBET.length - 1][1];
   };
-
-  /* kresby: obal se posouvá po scéně, obrázek uvnitř se volně pohupuje */
   const O = {}, I = {};
   vrstva.querySelectorAll('img[data-k]').forEach(im => {
     const k = im.dataset.k, d = document.createElement('div');
@@ -47,8 +33,11 @@
     im.replaceWith(d); d.append(im);
     O[k] = d; I[k] = im;
   });
-
-  /* křivky */
+  new IntersectionObserver((e, o) => {
+    if (!e.some(x => x.isIntersecting)) return;
+    o.disconnect();
+    for (const k in I) I[k].src = I[k].dataset.src;
+  }, { rootMargin: '1200px 0px' }).observe(sekce);
   const ease = {
     lin: p => p,
     p1io: p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2,
@@ -67,11 +56,9 @@
     }
   };
   const rnd = (a, b) => a + Math.random() * (b - a);
-
-  /* stav prvků: x, y (px), s (měřítko), r (stupně), o (průhlednost), c (odkrytí čísla 0–1) */
   let start = {}, tweeny = [], volani = [], brany = [], plan = {};
   const S0 = { x: 0, y: 0, s: 1, r: 0, o: 1, c: 1 };
-  const T = {};   // textové prvky podle klíče
+  const T = {};
   const nastav = (k, v) => { start[k] = Object.assign({}, S0, v); plan[k] = Object.assign({}, start[k]); };
   function to(k, v, t0, d, e, pulz) {
     if (typeof v === 'function') { tweeny.push({ k, p: '*', t0, d, fn: v, e: e || ease.lin }); return; }
@@ -83,7 +70,6 @@
       if (!pulz) plan[k][p] = cil;
     }
   }
-  // oblouk: vodorovně plynule, svisle nahoru a zase dolů
   function oblouk(k, z, na, t0, d, zdvih, navic, e) {
     const vrch = Math.min(z.y, na.y) - zdvih;
     to(k, Object.assign({ x: na.x }, navic || {}), t0, d, e || ease.p1io);
@@ -91,8 +77,6 @@
     to(k, { y: na.y }, t0 + d / 2, d / 2, ease.p2i);
   }
   const zavolej = (t, fn) => volani.push({ t, fn });
-
-  /* vykreslení času t */
   let stav = {};
   function vykresli(t) {
     stav = {};
@@ -109,7 +93,6 @@
     for (const k in stav) {
       const s = stav[k];
       if (k === 'spring') {
-        // pružina se odkrývá od začátku (dz) a mizí od začátku pod poklop (ds)
         const el = O.spring;
         el.style.transform = `translate(${s.x}px,${s.y}px) rotate(${s.r}deg) translateX(-50%)`;
         el.style.clipPath = `inset(${s.ds * 100}% 0 ${(1 - s.dz) * 100}% 0)`;
@@ -127,8 +110,6 @@
       }
     }
   }
-
-  /* volné pohupování po doletu */
   let klidy = [];
   function pohupuj(co) {
     const ted = performance.now();
@@ -152,33 +133,22 @@
       I[k].style.transform = m ? `translate(${m.xp}%,${m.yp}%) rotate(${m.r}deg) skewX(${m.sk}deg) scale(${m.s})` : '';
     }
   }
-
-  /* geometrie scén vůči vrstvě */
   const obdel = i => { const a = sceny[i].getBoundingClientRect(), b = vrstva.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, s: a.width }; };
   const dil = (k, r, kolik = 1) => { const m = M[k]; return { x: r.x + r.s * (m[0] + m[2] / 2) / 2048, y: r.y + r.s * (m[1] + m[3] / 2) / 2048, w: r.s * m[2] / 2048 * kolik }; };
   const bod = (r, f) => ({ x: r.x + r.s * f[0], y: r.y + r.s * f[1] });
-  // plynulá křivka přes body (Catmull-Rom), q od 0 do 1
   const krivka = (B, q) => {
     const n = B.length - 1, u = Math.min(n - 1e-6, Math.max(0, q * n)), i = Math.floor(u), t = u - i;
     const p0 = B[Math.max(0, i - 1)], p1 = B[i], p2 = B[i + 1], p3 = B[Math.min(n, i + 2)];
     const c = (a, b, c2, d) => .5 * (2 * b + (-a + c2) * t + (2 * a - 5 * b + 4 * c2 - d) * t * t + (-a + 3 * b - 3 * c2 + d) * t * t * t);
     return { x: c(p0.x, p1.x, p2.x, p3.x), y: c(p0.y, p1.y, p2.y, p3.y) };
   };
-
   function textDovnitr(n, t) {
     const kr = kroky[n - 1], id = 'k' + n;
     T[id + 'c'] = kr.querySelector('.krok-cislo');
     T[id + 'l'] = kr.querySelector('.krok-cara');
-    T[id + 'h'] = kr.querySelector('h3');
     nastav(id + 'c', { c: 0, s: .85, r: -6 }); to(id + 'c', { c: 1, s: 1, r: 0 }, t, .75, ease.p2io);
     nastav(id + 'l', { s: 0 }); to(id + 'l', { s: 1 }, t + .4, .8, ease.p2o);
-    nastav(id + 'h', { y: 24, o: 0 }); to(id + 'h', { y: 0, o: 1 }, t + .25, .6, ease.back(2));
-    kr.querySelectorAll('.krok-text p').forEach((p, i) => {
-      const k = id + 'p' + i; T[k] = p;
-      nastav(k, { y: 16, o: 0 }); to(k, { y: 0, o: 1 }, t + .45 + i * .15, .6, ease.p2o);
-    });
   }
-
   let KONEC = 0, P2t = 4.6, P3t = 12.1;
   function sestav() {
     start = {}; tweeny = []; volani = []; brany = []; plan = {}; klidy = [];
@@ -191,8 +161,6 @@
     const wp = dil('wow', r3), pl = dil('cloche_plate', r3), dp = dil('dome', r3), rp = dil('rays', r3), dira = bod(r3, [.53, .5]);
     dej('wave_big', { x: wb.x - S * .9, y: wb.y + S * .12 }, wb.w, { r: -12 });
     dej('wave_small', { x: ws.x - S * .9, y: ws.y }, ws.w);
-    // věci začínají na vlně mimo scénu a připlují spolu s ní
-    // věci se vezou po hřbetu vlny: střed nad horní hranou o kus víc než polovinu výšky
     const nadHrbetem = (k, fx) => { const w = S * M[k][2] / 2048 * .62, h = w * M[k][3] / M[k][2]; return { x: r1.x + S * fx, y: r1.y + S * hrbet(fx) - h * .42 }; };
     VECI.forEach(k => dej(k, nadHrbetem(k, -.3), S * M[k][2] / 2048 * .62, { r: 0 }));
     O.spring.classList.add('kresba-smycka');
@@ -203,13 +171,10 @@
     dej('dome', { x: dp.x, y: dp.y - S * .9 }, dp.w);
     O.dome.style.transformOrigin = '85% 100%';
     dej('rays', rp, rp.w, { s: .4 });
-    // pružina od středu papíru pod poklop: délka podle vzdálenosti, šířka s rozumnou mezí
     const sdx = dira.x - sc.x, sdy = dira.y - sc.y, sL = Math.hypot(sdx, sdy);
     O.spring.style.width = Math.min(sL * .44, S * .62) + 'px';
     O.spring.style.height = sL + 'px';
     nastav('spring', { x: sc.x, y: sc.y, r: Math.atan2(sdy, sdx) * 180 / Math.PI - 90, ds: 0, dz: 0 });
-
-    /* 1 flow: vlna připluje a po jejím hřbetu jedna po druhé připlují věci */
     textDovnitr(1, 0);
     to('wave_big', { x: wb.x, y: wb.y, r: 0, o: 1 }, 0, 1.3, ease.p3o);
     to('wave_small', { x: ws.x, o: 1 }, .15, 1.2, ease.p3o);
@@ -217,7 +182,6 @@
     VECI.forEach((k, i) => {
       const t = .8 + i * .6, kam = CIL1[i], d = 1.5 + kam * 1.1, kyv = rnd(2.5, 3.5);
       to(k, { o: 1 }, t, .45);
-      // cesta po hřbetu: vodorovně plynule zpomaluje, svisle drží hranu vlny a lehce se houpe
       to(k, (q, st) => {
         const fx = -.3 + (kam + .3) * q, p = nadHrbetem(k, fx);
         const sklon = (hrbet(fx + .02) - hrbet(fx - .02)) / .04;
@@ -228,24 +192,19 @@
       plan[k].r = Math.atan((hrbet(kam + .02) - hrbet(kam - .02)) / .04) * 180 / Math.PI * .28;
     });
     zavolej(.8 + 3 * .6 + 1.5 + .2 * 1.1, () => pohupuj('veci'));
-
-    /* 2 zhmotnění: věci sklouznou na papír a zamotají se do čmáranice */
     const p2 = P2t; brany.push({ t: p2, n: 2 });
     textDovnitr(2, .35);
     to('paper', { y: pp.y, r: -2, o: 1 }, p2, 1, ease.back(1.6));
     VECI.forEach((k, i) => {
       const na = bod(r2, P2[i]);
-      // věci se pomalu snášejí k papíru a obloukem obeplují text, nikdy přes něj nejdou
       const od = { x: plan[k].x, y: plan[k].y }, r0 = plan[k].r, r1k = rnd(-12, 12), kyv = rnd(-1, 1) * S * .03;
       let body, mezi;
       if (r2.y - r1.y > S * .8) {
-        // telefon: kresby jsou pod sebou, mezi nimi text; cesta vede levým sloupcem s čísly
         const zn = kroky[0].querySelector('.krok-znak').getBoundingClientRect(), vr = vrstva.getBoundingClientRect();
         const sl = zn.left - vr.left + zn.width / 2;
         body = [od, { x: r1.x + S * .1, y: r1.y + S * .95 }, { x: sl, y: r1.y + S * 1.25 }, { x: sl, y: r2.y - S * .25 }, { x: r2.x + S * .15, y: r2.y + S * .05 }, na];
         mezi = .5;
       } else {
-        // počítač: kresby vedle sebe, věci přeplují mezerou nad nimi
         body = [od, { x: (od.x + na.x) / 2, y: Math.min(od.y, na.y) - S * .12 }, na];
         mezi = .85;
       }
@@ -264,8 +223,6 @@
       to(k, { x: sc.x, y: sc.y, s: .05, r: '+=540', o: 0 }, p2 + 5.7 + i * .2, .6, ease.p2i);
       to('scribble', { s: 1.12 }, p2 + 6.2 + i * .2, .2, ease.p1o, true);
     });
-
-    /* 3 wow: čmáranice se rozmotá na smyčku, ta vteče pod poklop, poklop se zvedne */
     const p3 = P3t; brany.push({ t: p3, n: 3 });
     textDovnitr(3, .7);
     to('cloche_plate', { y: pl.y, o: 1 }, p3, .7, ease.p3o);
@@ -284,12 +241,9 @@
     KONEC = p3 + 4.9;
     cas = 0; vykresli(0);
   }
-
-  /* přehrávání s branami mezi kroky */
   const mysUI = matchMedia('(min-width: 56rem) and (hover: hover)').matches;
   let cas = 0, hraje = false, rychlost = 1, cil = 1, ceka = 0, spusteno = false, auto, posledni = 0, bezi = false;
   const pripraven = [true, false, false, false];
-
   function otevri(n) {
     for (let i = 1; i <= n; i++) pripraven[i] = true;
     if (ceka && ceka <= n) { ceka = 0; clearTimeout(auto); hraj(); }
@@ -322,18 +276,14 @@
     if (!klid) { ['vlna', 'veci', 'cmaranice', 'konec'].forEach(pohupuj); smycka(); }
   }
   function spust() { spusteno = true; ceka = 0; cil = 1; rychlost = 1; cas = 0; hraj(); }
-
-  // pohupování běží, jen když je sekce vidět
   let viditelna = false;
   new IntersectionObserver(e => { viditelna = e[0].isIntersecting; if (viditelna) smycka(); }).observe(sekce);
-
   const io = new IntersectionObserver(e => e.forEach(x => {
     if (!x.isIntersecting) return;
     const n = kroky.indexOf(x.target) + 1;
     if (n === 1 && !spusteno && !klid) { pripraven[1] = true; spust(); }
     else if (!mysUI) otevri(n);
   }), { threshold: .3 });
-
   function zacni() {
     sirka = innerWidth;
     sestav();
@@ -346,7 +296,6 @@
       otevri(n);
     }));
   }
-
   let sirka = 0, tm;
   addEventListener('resize', () => {
     if (Math.abs(innerWidth - sirka) < 30) return;
@@ -357,7 +306,6 @@
       if (bylo) { pripraven.fill(true); dohraj(); }
     }, 200);
   });
-
   znovu.addEventListener('click', () => {
     pripraven.fill(false); pripraven[0] = pripraven[1] = true; ceka = 0; clearTimeout(auto); hraje = false;
     sestav();
@@ -365,9 +313,7 @@
     sceny[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
     setTimeout(spust, 650);
   });
-
   const nacteno = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r));
-  // čeká na písmo a obrázky, ale nejdéle 2,5 s: když se něco na pomalé síti zasekne, animace se i tak rozjede
   let spustena = false;
   const jednou = () => { if (!spustena) { spustena = true; zacni(); } };
   Promise.all([document.fonts ? document.fonts.ready : 0, nacteno]).then(jednou);

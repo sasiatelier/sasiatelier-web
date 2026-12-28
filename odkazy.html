@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sasi Atelier: odkazy</title>
-<meta name="description" content="Logo, identita, texty a web pro malé podniky z Děčína i odjinud. Domluvte si schůzku zdarma, podívejte se na ukázky práce a ceník.">
+<meta name="description" content="Branding, logo a web pro malé podniky i zavedené firmy z Děčína i odjinud. Domluvte si schůzku zdarma, podívejte se na ukázky práce a ceník.">
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#F7F3EE">
 <meta property="og:type" content="website">
@@ -21,9 +21,9 @@
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fonts/RethinkSans-Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/css/tokens.css?v=20261212c">
+<link rel="stylesheet" href="/css/tokens.css?v=20261228a">
 <style>
-  *, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0; min-height: 100svh;
@@ -32,7 +32,6 @@
     font-size: var(--fs-body); line-height: var(--lh-body);
     display: flex; flex-direction: column;
   }
-  /* nahoře rumělkové logo na krémové a pod ním výčet služeb jako na webu */
   .hlava { padding: clamp(3.5rem, 12svh, 6.5rem) 1.5rem 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .hlava h1 { margin: 0; line-height: 1; }
   .hlava h1 img { display: block; width: min(15.5rem, 78vw); height: auto; }
@@ -42,7 +41,6 @@
     font-weight: var(--w-strong); font-size: 1.0625rem;
   }
   .tagy li { white-space: nowrap; }
-
   .odkazy {
     width: 100%; max-width: 26rem; margin: 0 auto; flex: 1;
     padding: 2.25rem 1.5rem 2.5rem;
@@ -70,15 +68,16 @@
 </head>
 <body>
 <header class="hlava">
-  <h1><img src="/img/logo-sasi-atelier.svg" alt="sasi atelier" width="2177" height="351"></h1>
-  <ul class="tagy" role="list" aria-label="Co dělám"><li>Logo a&nbsp;identita</li><li>Web</li><li>Texty</li><li>Foto</li></ul>
+  <h1><a href="/"><img src="/img/logo-sasi-atelier.svg" alt="sasi atelier" width="2177" height="351"></a></h1>
+  <ul class="tagy" role="list" aria-label="Co dělám"><li>Branding</li><li>Web</li><li>Rukopis značky</li></ul>
 </header>
 <main class="odkazy">
-  <p class="pro-koho">Pro malé podniky, které dělají svou práci poctivě a&nbsp;chtějí, aby to bylo vidět.</p>
+  <p class="pro-koho">Pro podniky, které dělají svou práci poctivě a&nbsp;chtějí, aby to bylo vidět.</p>
   <p class="kde">Děčín a&nbsp;okolí, i&nbsp;online</p>
 
   <nav aria-label="Odkazy">
     <a class="hlavni" href="/#kontakt">Domluvit schůzku zdarma</a>
+    <a href="/">Web sasiatelier.cz</a>
     <a href="/#ukazky">Ukázky mé práce</a>
     <a href="/#sluzby">Služby a&nbsp;ceny</a>
     <a href="/#sluzba-7">Pohled zvenku za <span class="cena">2&nbsp;000&nbsp;Kč</span></a>

@@ -1,5 +1,3 @@
-/* Vlnka: jednopísmenné předložky a spojky (a, i, k, o, s, u, v, z) nesmí zůstat
-   na konci řádku. Za každou dá nezlomitelnou mezeru, i za „a“ uprostřed věty. */
 (function () {
   const re = /(^|[\s(„"])([aiouvzskAIOUVZSK])\s+(?=\S)/g;
   const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {

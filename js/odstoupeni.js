@@ -1,23 +1,16 @@
-/* Odstoupení od smlouvy online, ve dvou krocích:
-   1. tlačítko Odstoupit od smlouvy otevře krátký formulář,
-   2. tlačítko Potvrdit odstoupení od smlouvy ho odešle přes Web3Forms na ateliersasi@gmail.com.
-   Po odeslání se ukáže shrnutí s datem a časem; Tereza pak přijetí potvrdí e-mailem. */
 (function () {
   const tlacitko = document.querySelector('[data-odstoupit]');
   const form = document.getElementById('odstoupeni-form');
   const potvrzeni = document.querySelector('.odstoupit .potvrzeni');
   if (!tlacitko || !form) return;
   const stav = form.querySelector('.formular-stav');
-
   tlacitko.addEventListener('click', () => {
     form.hidden = false;
     tlacitko.setAttribute('aria-expanded', 'true');
     tlacitko.hidden = true;
     form.querySelector('input[name="jmeno"]').focus();
   });
-
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const chybi = [...form.querySelectorAll('[required]')].filter(p => !p.value.trim() || !p.checkValidity());
@@ -26,7 +19,12 @@
     if (chybi.length) {
       stav.id = stav.id || 'formular-stav';
       chybi.forEach(p => { p.closest('.pole').classList.add('chyba'); p.setAttribute('aria-invalid', 'true'); p.setAttribute('aria-describedby', stav.id); });
-      stav.textContent = 'Doplňte prosím: ' + chybi.map(p => p.closest('.pole').querySelector('span').firstChild.textContent.trim().toLowerCase()).join(', ') + '.';
+      const prazdna = chybi.filter(p => !p.value.trim());
+      const jmena = prazdna.map(p => p.closest('.pole').querySelector('span').firstChild.textContent.trim().replace(/,.*$/, '').toLowerCase());
+      stav.textContent = [
+        jmena.length ? 'Doplňte prosím: ' + jmena.join(', ') + '.' : '',
+        chybi.some(p => p.type === 'email' && p.value.trim()) ? 'Zkontrolujte prosím e-mail, měl by vypadat jako jmeno@domena.cz.' : ''
+      ].filter(Boolean).join(' ');
       chybi[0].focus();
       return;
     }
@@ -48,7 +46,7 @@
         '<p><strong>Odstoupení od smlouvy je odeslané.</strong></p>' +
         '<p>Odesláno ' + esc(kdy) + '.</p>' +
         '<p>' + esc(data.get('jmeno')) + ' oznamuje, že odstupuje od smlouvy o poskytnutí služeb: ' + esc(data.get('zakazka')) + '.</p>' +
-        '<p>Potvrzení vám pošlu e-mailem na ' + esc(data.get('email')) + '. Tuhle stránku si můžete uložit nebo vyfotit.</p>';
+        '<p>Potvrzení vám pošlu e-mailem na ' + esc(data.get('email')) + '. Tuto stránku si můžete uložit nebo vyfotit.</p>';
       potvrzeni.hidden = false;
       form.hidden = true;
       potvrzeni.focus && potvrzeni.setAttribute('tabindex', '-1');

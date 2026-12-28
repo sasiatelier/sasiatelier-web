@@ -1,6 +1,3 @@
-/* Ceník: lístek služeb, který se rozbaluje po kliknutí */
-/* Klik otevře nebo zavře jen svou položku, ostatní zůstanou, jak jsou. Dřív se předchozí položka zavírala
-   a stránka se musela dorovnávat, na iPhonu to cukalo. */
 (function () {
   document.querySelectorAll('.listek-polozka').forEach(p => {
     const h = p.querySelector('.listek-hlava');
@@ -11,8 +8,6 @@
     document.dispatchEvent(new CustomEvent('vybrana-sluzba', { detail: a.dataset.sluzba }));
   }));
 })();
-
-/* Nová značka: seznam „Co dostanete“ se rozbalí po kliknutí na tlačítko */
 document.querySelectorAll('.listek-rozbal, .citace-odkaz').forEach(b => {
   const telo = document.getElementById(b.getAttribute('aria-controls'));
   b.addEventListener('click', () => {
@@ -21,8 +16,6 @@ document.querySelectorAll('.listek-rozbal, .citace-odkaz').forEach(b => {
     if (b.classList.contains('citace-odkaz')) b.textContent = o ? 'Skrýt referenci' : 'Celá reference';
   });
 });
-
-/* Otevře službu v ceníku a sjede k jejímu názvu. Rozbalení je tu bez animace, ať se cíl při posunu nehýbe. */
 function ukazSluzbu(id, plynule) {
   const telo = document.getElementById(id), p = telo && telo.closest('.listek-polozka');
   if (!p) return false;
@@ -32,32 +25,24 @@ function ukazSluzbu(id, plynule) {
     q.classList.toggle('otevrena', q === p);
     q.querySelector('.listek-hlava').setAttribute('aria-expanded', q === p);
   });
-  void p.offsetHeight;                            // rozložení se přepočítá ještě před posunem
+  void p.offsetHeight;
   requestAnimationFrame(() => d.classList.remove('cenik-hned'));
   h.focus({ preventScroll: true });
   const klid = matchMedia('(prefers-reduced-motion: reduce)').matches;
   p.scrollIntoView({ behavior: plynule && !klid ? 'smooth' : 'instant', block: 'start' });
   return true;
 }
-
-/* Odkaz na konkrétní službu (rozcestník nad ceníkem, Pohled zvenku v úvodu) */
 document.querySelectorAll('[data-otevrit]').forEach(a => a.addEventListener('click', e => {
   if (ukazSluzbu(a.dataset.otevrit, true)) e.preventDefault();
 }));
-
-/* Příchod z odkazu zvenku (třeba sasiatelier.cz/#sluzba-7 z Instagramu): položku po načtení otevře a ukáže */
 (function () {
   const id = decodeURIComponent(location.hash.slice(1));
   const telo = id && document.getElementById(id);
   if (!telo || !telo.closest('.listek-polozka')) return;
-  // stránka se po načtení ještě chvíli skládá, proto se poloha jednou dorovná, pokud už člověk sám neposunul
   let zasah = false;
   ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { zasah = true; }, { once: true, passive: true }));
   addEventListener('load', () => [800, 1600].forEach(cas => setTimeout(() => { if (!zasah) ukazSluzbu(id, false); }, cas)));
 })();
-
-/* Odkazy na místo na stránce: když se cestou ještě něco donačte a stránka se protáhne, zastaví sjetí jinde, než má.
-   Po zastavení proto polohu jednou dorovnáme. Jakmile člověk mezitím sám posune, necháme ho být. */
 document.querySelectorAll('a[href^="#"]:not([data-otevrit]):not(.preskocit)').forEach(a => a.addEventListener('click', () => {
   const cil = document.getElementById(a.getAttribute('href').slice(1));
   if (!cil) return;
@@ -76,3 +61,18 @@ document.querySelectorAll('a[href^="#"]:not([data-otevrit]):not(.preskocit)').fo
     if (Math.abs(chybi) > 3 && !(naKonci && chybi > 0)) cil.scrollIntoView({ behavior: klid ? 'instant' : 'smooth', block: 'start' });
   }, 50);
 }));
+(function () {
+  const okno = document.querySelector('.uvnitr-okno');
+  if (!okno) return;
+  const pas = okno.querySelector('img'), pauza = document.querySelector('.uvnitr-pauza');
+  let zastaveno = matchMedia('(prefers-reduced-motion: reduce)').matches, videt = false;
+  function stav() {
+    if (!zastaveno) okno.classList.add('jede');
+    okno.classList.toggle('stoji', zastaveno || !videt);
+    pauza.textContent = zastaveno ? 'Přehrát' : 'Zastavit';
+  }
+  new ResizeObserver(() => pas.offsetHeight && okno.style.setProperty('--konec', okno.offsetHeight - pas.offsetHeight + 'px')).observe(okno);
+  new IntersectionObserver(e => { videt = e[e.length - 1].isIntersecting; stav(); }).observe(okno);
+  pauza.addEventListener('click', () => { zastaveno = !zastaveno; stav(); });
+  stav();
+})();

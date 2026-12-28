@@ -7,7 +7,7 @@
   let aktivni = null;
   const rada = kruh.querySelector('.kruh-rada');
   let karty = [...rada.children];
-  if (karty.length < 6) {
+  if (karty.length < 10) {
     karty.forEach(k => { const c = k.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('img').forEach(i => i.alt = ''); rada.appendChild(c); });
     karty = [...rada.children];
   }

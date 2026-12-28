@@ -513,7 +513,7 @@ html.okno-otevrene { overflow: hidden; }
 .svet .projekt-reference .reference { margin: var(--s-3) 0 0; box-shadow: none; }
 @media (min-width: 40rem) { .svet-pribeh > .projekt-text { grid-column: 1; grid-row: 1; } .projekt-text > p:first-child { margin-top: 0; } }
 .citace-rada { display: grid; gap: var(--s-4) var(--s-6); margin-top: var(--s-5); }
-@media (min-width: 52rem) { .citace-rada { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 60rem) { .citace-rada { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); } }
 .citace { margin: 0; padding-top: var(--s-3); border-top: 1.5px solid currentColor; }
 .citace blockquote { margin: 0; }
 .citace blockquote p { font-size: var(--fs-h3); line-height: 1.3; max-width: 26ch; text-wrap: balance; }
@@ -597,10 +597,13 @@ html.okno-otevrene { overflow: hidden; }
 .svet-foto-video.hraje video { opacity: 1; }
 .svet-prehrat { position: absolute; left: .75rem; bottom: .75rem; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--p-bg); transition: opacity .25s; }
 .svet-prehrat::before { content: ""; position: absolute; inset: 0; margin: auto; width: .85rem; height: 1rem; transform: translateX(.1rem); background: var(--p-text); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+[data-projekt="vodickova"] .svet-prehrat { background: var(--p-text); }
+[data-projekt="vodickova"] .svet-prehrat::before { background: var(--p-bg); }
 .svet-foto-video.hraje .svet-prehrat { opacity: 0; }
 .svet-okno-foto[hidden] { display: none; }
 @media (min-width: 40rem) {
   .svet-fotky-web { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+  [data-projekt="vodickova"] .svet-fotky-web { grid-template-columns: minmax(0, 1fr) calc((100% - 11 / 3 * var(--s-2)) / 4); }
   .svet-foto-video { grid-column: auto; }
   .svet-foto-velka { grid-column: 1; grid-row: span 3; }
   .svet-foto-velka img { height: 100%; aspect-ratio: auto; }
